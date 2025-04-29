@@ -1,4 +1,4 @@
-export let tileSize:{width:number,height:number} = {width:32,height:32/2}
+export let tileSize:{width:number,height:number} = {width:32,height:16}
 export const tiles = {
     water: new Image(),
     dock: new Image(),
