@@ -4,6 +4,6 @@ export function isoToScreen(position:{x: number, y: number},tileProps:{width:num
     const baseX = (position.x - position.y) * tileProps.width / 2;
     const baseY = (position.x + position.y) * tileProps.height / 2;
     const screenX = (baseX - camera.x) * scale + canvas.width / 2;
-    const screenY = (baseY - camera.y) * scale  ;
+    const screenY = (baseY - camera.y) * scale  + 200;
     return [screenX, screenY];
   }
