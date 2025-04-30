@@ -1,4 +1,4 @@
-export const map02 = [
+export let map02 = [
     [null,"dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock"],
     [null,"dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock","dock"],
     [ null , null , null ,"dock","dock", null , null , null , null ,"dock","dock", null , null , null , null ,"dock","dock", null , null , null , null ,"dock","dock"],

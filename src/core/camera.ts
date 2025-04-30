@@ -1,7 +1,11 @@
+import { getActiveMap, setActiveMap } from "./data/maps/actualMap";
+
+
 export let camera:{x:number,y:number} = {x:0,y:0};
 export let scale = 1;
 export let lastMouse:{x:number,y:number}={x:0,y:0}
 export let isDragging:boolean
+export let rotationState = 0; // 0: normal, 1: 90°, 2: 180°, 3: 270°
 
 export function setupCameraControls(canvas: HTMLCanvasElement) {
     canvas.addEventListener("mousedown", (e) => {
@@ -29,7 +33,7 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
     });
     
     canvas.addEventListener("wheel", (e) => {
-        e.preventDefault();
+       // e.preventDefault();
         
         // 1. Obtener coordenada del mouse relativa al canvas
         const rect = canvas.getBoundingClientRect();
@@ -51,5 +55,26 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
         
         // 5. Actualizar scale
         scale = newScale;
-    });
+    },{passive:true});
+    window.addEventListener("keydown", (e) => {
+        if (e.key === "g" || e.key === "G") {
+          //rotationState = (rotationState + 1) % 4; // Cicla entre 0-1-2-3
+          rotateMapClockwise()
+        }
+      });
+      
+      function rotateMapClockwise() {
+        let map: any[][] = getActiveMap()
+        const rows = map.length;
+        const cols = map[0].length;
+        const rotated: (string | null)[][] = [];
+      
+        for (let x = 0; x < cols; x++) {
+          rotated[x] = [];
+          for (let y = rows - 1; y >= 0; y--) {
+            rotated[x][rows - 1 - y] = map[y][x];
+          }
+        }
+        setActiveMap(rotated)
+      }
 }

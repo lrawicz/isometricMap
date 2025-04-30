@@ -1,1 +1,1 @@
-export const waterLevel = 3
+export const waterLevel = 1

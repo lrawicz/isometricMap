@@ -1,4 +1,7 @@
-export let tileSize:{width:number,height:number} = {width:32,height:16}
+export let tileSize:{width:number,height:number,hipotenusa:number} = {
+    width:32,
+    height:16,
+    hipotenusa:Math.sqrt(16*16+16*16)}
 export const tiles = {
     water: new Image(),
     dock: new Image(),

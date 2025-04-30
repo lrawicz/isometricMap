@@ -1,3 +1,5 @@
+import { camera, scale } from "../core/camera";
+import { canvas } from "../core/canvas";
 import { tileSize } from "../core/tileset";
 
 export function isoToScreen(position:{x: number, y: number},tileProps:{width:number,height:number},camera:{x:number,y:number},scale:number,canvas:any): [number, number] {
@@ -36,7 +38,7 @@ export function getOccupiedTiles(
   }
 
 
-  export function getScaledSizeInPixels(
+export function getScaledSizeInPixels(
     size: { width: number, height: number },
     orientation: "north" | "south" | "east" | "west"
 ): { width: number; height: number } {
