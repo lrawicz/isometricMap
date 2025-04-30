@@ -1,11 +1,10 @@
 import { getScaledSizeInPixels, isoToScreen } from "../tools/math";
 import { tiles, tileSize } from "./tileset";
-import { camera, rotationState, scale } from "./camera";
 import { canvas, ctx } from "./canvas";
 import { waterLevel } from "./data/water";
 import { barcosDefault, Boat } from "./data/boats";
 import { getActiveMap } from "./data/maps/actualMap";
-
+import { camera, scale } from "./camera";
 
 export function drawAll(maxLevel:number=5) {
 const scaledTileWidth = tileSize.width * scale;
@@ -14,6 +13,8 @@ const scaledTileHeight = tileSize.height *2 * scale;
 const activeMap = getActiveMap()
 for (let actualLevel = 1; actualLevel <= maxLevel; actualLevel++) {
     for (let y = 0; y < activeMap.length; y++) {
+    //for (let y = activeMap.length - 1; y >= 0; y--) {
+
     //for (let y = Math.max(0, bounds.minY); y < Math.min(activeMap.length, bounds.maxY); y++) {
     for (let x = 0; x < activeMap[y].length; x++) {
         //for (let x = Math.max(0, bounds.minX); x < Math.min(activeMap[0].length, bounds.maxX); x++) {

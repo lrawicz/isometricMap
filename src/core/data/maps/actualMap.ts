@@ -1,4 +1,3 @@
-import { camera, scale } from "../../camera";
 import { map01 } from "./map01";
 import { map02 } from "./map02";
 import { map03 } from "./map03";
