@@ -21,6 +21,8 @@ function sleep (time:number) {
 
 async function loop() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#555555";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.save();
     ctx.translate(0, 0);
     ctx.scale(scale, scale);
