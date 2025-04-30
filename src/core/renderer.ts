@@ -15,7 +15,7 @@ for (let actualLevel = 1; actualLevel <= maxLevel; actualLevel++) {
     for (let y = 0; y < activeMap.length; y++) {
     for (let x = 0; x < activeMap[y].length; x++) {
         const tipo:string = (activeMap[y][x]===null?"water":activeMap[y][x]) as string;
-        const [sx, sy] = isoToScreen({x, y},tileSize,camera,scale,canvas);
+        const [sx, sy] = isoToScreen({x, y});
         const tile = tiles[tipo as keyof typeof tiles];
 
         if(tipo?.match(/boat-[0-9]*/) && actualLevel == waterLevel+1) {
@@ -34,7 +34,7 @@ for (let actualLevel = 1; actualLevel <= maxLevel; actualLevel++) {
 }
 }
 function drawBoat_old(boat:Boat){
-    const [sx, sy] = isoToScreen(boat.position,tileSize,camera,scale,canvas);
+    const [sx, sy] = isoToScreen(boat.position);
     const scaledTileWidth = tileSize.width * scale;
     const scaledTileHeight = tileSize.height *2 * scale;
     tileSize
@@ -51,13 +51,7 @@ function drawBoat_old(boat:Boat){
 export function drawBoatStretching(
     boat: Boat,
   ) {
-    const [screenX, screenY] = isoToScreen(
-      boat.position,
-      tileSize,
-      camera,
-      scale,
-      canvas
-    );
+    const [screenX, screenY] = isoToScreen(boat.position);
   
     // 1. Calcular el tamaño visual en píxeles
     const pixelWidth = tileSize.width * Math.max(boat.size.width, 1) * scale;
@@ -86,7 +80,7 @@ export function drawBoatStretching(
     ctx.restore();
   }
 function drawAngledBoat(boat:Boat) {
-    const [sx, sy] = isoToScreen(boat.position,tileSize,camera,scale,canvas);
+    const [sx, sy] = isoToScreen(boat.position);
     const scaledTileWidth = tileSize.width * scale;
     const scaledTileHeight = tileSize.height *2 * scale;
 

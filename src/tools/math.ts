@@ -7,9 +7,9 @@ const raw_origenY = 200
 function getOriginY(){
   return raw_origenY + tileSize.height + (tileSize.height / 2) * scale;
 }
-export function isoToScreen(position:{x: number, y: number},tileProps:{width:number,height:number},camera:{x:number,y:number},scale:number,canvas:any): [number, number] {
-    const baseX = (position.x - position.y) * tileProps.width/2 ;
-    const baseY = (position.x + position.y) * tileProps.height/2 ;
+export function isoToScreen(position:{x: number, y: number}): [number, number] {
+    const baseX = (position.x - position.y) * tileSize.width/2 ;
+    const baseY = (position.x + position.y) * tileSize.height/2 ;
     const screenX = (baseX - camera.x) * scale + canvas.width / 2;
     const screenY = (baseY - camera.y) * scale  + getOriginY();
     //console.log(screenX,screenY)
@@ -63,13 +63,7 @@ export function detectTileLevel(
     maxLevel: number
   ): number | null {
     for (let level = maxLevel; level >= 0; level--) {
-      const [sx, sy] = isoToScreen(
-        { x, y },
-        { width: tileSize.width, height: tileSize.height },
-        camera,
-        scale,
-        canvas
-      );
+      const [sx, sy] = isoToScreen({ x, y });
   
       const drawX = sx - (tileSize.width / 2) * scale;
       const drawY = sy - tileSize.height * scale - (tileSize.height / 2) * level;
