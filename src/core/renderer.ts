@@ -13,11 +13,7 @@ const scaledTileHeight = tileSize.height *2 * scale;
 const activeMap = getActiveMap()
 for (let actualLevel = 1; actualLevel <= maxLevel; actualLevel++) {
     for (let y = 0; y < activeMap.length; y++) {
-    //for (let y = activeMap.length - 1; y >= 0; y--) {
-
-    //for (let y = Math.max(0, bounds.minY); y < Math.min(activeMap.length, bounds.maxY); y++) {
     for (let x = 0; x < activeMap[y].length; x++) {
-        //for (let x = Math.max(0, bounds.minX); x < Math.min(activeMap[0].length, bounds.maxX); x++) {
         const tipo:string = (activeMap[y][x]===null?"water":activeMap[y][x]) as string;
         const [sx, sy] = isoToScreen({x, y},tileSize,camera,scale,canvas);
         const tile = tiles[tipo as keyof typeof tiles];
@@ -25,10 +21,6 @@ for (let actualLevel = 1; actualLevel <= maxLevel; actualLevel++) {
         if(tipo?.match(/boat-[0-9]*/) && actualLevel == waterLevel+1) {
             const boat:Boat=barcosDefault[Number(tipo.split("-")[1])]
                 drawBoat_old(boat)
-            //drawBoatStretching(boat)
-            //console.log(barcosDefault[Number(tipo.split("-")[1])])
-            //const scaledSize = getScaledSizeInPixels({width:3,height:2},"north")
-            //let largo = 1
         }
         if((["water",null].includes(tipo)||tipo?.match(/boat-[0-9]*/))  && waterLevel<actualLevel) continue
         ctx.drawImage(

@@ -10,7 +10,7 @@ import { map02 } from "./core/data/maps/map02";
 import { scale } from "./core/camera";
 async function start() {
   setupCameraControls(canvas);
-  setActiveMap(map02)
+  setActiveMap(map01)
   addBoats()
   await loadTiles();
   await loop();
