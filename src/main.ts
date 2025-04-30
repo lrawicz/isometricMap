@@ -3,14 +3,12 @@ import { scale, setupCameraControls } from "./core/camera";
 import { loadTiles } from "./core/tileset";
 import { drawAll } from "./core/renderer";
 import { addBoats } from "./core/data/boats";
-import { setActiveMap } from "./core/data/maps/actualMap";
+import { changeMap, setActiveMap } from "./core/data/maps/actualMap";
 import { map01 } from "./core/data/maps/map01";
-import { map03 } from "./core/data/maps/map03-150";
-import { map04 } from "./core/data/maps/map04";
-
+import { map03 } from "./core/data/maps/map03";
 async function start() {
   setupCameraControls(canvas);
-  setActiveMap(map04)
+  setActiveMap(map01)
   addBoats()
   await loadTiles();
   await loop();
