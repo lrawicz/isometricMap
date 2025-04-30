@@ -1,12 +1,12 @@
 import { getScaledSizeInPixels, isoToScreen } from "../tools/math";
 import { tiles, tileSize } from "./tileset";
 import { canvas, ctx } from "./canvas";
-import { waterLevel } from "./data/water";
+import { maxLevel, waterLevel } from "./data/water";
 import { barcosDefault, Boat } from "./data/boats";
 import { getActiveMap } from "./data/maps/actualMap";
 import { camera, scale } from "./camera";
 
-export function drawAll(maxLevel:number=5) {
+export function drawAll() {
 const scaledTileWidth = tileSize.width * scale;
 const scaledTileHeight = tileSize.height *2 * scale;
 //draw water and port
@@ -20,7 +20,7 @@ for (let actualLevel = 1; actualLevel <= maxLevel; actualLevel++) {
 
         if(tipo?.match(/boat-[0-9]*/) && actualLevel == waterLevel+1) {
             const boat:Boat=barcosDefault[Number(tipo.split("-")[1])]
-                drawBoat_old(boat)
+                //drawBoat_old(boat)
         }
         if((["water",null].includes(tipo)||tipo?.match(/boat-[0-9]*/))  && waterLevel<actualLevel) continue
         ctx.drawImage(

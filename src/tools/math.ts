@@ -2,7 +2,7 @@
 import { camera, scale } from "../core/camera";
 import { canvas } from "../core/canvas";
 import { tiles, tileSize } from "../core/tileset";
-const raw_origenY = 200 + tileSize.height + (tileSize.height / 2) * scale;
+const raw_origenY = 200
 
 function getOriginY(){
   return raw_origenY + tileSize.height + (tileSize.height / 2) * scale;

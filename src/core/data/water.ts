@@ -1,1 +1,2 @@
-export const waterLevel = 2
+export const waterLevel:number = 1
+export const maxLevel:number=1
