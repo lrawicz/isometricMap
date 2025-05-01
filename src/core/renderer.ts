@@ -5,6 +5,14 @@ import { maxLevel, waterLevel } from "./data/water";
 import { barcosDefault, Boat } from "./data/boats";
 import { getActiveMap } from "./data/maps/actualMap";
 import { scale } from "./camera";
+type Compas = "NE" | "NW" | "SE" | "SW";
+
+const dirVec: Record<Compas, { dx: number; dy: number }> = {
+  NE: { dx:  1, dy: -1 },
+  NW: { dx: -1, dy: -1 },
+  SE: { dx:  1, dy:  1 },
+  SW: { dx: -1, dy:  1 }
+};
 
 export function drawAll() {
   const scaledTileWidth = tileSize.width * scale;
@@ -38,22 +46,15 @@ export function drawAll() {
 
 
 }
+//hardcoded
 function drawDynamicObject(boat:Boat,z:number){
-  let largo = 1
-  let ancho = 1
   let position = {
     ...boat.position,
     z
   }
-  largo =1
-  ancho= 1
-  let flip:boolean = false
-  let tile:any
-
-  let multiSize = boat.baseSize.height -1
+  const multiSize = boat.baseSize.height -1
   switch(boat.direction){
     case "NE":
-      tile = boat.tileNW
       if(boat.baseSize.height===3){
         position.x =  position.x+0.6
         position.y =  position.y-1.7
@@ -62,10 +63,8 @@ function drawDynamicObject(boat:Boat,z:number){
         position.x =  position.x+0.5
         position.y =  position.y-0.6
       }
-      flip = true
       break;
     case "NW":
-      tile = boat.tileNW
       if(boat.baseSize.height===3){
         position.x =  position.x-2.2
         position.y =  position.y
@@ -84,10 +83,8 @@ function drawDynamicObject(boat:Boat,z:number){
         position.y =  position.y-0.3
         position.x =  position.x-0.2
       }
-      tile = boat.tileSE
       break;
     case "SW":
-      tile = boat.tileSE
       if(boat.baseSize.height===3){
         position.y =  position.y+0.5
         position.x =  position.x+0.4
@@ -95,15 +92,15 @@ function drawDynamicObject(boat:Boat,z:number){
       if(boat.baseSize.height===2){
         position.x =  position.x+0.2
         position.y =  position.y+0.3
-      
       }
-
-      flip = true
       break;
   }
+  const flip = boat.direction === "NE" || boat.direction === "SW";
+  const tile = ["NE","NW"].includes(boat.direction)?boat.tileNW:boat.tileSE
+
   const [dx, dy] = isoToScreen(position);
-  const scaledTileWidth = tileSize.width*scale * largo;
-  const scaledTileHeight = tileSize.height*scale  * ancho;
+  const scaledTileWidth = tileSize.width*scale;
+  const scaledTileHeight = tileSize.height*scale;
    if(flip){
      ctx.save();
      ctx.translate(dx + scaledTileWidth / 2,  dy + scaledTileHeight / 2);
