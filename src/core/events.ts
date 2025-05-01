@@ -1,4 +1,4 @@
-import { detectTileLevel, screenToIso } from "../tools/math";
+import { detectTileLevel, getIsoCandidatesFromClick, screenToIso, screenToIso_v4, screenToIsoWithZ } from "../tools/math";
 import { camera, lastMouse, scale, setScale } from "./camera";
 import { changeMap, getActiveMap, setActiveMap } from "./data/maps/actualMap";
 import { waterLevel } from "./data/water";

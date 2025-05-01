@@ -7,12 +7,13 @@ const raw_origenY = 200
 function getOriginY(){
   return raw_origenY + tileSize.height + (tileSize.height / 2) * scale;
 }
-export function isoToScreen(position:{x: number, y: number}): [number, number] {
+export function isoToScreen(position:{x: number, y: number,z:number}): [number, number] {
     const baseX = (position.x - position.y) * tileSize.width/2 ;
     const baseY = (position.x + position.y) * tileSize.height/2 ;
-    const screenX = (baseX - camera.x) * scale + canvas.width / 2;
-    const screenY = (baseY - camera.y) * scale  + getOriginY();
-    //console.log(screenX,screenY)
+    let screenX = (baseX - camera.x)* scale //considerar camara y escala
+                    + canvas.width / 2; // centrado horizontal
+    let screenY = (baseY - camera.y) * scale  + getOriginY();
+    screenY = screenY - ((tileSize.height / 2)  * position.z) *scale 
     return [screenX, screenY];
   }
 export function screenToIso(

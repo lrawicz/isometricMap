@@ -1,108 +1,129 @@
-import { getScaledSizeInPixels, isoToScreen } from "../tools/math";
+import { isoToScreen } from "../tools/math";
 import { tiles, tileSize } from "./tileset";
-import { canvas, ctx } from "./canvas";
+import { ctx } from "./canvas";
 import { maxLevel, waterLevel } from "./data/water";
 import { barcosDefault, Boat } from "./data/boats";
 import { getActiveMap } from "./data/maps/actualMap";
-import { camera, scale } from "./camera";
+import { scale } from "./camera";
 
 export function drawAll() {
-const scaledTileWidth = tileSize.width * scale;
-const scaledTileHeight = tileSize.height *2 * scale;
-//draw water and port
-const activeMap = getActiveMap()
-for (let actualLevel = 1; actualLevel <= maxLevel; actualLevel++) {
-    for (let y = 0; y < activeMap.length; y++) {
-    for (let x = 0; x < activeMap[y].length; x++) {
-        const tipo:string = (activeMap[y][x]===null?"water":activeMap[y][x]) as string;
-        const [sx, sy] = isoToScreen({x, y});
-        const tile = tiles[tipo as keyof typeof tiles];
+  const scaledTileWidth = tileSize.width * scale;
+  const scaledTileHeight = tileSize.height *2 * scale;
+  //draw water and port
+  const activeMap = getActiveMap()
+  for (let actualLevel = 1; actualLevel <= maxLevel; actualLevel++) {
+      for (let y = 0; y < activeMap.length; y++) {
+      for (let x = 0; x < activeMap[y].length; x++) {
+          const tipo:string = (activeMap[y][x]===null?"water":activeMap[y][x]) as string;
+          const [sx, sy] = isoToScreen({x, y,z:actualLevel});
+          const tile = tiles[tipo as keyof typeof tiles];
 
-        if(tipo?.match(/boat-[0-9]*/) && actualLevel == waterLevel+1) {
-            const boat:Boat=barcosDefault[Number(tipo.split("-")[1])]
-                //drawBoat_old(boat)
-        }
-        if((["water",null].includes(tipo)||tipo?.match(/boat-[0-9]*/))  && waterLevel<actualLevel) continue
-        ctx.drawImage(
-            (["water",null].includes(tipo)||tipo?.match(/boat-[0-9]*/))?tiles.water:tile,
-            sx - scaledTileWidth / 2,
-            sy - scaledTileHeight - ((tileSize.height / 2)  * actualLevel) *scale ,
-            scaledTileWidth ,
-            scaledTileHeight 
-        );
-    }}
-}
-}
-function drawBoat_old(boat:Boat){
-    const [sx, sy] = isoToScreen(boat.position);
-    const scaledTileWidth = tileSize.width * scale;
-    const scaledTileHeight = tileSize.height *2 * scale;
-    tileSize
-    const largo = 5
-    ctx.drawImage(
-        tiles.boat,
-        sx - (scaledTileWidth / 2),
-        sy - scaledTileHeight - ((tileSize.height/2 )  * (waterLevel+1)) *scale ,
-        (tileSize.width * scale) +(tileSize.width * scale)*(largo-1)*0.5,
-        tileSize.height *2 * scale 
-    );
-}
-
-export function drawBoatStretching(
-    boat: Boat,
-  ) {
-    const [screenX, screenY] = isoToScreen(boat.position);
-  
-    // 1. Calcular el tamaño visual en píxeles
-    const pixelWidth = tileSize.width * Math.max(boat.size.width, 1) * scale;
-    const pixelHeight = tileSize.height * Math.max(boat.size.height, 1) * 2 * scale;
-  
-    // 2. Calcular el ángulo de inclinación según tamaño
-    // (width domina en X, height domina en Y)
-    const angle = Math.atan2(
-      boat.size.height * tileSize.height,
-      boat.size.width * tileSize.width
-    );
-  
-    ctx.save();
-    ctx.translate(screenX, screenY);
-    ctx.rotate(-angle); // invertimos para alinear a la visión northeast
-  
-    // 3. Dibujar centrando el barco en su base
-    ctx.drawImage(
-      tiles.boat,
-      -pixelWidth / 2,
-      -pixelHeight,
-      pixelWidth,
-      pixelHeight
-    );
-  
-    ctx.restore();
+          if(tipo?.match(/object-[0-9]*/) && actualLevel == waterLevel+1) {
+              const boat:Boat=barcosDefault[Number(tipo.split("-")[1])]
+              //console.log(Number(tipo.split("-")[1]))
+                  drawDynamicObject(boat,waterLevel)
+          }
+          if((["water",null].includes(tipo)||tipo?.match(/object-[0-9]*/))  && waterLevel<actualLevel) continue
+          //set tile to draw
+          let tileToDraw:any = ["water",null].includes(tipo)||tipo?.match(/object-[0-9]*/) ? tiles.water:tile
+          ctx.drawImage(
+              tileToDraw,
+              sx,
+              sy,
+              scaledTileWidth,
+              scaledTileHeight 
+          );
+      }}
   }
-function drawAngledBoat(boat:Boat) {
-    const [sx, sy] = isoToScreen(boat.position);
-    const scaledTileWidth = tileSize.width * scale;
-    const scaledTileHeight = tileSize.height *2 * scale;
 
-    const pxWidth = tileSize.width * boat.size.width * scale;
-    const pxHeight = tileSize.height * 2 * scale;
-  
-    // Calcular ángulo de inclinación visual
-    const angle = Math.atan2(boat.size.height, boat.size.width);
-  
-    ctx.save();
-    ctx.translate(sx, sy);
-    ctx.rotate(angle);
-  
-    ctx.drawImage(
-      tiles.boat,
-      -pxWidth / 2,
-      -pxHeight,
-      //sx - (scaledTileWidth / 2),
-      //sy - scaledTileHeight - ((tileSize.height/2 )  * (waterLevel+1)) *scale ,
-      pxWidth,
-      pxHeight
-    );
-  
-    ctx.restore();
+
+}
+function drawDynamicObject(boat:Boat,z:number){
+  let largo = 1
+  let ancho = 1
+  let position = {
+    ...boat.position,
+    z
   }
+  largo =1
+  ancho= 1
+  let flip:boolean = false
+  let tile:any
+
+  let multiSize = boat.baseSize.height -1
+  switch(boat.direction){
+    case "NE":
+      tile = boat.tileNW
+      if(boat.baseSize.height===3){
+        position.x =  position.x+0.6
+        position.y =  position.y-1.7
+      }
+      if(boat.baseSize.height===2){
+        position.x =  position.x+0.5
+        position.y =  position.y-0.6
+      }
+      flip = true
+      break;
+    case "NW":
+      tile = boat.tileNW
+      if(boat.baseSize.height===3){
+        position.x =  position.x-2.2
+        position.y =  position.y
+      }
+      if(boat.baseSize.height===2){
+        position.x =  position.x-1.2
+        position.y =  position.y
+      }
+      
+      break;
+    case "SE":
+      if(boat.baseSize.height===3){
+        position.y =  position.y-0.1
+      }
+      if(boat.baseSize.height===2){
+        position.y =  position.y-0.3
+        position.x =  position.x-0.2
+      }
+      tile = boat.tileSE
+      break;
+    case "SW":
+      tile = boat.tileSE
+      if(boat.baseSize.height===3){
+        position.y =  position.y+0.5
+        position.x =  position.x+0.4
+      }
+      if(boat.baseSize.height===2){
+        position.x =  position.x+0.2
+        position.y =  position.y+0.3
+      
+      }
+
+      flip = true
+      break;
+  }
+  const [dx, dy] = isoToScreen(position);
+  const scaledTileWidth = tileSize.width*scale * largo;
+  const scaledTileHeight = tileSize.height*scale  * ancho;
+   if(flip){
+     ctx.save();
+     ctx.translate(dx + scaledTileWidth / 2,  dy + scaledTileHeight / 2);
+     ctx.scale(-1, 1);
+     ctx.drawImage(
+      tile,
+      -scaledTileWidth / 2,
+      -scaledTileHeight / 2,
+      scaledTileWidth *(1 +0.5*multiSize),
+      scaledTileHeight *(1 +0.5*multiSize)
+    );
+     ctx.restore();
+   }else{
+     ctx.drawImage(
+       tile,
+       dx,
+       dy + scaledTileHeight/2 ,
+       scaledTileWidth *(1 +0.5*multiSize),
+       scaledTileHeight *(1 +0.5*multiSize)
+     );
+
+   }
+}
