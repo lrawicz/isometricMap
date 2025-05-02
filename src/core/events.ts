@@ -1,7 +1,9 @@
 import { detectTileLevel, getIsoCandidatesFromClick, screenToIso, screenToIso_v4, screenToIsoWithZ } from "../tools/math";
 import { camera, lastMouse, scale, setScale } from "./camera";
-import { changeMap, getActiveMap, setActiveMap } from "./data/maps/actualMap";
-import { waterLevel } from "./data/water";
+//import { changeMap, getActiveMap, setActiveMap } from "./data/maps/actualMap";
+
+import { waterLevel } from "./data/Zlevel";
+import { changeMap, getActiveMap, setActiveMap } from "./map";
 let isDragging = false
 export function setupCameraControls(canvas: HTMLCanvasElement) {
     canvas.addEventListener("mousedown", (e) => {
@@ -32,14 +34,17 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
       const rect = canvas.getBoundingClientRect();
       const mouseX = e.clientX - rect.left;
       const mouseY = e.clientY - rect.top;
-      
-      const tile = screenToIso(mouseX,mouseY);
+      const possibles = screenToIso_v4(mouseX,mouseY,0);
+      console.log(possibles)
+      console.log("camera",camera)
+      console.log("scale",scale)
+
       //const nivel = detectTileLevel(mouseX, mouseY, tile.x, tile.y,waterLevel);
       //console.log(`Click en ${tile.x},${tile.y} en nivel visual ${nivel}`);
     });
     canvas.addEventListener("wheel", (e) => {
        // e.preventDefault();
-        
+        const maxZoom = 5
         // 1. Obtener coordenada del mouse relativa al canvas
         const rect = canvas.getBoundingClientRect();
         const mouseX = e.clientX - rect.left;
@@ -52,8 +57,8 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
         // 3. Cambiar scale
         const zoomSpeed = 0.001;
         const delta = e.deltaY * zoomSpeed;
-        const newScale = Math.min(Math.max(scale - delta, 0.5), 3);
-        
+        const newScale = Math.min(Math.max(scale - delta, 0.5), maxZoom);
+        console.log(newScale)
         // 4. Calcular nuevo cameraX y cameraY para mantener el mismo mundoX/worldY bajo el mouse
         camera.x = worldX - (mouseX - canvas.width / 2) / newScale;
         camera.y = worldY - (mouseY) / newScale;
@@ -82,6 +87,6 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
             rotated[x][rows - 1 - y] = map[y][x];
           }
         }
-        setActiveMap(rotated)
+        //setActiveMap(rotated)
       }
 }

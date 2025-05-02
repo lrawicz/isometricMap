@@ -1,19 +1,28 @@
+import { getActiveMap, setActiveMap } from "../map";
 import { tiles } from "../tileset";
-import { getActiveMap, setActiveMap } from "./maps/actualMap";
-import { map01 } from "./maps/map01";
+//import { getActiveMap, setActiveMap } from "./maps/actualMap";
 
-export interface Boat {
+import { map01 } from "./maps/map01";
+import { groundLevel, maxZLevel, waterLevel } from "./Zlevel";
+
+export interface Entity {
     id: string;
     position: { x: number, y: number };
     baseSize: { width: number, height: number };
     redimension?: number;
     direction:"NE" | "NW" | "SE" | "SW",
+    overTile:"water"|"land"
     tileNW:any
     tileSE:any
   }
-export const barcosDefault:Boat[]= [
-    { id: "b1", position:{x:38, y:38},direction:"SE",  baseSize: { width: 1, height: 2 }, tileNW:tiles.superLanchaNW,tileSE:tiles.superLanchaSE},
-    { id: "b2", position:{x:36, y:36},direction:"SE",  baseSize: { width: 1, height: 3 }, tileNW:tiles.shipNW,tileSE:tiles.shipSE},
+export const allObjects:Entity[]= [
+    { id: "boat", overTile:"water"    ,position:{x:35, y:39},direction:"NW",  baseSize: { width: 1, height: 1 }, tileNW:tiles.boatNW,tileSE:tiles.boatSE},
+    { id: "yatch-002",overTile:"water",position:{x:36, y:39},direction:"SE",  baseSize: { width: 1, height: 1 }, tileNW:tiles.yatchNW,tileSE:tiles.yatchSE},
+    { id: "ship",overTile:"water"     ,position:{x:37, y:39},direction:"SE",  baseSize: { width: 1, height: 3 }, tileNW:tiles.shipNW,tileSE:tiles.shipSE},
+
+    { id: "boat", overTile:"water"    ,position:{y:36, x:38},direction:"NW",  baseSize: { width: 1, height: 1 }, tileNW:tiles.boatNW,tileSE:tiles.boatSE},
+    { id: "yatch-002",overTile:"water",position:{y:37, x:38},direction:"SE",  baseSize: { width: 1, height: 1 }, tileNW:tiles.yatchNW,tileSE:tiles.yatchSE},
+    { id: "ship",overTile:"water"     ,position:{y:38, x:38},direction:"SE",  baseSize: { width: 1, height: 3 }, tileNW:tiles.shipNW,tileSE:tiles.shipSE},
     // { id: "b2", position:{x: 0, y:6},direction:"northeast",  baseSize: { width: 1, height: 1 }},
 
     // { id: "b3", position:{x: 7, y: 0},  direction:"northeast",baseSize: { width: 2, height: 3 }},
@@ -23,15 +32,19 @@ export const barcosDefault:Boat[]= [
 
 ]
 
-export function addBoats(boats: Boat[]=barcosDefault) {
+export function addObjects() {
   let map= getActiveMap()
-  for (let index = 0; index < boats.length; index++) {
-    const boat:Boat = boats[index];
-    if(map[boat.position.y][boat.position.x] === null)
-      map[boat.position.y][boat.position.x] = `object-${index}`
-  }
-  setActiveMap(map)
-  }
+  allObjects.map((entitiy,index)=>{
+    //console.log(entitiy)
+    let z = entitiy.overTile === "water"? waterLevel:groundLevel
+    z ++
+    if(z<maxZLevel){
+      map[z][entitiy.position.y][entitiy.position.x] = `object-${index}`
+    }
+  })
+  console.log(map)
+  setActiveMap([...map])
+}
 
   
   //export async function fetchBoats() {...}
