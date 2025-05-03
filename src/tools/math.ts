@@ -1,6 +1,6 @@
 
 import { camera, scale } from "../core/camera";
-import { canvas } from "../core/canvas";
+import { isometricCanvas } from "../core/canvas";
 import { TILE_HEIGHT, TILE_WIDTH } from "../core/types";
 const raw_origenY = 200
 
@@ -31,7 +31,7 @@ export function isoToScreen_new(
   const baseY = (position.x + position.y) * TILE_HEIGHT / 2;
 
   /* --- B · convertir a píxeles de pantalla ---------------------------- */
-  let screenX = (baseX - camera.x) * scale + canvas.width / 2;
+  let screenX = (baseX - camera.x) * scale + isometricCanvas.width / 2;
   let screenY = (baseY - camera.y) * scale + getOriginY();
 
   /* --- C · alinear la esquina superior-izquierda del sprite completo -- */
@@ -60,7 +60,7 @@ export function isoToScreen_2(position:{x: number, y: number,z:number}): [number
     const baseX = (position.x - position.y) * TILE_WIDTH ;
     const baseY = (position.x + position.y) * TILE_HEIGHT ;
     let screenX = (baseX - camera.x)* scale //considerar camara y escala
-                    + canvas.width / 2; // centrado horizontal
+                    + isometricCanvas.width / 2; // centrado horizontal
     let screenY = (baseY - camera.y) * scale  + getOriginY();
     screenY = screenY - ((TILE_HEIGHT / 2)  * position.z) *scale 
     return [screenX, screenY];
@@ -80,12 +80,41 @@ export function isoToScreen_2(position:{x: number, y: number,z:number}): [number
      * Si tus sprites miden otra cosa, pon aquí la medida exacta.      */
     const LEVEL_HEIGHT = TILE_HEIGHT/2; 
   
-    let screenX = (baseX - camera.x) * scale + canvas.width / 2;
+    let screenX = (baseX - camera.x) * scale + isometricCanvas.width / 2;
     let screenY = (baseY - camera.y) * scale + getOriginY();
-  
     screenY -= z * LEVEL_HEIGHT * scale;
   
     return [screenX, screenY];
+  }
+  export function screenToIsoCandidates(
+    screenX: number,
+    screenY: number,
+    maxZ: number = 10
+  ): { x: number; y: number; z: number }[] {
+    const halfW = TILE_WIDTH / 2;
+    const halfH = TILE_HEIGHT / 4;
+    const LEVEL_HEIGHT = TILE_HEIGHT / 2;
+  
+    const centerX = screenX - isometricCanvas.width / 2;
+    const centerY = screenY - getOriginY();
+  
+    const candidates: { x: number; y: number; z: number }[] = [];
+  
+    for (let z = 0; z <= maxZ; z++) {
+      const adjustedX = centerX / scale + camera.x;
+      const adjustedY = (centerY + z * LEVEL_HEIGHT * scale) / scale + camera.y;
+  
+      const isoX = (adjustedY / halfH + adjustedX / halfW) / 2;
+      const isoY = (adjustedY / halfH - adjustedX / halfW) / 2;
+  
+      candidates.push({
+        x: Math.round(isoX),
+        y: Math.round(isoY),
+        z,
+      });
+    }
+  
+    return candidates;
   }
 
 /**
@@ -102,7 +131,7 @@ export function screenToIso_v4(
 ): { x: number; y: number; z: number } {
   // 1) Quitar escalado, cámara y origen para obtener “mundo 2-D”
   const worldX =
-    (screenX - canvas.width / 2) / scale + camera.x; // mismo signo que en isoToScreen
+    (screenX - isometricCanvas.width / 2) / scale + camera.x; // mismo signo que en isoToScreen
   const worldY =
     (screenY - getOriginY()) / scale +
     camera.y +
@@ -133,7 +162,7 @@ export function screenToIsoWithZ(
   const scaledTileHeight = TILE_HEIGHT * 2 * scale;
 
   // Paso 1: obtener una posición base x,y suponiendo z = 0
-  const centerX = screenX - canvas.width / 2 + camera.x * scale;
+  const centerX = screenX - isometricCanvas.width / 2 + camera.x * scale;
   const centerY = screenY - getOriginY() + camera.y * scale;
 
   const worldX = centerX / scale;
@@ -176,11 +205,11 @@ export function screenToIsoWithZ(
     zMax = 10
   ): { x: number; y: number; z: number }[] {
     //let screenX = (baseX - camera.x)* scale + canvas.width / 2;
-    let x1 = (mouseX - canvas.width / 2)/scale+ camera.x
+    let x1 = (mouseX - isometricCanvas.width / 2)/scale+ camera.x
     console.log(x1)
 
 
-    const centerX = canvas.width / 2;
+    const centerX = isometricCanvas.width / 2;
     const originY = getOriginY(); // tu origen visual para isoToScreen
     //console.log(mouseX)
     const worldX = (mouseX - centerX) / scale + camera.x;
@@ -228,7 +257,7 @@ export function screenToIsoWithZ(
     const scaledTileWidth = TILE_WIDTH * scale;
     const scaledTileHeight = TILE_HEIGHT * 2 * scale;
   
-    const offsetX = screenX + scaledTileWidth / 2 - canvas.width / 2;
+    const offsetX = screenX + scaledTileWidth / 2 - isometricCanvas.width / 2;
     const offsetY = screenY + scaledTileHeight - getOriginY();
   
     const worldX = offsetX / scale + camera.x;
@@ -250,7 +279,7 @@ export function screenToIsoWithZ(
     const tileW = TILE_WIDTH;
     const tileH = TILE_HEIGHT;
   
-    const centerX = canvas.width / 2;
+    const centerX = isometricCanvas.width / 2;
     const centerY = getOriginY();
   
     // 1. Remover cámara y escala
@@ -272,7 +301,7 @@ export function screenToIso_old(
     mouseY: number,
   ): { x: number; y: number } {
     //console.log(mouseX,mouseY)
-    const centerX = canvas.width / 2;
+    const centerX = isometricCanvas.width / 2;
     const centerY = getOriginY();
   
     // Coordenadas relativas a la cámara y centrado
@@ -294,7 +323,7 @@ export function screenToIso_old(
     screenY: number,
   ): { x: number; y: number } {
     // 📍 nuevo origen visual: donde se dibuja la casilla (0,0)
-    const originScreenX = canvas.width / 2 - camera.x * TILE_WIDTH * scale;
+    const originScreenX = isometricCanvas.width / 2 - camera.x * TILE_WIDTH * scale;
     const originScreenY = getOriginY() - camera.y * TILE_HEIGHT * scale;
   
     // Convertir pixel screen a posición relativa al origen visual

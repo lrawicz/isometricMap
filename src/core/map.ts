@@ -1,7 +1,7 @@
-import { map01 } from "./data/maps/map01"
-import { map02 } from "./data/maps/map02"
-import { map03 } from "./data/maps/map03"
-import { groundLevel, maxZLevel, waterLevel } from "./data/Zlevel"
+import { map01 } from "../data/maps/map01"
+import { map02 } from "../data/maps/map02"
+import { map03 } from "../data/maps/map03"
+import { groundLevel, maxZLevel, waterLevel } from "../data/Zlevel"
 
 export let allMaps:(null|string)[][][][] = []
 export function loadMaps(){

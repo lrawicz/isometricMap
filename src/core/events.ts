@@ -1,9 +1,10 @@
-import { detectTileLevel, getIsoCandidatesFromClick, screenToIso, screenToIso_v4, screenToIsoWithZ } from "../tools/math";
-import { camera, lastMouse, scale, setScale } from "./camera";
+import { detectTileLevel, getIsoCandidatesFromClick, screenToIso, screenToIso_v4, screenToIsoCandidates, screenToIsoWithZ } from "../tools/math";
+import { camera, lastMouse, maxZoom, minZoom, scale, setScale } from "./camera";
 //import { changeMap, getActiveMap, setActiveMap } from "./data/maps/actualMap";
 
-import { waterLevel } from "./data/Zlevel";
+import { waterLevel } from "../data/Zlevel";
 import { changeMap, getActiveMap, setActiveMap } from "./map";
+import { setMenuMessage } from "../menuInfo/menu";
 let isDragging = false
 export function setupCameraControls(canvas: HTMLCanvasElement) {
     canvas.addEventListener("mousedown", (e) => {
@@ -34,17 +35,20 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
       const rect = canvas.getBoundingClientRect();
       const mouseX = e.clientX - rect.left;
       const mouseY = e.clientY - rect.top;
-      const possibles = screenToIso_v4(mouseX,mouseY,0);
-      console.log(possibles)
-      console.log("camera",camera)
-      console.log("scale",scale)
+       //screenToIso_v4(mouseX,mouseY,0);
+       const possibles = screenToIsoCandidates(mouseX,mouseY,0)
+       console.log("possibles")
+      console.log(possibles[0])
+      let messages:string[] =[]
+
+      //console.log("camera",camera)
+      //console.log("scale",scale)
 
       //const nivel = detectTileLevel(mouseX, mouseY, tile.x, tile.y,waterLevel);
       //console.log(`Click en ${tile.x},${tile.y} en nivel visual ${nivel}`);
     });
     canvas.addEventListener("wheel", (e) => {
        // e.preventDefault();
-        const maxZoom = 5
         // 1. Obtener coordenada del mouse relativa al canvas
         const rect = canvas.getBoundingClientRect();
         const mouseX = e.clientX - rect.left;
@@ -57,7 +61,7 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
         // 3. Cambiar scale
         const zoomSpeed = 0.001;
         const delta = e.deltaY * zoomSpeed;
-        const newScale = Math.min(Math.max(scale - delta, 0.5), maxZoom);
+        const newScale = Math.min(Math.max(scale - delta, minZoom), maxZoom);
         console.log(newScale)
         // 4. Calcular nuevo cameraX y cameraY para mantener el mismo mundoX/worldY bajo el mouse
         camera.x = worldX - (mouseX - canvas.width / 2) / newScale;

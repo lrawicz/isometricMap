@@ -1,12 +1,13 @@
-import { canvas, ctx } from "./core/canvas";
+import { isometricCanvas, isometricCtx, menuCanvas, menuCtx } from "./core/canvas";
 import {  setupCameraControls } from "./core/events";
 import { loadTiles } from "./core/tileset";
 import { drawAll } from "./core/renderer";
-import { addObjects } from "./core/data/boats";
+import { addObjects } from "./data/boats";
 import { scale } from "./core/camera";
 import { getActiveMap, loadMaps } from "./core/map";
+import { drawInfo } from "./menuInfo/menu";
 async function start() {
-  setupCameraControls(canvas);
+  setupCameraControls(isometricCanvas);
   await loadTiles();
   loadMaps()
   addObjects()
@@ -17,15 +18,30 @@ function sleep (time:number) {
 }
 
 async function loop() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = "#555555";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.save();
-    ctx.translate(0, 0);
-    ctx.scale(scale, scale);
+    isometricCtx.clearRect(0, 0, isometricCanvas.width, isometricCanvas.height);
+    menuCtx.clearRect(0, 0, menuCanvas.width, menuCanvas.height);
+    
+    
+    isometricCtx.fillStyle = "#555555";
+    menuCtx.fillStyle = "#555555";
+
+
+    isometricCtx.fillRect(0, 0, isometricCanvas.width, isometricCanvas.height);
+    menuCtx.fillRect(0, 0, isometricCanvas.width, isometricCanvas.height);
+
+    isometricCtx.save();
+    menuCtx.save();
+    
+    isometricCtx.translate(0, 0);
+    isometricCtx.scale(scale, scale);
+
+    drawInfo()
     drawAll();
-    ctx.restore();
-    //await sleep(1000/60)
+    
+    isometricCtx.restore();
+    menuCtx.restore();
+    //menu
+    await sleep(1000/30)
     requestAnimationFrame(loop);
 }
 

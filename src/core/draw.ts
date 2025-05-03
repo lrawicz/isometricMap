@@ -1,6 +1,6 @@
 import { getScaleToFit, isoToScreen } from "../tools/math";
 import { scale } from "./camera";
-import { ctx } from "./canvas";
+import { isometricCtx } from "./canvas";
 import { Direction, TILE_HEIGHT, TILE_WIDTH } from "./types";
 
 export function drawSprite1x1(
@@ -29,65 +29,119 @@ export function drawSprite1x1(
     const dx = sx - dW / 2;
     const dy = sy - dH;
   
-    ctx.save();
+    isometricCtx.save();
   
     if (flip) {
       // Invertimos el eje X alrededor del centro de la loseta
-      ctx.translate(dx + dW / 2, 0); // trasladamos al centro
-      ctx.scale(-1, 1);              // espejado
-      ctx.translate(- (dx + dW / 2), 0); // volvemos
+      isometricCtx.translate(dx + dW / 2, 0); // trasladamos al centro
+      isometricCtx.scale(-1, 1);              // espejado
+      isometricCtx.translate(- (dx + dW / 2), 0); // volvemos
   
-      ctx.drawImage(tile, dx, dy, dW, dH);
+      isometricCtx.drawImage(tile, dx, dy, dW, dH);
     } else {
-      ctx.drawImage(tile, dx, dy, dW, dH);
+      isometricCtx.drawImage(tile, dx, dy, dW, dH);
     }
   
-    ctx.restore();
+    isometricCtx.restore();
   }
-export function drawSprite1x1_2(
-    position:{x:number,y:number,z:number},
-    direction:Direction,
-    tileNW:HTMLImageElement,
-    tileSE:HTMLImageElement
-  ) {
-    //position
-    //direction
-    //tile
-    
-    const [sx, sy] = isoToScreen({...position});
-    const flip = ["NE","SW"].includes(direction)
-    const tile:HTMLImageElement = ["NE","NW"].includes(direction)?tileNW:tileSE
+
+export interface BoatSize {
+  /** Nº de losetas desde la popa hasta la proa                       */
+  length: number;
+  /** Nº de losetas de manga (babor‑estribor). Normalmente 1 ó 2      */
+  beam:   number;
+}
+// -----------------------------------------------------------
+// vector unitario de avance por loseta según el rumbo
+// -----------------------------------------------------------
+const DIR_VEC: Record<Direction, { dx: number; dy: number }> = {
+  NE: { dx:  1, dy: -1 },
+  SE: { dx:  1, dy:  1 },
+  SW: { dx: -1, dy:  1 },
+  NW: { dx: -1, dy: -1 },
+};
+
+// -----------------------------------------------------------
+// Dibuja un barco cuyo ancla es la POPA (bottom‑center del tile)
+// -----------------------------------------------------------
+export function drawBoat(
+  position:   { x: number; y: number; z: number }, // loseta de la popa
+  direction:  Direction,
+  size:       { length: number; beam: number },
+  tileNW:     HTMLImageElement,
+  tileSE:     HTMLImageElement
+) {
+  /* 1 — pantallazo de la POPA (ancla vertical) */
+  const [sternX, sternY] = isoToScreen(position);
+
+  /* 2 — calculamos el CENTRO del footprint  ------------------------- */
+  const v               = DIR_VEC[direction];               // vector avance
+  const halfLen         = (size.length - 1) / 2;            // desplazamiento medio
+  const halfBeam        = (size.beam   - 1) / 2;
+
+  // vector perpendicular para la manga (gira 90° => (dy,‑dx) )
+  const p               = { dx: v.dy, dy: -v.dx };
+
+  const centerTileX     = position.x + v.dx * halfLen + p.dx * halfBeam;
+  const centerTileY     = position.y + v.dy * halfLen + p.dy * halfBeam;
+  let [centerX]       = isoToScreen({ x: centerTileX, y: centerTileY, z: position.z });
+
+  /* 3 — sprite, flip, caja destino ---------------------------------- */
+  const flip = direction === "NE" || direction === "SW";
+  const tile = direction === "NE" || direction === "NW" ? tileNW : tileSE;
+
+  const { horz, vert } = footprintSpan(size, direction);      // igual que antes
+  const boxW = horz * TILE_WIDTH  * scale;
+  const boxH = vert * TILE_HEIGHT * scale;
+
+  const factor = getScaleToFit(tile.width, tile.height, boxW, boxH);
+  const dW = tile.width  * factor;
+  const dH = tile.height * factor;
+
+  /* 4 — posición final:             *
+   *     X centrado en centreX       *
+   *     Y apoyado en sternY         */
+  let dx = centerX - dW / 2;
+  let dy = sternY  - dH ;
   
-    // Rectángulo “caja” 2:1 de UNA loseta (ya con escala global)
-    const boxH = TILE_HEIGHT  * scale;
-    const boxW = TILE_WIDTH * scale;
-  
-    // Factor de escalado manteniendo proporción del PNG
-    
-    const factor = getScaleToFit(tile.width, tile.height, boxW, boxH);
-  
-    let dW = TILE_WIDTH * factor;
-    let dH = TILE_HEIGHT * factor;
-  
-    // dW = tile.width * scale //* factor ;
-    //  dH = tileSize.height *2 * scale //* factor;
-    // Coordenadas destino (bottom-center anclado al suelo)
-    const dx = sx - dW / 2;
-    const dy = sy - dH;
-  
-    ctx.save();
-    ctx.drawImage(tile, sx, sy, dW, dH);
-  
-    // if (flip) {
-    //   ctx.scale(-1, 1);
-    //   // Como el sistema de coordenadas está invertido en X, reflejamos el dx horizontalmente
-    //   ctx.drawImage(tile, -dx - dW, dy, dW, dH);
-    // } else {
-    //   ctx.drawImage(tile, sx, sy, dW, dH);
-    // }
-    ctx.restore();
-  
-  
-    //ctx.drawImage(tile, dx, dy, dW, dH);
-  
+
+  isometricCtx.save();
+  if (flip) {
+    isometricCtx.translate(dx + dW / 2, 0);
+    isometricCtx.scale(-1, 1);
+    isometricCtx.translate(-(dx + dW / 2), 0);
   }
+  isometricCtx.drawImage(tile, dx, dy, dW, dH);
+  isometricCtx.restore();
+}
+
+
+/**
+ * Dado el tamaño real del casco (length × beam) y el rumbo,
+ * devuelve cuántas losetas abarca el sprite en la pantalla:
+ *   – `horz`: nº de losetas que ocupa a lo largo del eje X “isométrico”
+ *   – `vert`: nº de losetas que ocupa a lo largo del eje Y “isométrico”
+ *
+ * Ejemplos:
+ *   size = { length: 3, beam: 1 }
+ *          dir  "NE" → { horz: 3, vert: 1 }
+ *          dir  "SE" → { horz: 1, vert: 3 }
+ *
+ *   size = { length: 2, beam: 2 }
+ *          dir  "NW" → { horz: 2, vert: 2 }  // cuadrado, se ve igual
+ */
+function footprintSpan(
+  { length, beam }: BoatSize,
+  dir: Direction
+): { horz: number; vert: number } {
+
+  // Para rumbos que “avanzan” hacia la derecha (NE/NW), la eslora
+  // se proyecta sobre el eje X de la pantalla; la manga, sobre el Y.
+  if (dir === "NE" || dir === "NW") {
+    return { horz: length, vert: beam };
+  }
+
+  // Para rumbos que avanzan hacia la izquierda (SE/SW) ocurre lo contrario:
+  // la eslora se proyecta sobre el eje Y y la manga sobre el X.
+  return { horz: beam, vert: length };
+}
