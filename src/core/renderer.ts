@@ -4,7 +4,7 @@ import { isometricCtx } from "./canvas";
 import { allObjects, Entity } from "../data/boats";
 import { scale } from "./camera";
 import { getActiveMap } from "./map";
-import { drawBoat, drawSprite1x1 } from "./draw";
+import { drawBoat, drawCastle, drawSprite1x1 } from "./draw";
 import { TILE_HEIGHT, TILE_WIDTH } from "./types";
 
 
@@ -25,5 +25,7 @@ export function drawAll() {
       const tile = tiles[tipo as keyof typeof tiles];
       drawSprite1x1({x, y,z},"NW",tile,tile);
     }
+
   }}}
+drawCastle()
 }
