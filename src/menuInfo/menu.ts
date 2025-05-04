@@ -3,6 +3,7 @@ import { menuCtx } from "../core/canvas";
 import { waterLevel } from "../data/Zlevel";
 
 let messages:string[]=["Hello World"]
+export let logData:any={}
 export function drawInfo(){
     const fontSize = 22
     menuCtx.fillStyle = "#FFFF";
@@ -12,9 +13,14 @@ export function drawInfo(){
     messages.push(`Camera.x: ${camera.x.toFixed(2)}`)
     messages.push(`Camera.y: ${camera.y.toFixed(2)}`)
     messages.push(`nivel del agua: ${waterLevel+1}`)
+    messages.push(`-------------`)
+    messages.push(JSON.stringify(logData,null,2))
     setMenuMessage(messages)
     messages.map((message,index)=>{
-        menuCtx.fillText(message,10,40+(fontSize*1.2)*index);
+        message.split("\n").map((msg:string,index2)=>{
+            menuCtx.fillText(msg,10,40+(fontSize*1.2)*index + (fontSize)*index2);
+
+        })
     })
 }
 
@@ -23,4 +29,7 @@ export function setMenuMessage(text:string[]){
 }
 export function getMenuMessage(){
     return messages
+}
+export function setLogData(data:any){
+    logData = data
 }
