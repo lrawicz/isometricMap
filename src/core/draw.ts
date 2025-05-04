@@ -145,3 +145,23 @@ function footprintSpan(
   // la eslora se proyecta sobre el eje Y y la manga sobre el X.
   return { horz: beam, vert: length };
 }
+function drawSquare(x:number,y:number,size:number = 20){
+  isometricCtx.fillStyle = "#FF0000";
+  isometricCtx.fillRect (x,y, size, size)
+}
+export function drawCastle(){
+  let size:{x:number,y:number,z:number}={
+    x:6,
+    y:6,
+    z:8
+  }
+  let [x,y] = isoToScreen({x:-(size.x+1),y:-2,z:groundLevel})
+  drawSquare(x,y)
+  let tile = tiles.castleSE
+  const boxW = TILE_WIDTH  * scale*(size.x-1);
+  const boxH = TILE_HEIGHT * scale*(size.y-1);
+  const factor = getScaleToFit(tile.width, tile.height, boxW, boxH);
+  isometricCtx.save();
+  isometricCtx.drawImage(tile, x, y, boxW, boxH);
+  isometricCtx.restore();
+}
