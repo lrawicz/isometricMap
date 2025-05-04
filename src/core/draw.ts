@@ -152,18 +152,19 @@ function drawSquare(x:number,y:number,size:number = 20){
   isometricCtx.fillRect (x,y, size, size)
 }
 export function drawCastle(){
-  let size:{x:number,y:number,z:number}={
+  let size:{x:number,y:number}={
     x:6,
-    y:6,
-    z:8
+    y:6
   }
-  let [x,y] = isoToScreen({x:-(size.x+1),y:-2,z:groundLevel})
-  drawSquare(x,y)
+  let [x,y] = isoToScreen({x:0,y:0,z:groundLevel}) 
   let tile = tiles.castleSE
-  const boxW = TILE_WIDTH  * scale*(size.x-1);
-  const boxH = TILE_HEIGHT * scale*(size.y-1);
-  const factor = getScaleToFit(tile.width, tile.height, boxW, boxH);
+  drawSquare(x,y)
+  const boxW = TILE_WIDTH  * scale*(size.x);
+  const boxH = TILE_HEIGHT * scale*(size.y);
+  //const factor = getScaleToFit(tile.width, tile.height, boxW, boxH);
   isometricCtx.save();
+  x = x-boxW/2
+  y = y-boxH/2
   isometricCtx.drawImage(tile, x, y, boxW, boxH);
   isometricCtx.restore();
 }
