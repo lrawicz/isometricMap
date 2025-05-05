@@ -15,6 +15,7 @@ export const tiles = {
     shipNW: new Image(),
     shipSE: new Image(),
     castleSE: new Image(),
+    star: new Image(),
   };
 export function loadTiles(): Promise<void> {
     tiles.water.src = "public/tiles/waterCube.png";
@@ -28,6 +29,7 @@ export function loadTiles(): Promise<void> {
     tiles.shipNW.src = "public/objects/ship-NW.svg";
     tiles.shipSE.src = "public/objects/ship-SE.svg";
     tiles.castleSE.src = "public/escenario/castle-SE.png";
+    tiles.star.src = "public/icons/arrow.png";
   
     return Promise.all(Object.values(tiles).map(img => new Promise(res => img.onload = res))).then(() => {});
   }

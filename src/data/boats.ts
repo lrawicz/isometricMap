@@ -16,7 +16,7 @@ export interface Entity {
     tileSE:any
   }
 export const allObjects:Entity[]= [
-     { id: "boat", overTile:"water"    ,position:{y:38, x:38},size:{beam:1,length:1},direction:"SE",  baseSize: { width: 1, height: 1 }, tileNW:tiles.boatNW,tileSE:tiles.boatSE},
+     { id: "boat", overTile:"water"    ,position:{y:39, x:39},size:{beam:1,length:1},direction:"SE",  baseSize: { width: 1, height: 1 }, tileNW:tiles.boatNW,tileSE:tiles.boatSE},
      //{ id: "boat", overTile:"water"    ,position:{y:33, x:38},size:{beam:1,length:2},direction:"NW",  baseSize: { width: 1, height: 2 }, tileNW:tiles.boatNW,tileSE:tiles.boatSE},
      //{ id: "boat", overTile:"water"    ,position:{y:35, x:38},size:{beam:2,length:2},direction:"NW",  baseSize: { width: 2, height: 2 }, tileNW:tiles.boatNW,tileSE:tiles.boatSE},
      //{ id: "yatch-002",overTile:"water",position:{y:37, x:38},direction:"SE",  baseSize: { width: 1, height: 1 }, tileNW:tiles.yatchNW,tileSE:tiles.yatchSE},
