@@ -4,7 +4,7 @@ import { isometricCanvas } from "../core/canvas";
 import { TILE_HEIGHT, TILE_WIDTH } from "../core/types";
 const raw_origenY = 200
 
-function getOriginY(){
+export function getOriginY(){
   return 200
   return raw_origenY + TILE_HEIGHT + (TILE_HEIGHT / 2) * scale;
 }

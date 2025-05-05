@@ -147,7 +147,7 @@ function footprintSpan(
   // la eslora se proyecta sobre el eje Y y la manga sobre el X.
   return { horz: beam, vert: length };
 }
-function drawSquare(x:number,y:number,size:number = 20){
+export function drawSquare(x:number,y:number,size:number = 20){
   isometricCtx.fillStyle = "#FF0000";
   isometricCtx.fillRect (x,y, size, size)
 }

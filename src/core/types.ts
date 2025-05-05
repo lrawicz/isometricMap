@@ -1,3 +1,5 @@
+import { scale } from "./camera";
+
 export type Direction = "NW" | "NE" | "SE" | "SW";
 
 
@@ -9,3 +11,4 @@ const dirVec: Record<Direction, { dx: number; dy: number }> = {
 };
 export const TILE_WIDTH = 64;
 export const TILE_HEIGHT = 64;
+export const LEVEL_HEIGHT = TILE_HEIGHT/2 *scale; 
