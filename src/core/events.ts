@@ -1,10 +1,11 @@
-import { detectTileLevel, getIsoCandidatesFromClick, screenToIso, screenToIso_v4, screenToIsoCandidates, screenToIsoWithZ } from "../tools/math";
+import { detectTileLevel, getIsoCandidatesFromClick, screenToIsoCandidates } from "../tools/math";
 import { camera, lastMouse, maxZoom, minZoom, scale, setScale } from "./camera";
 //import { changeMap, getActiveMap, setActiveMap } from "./data/maps/actualMap";
 
 import { waterLevel } from "../data/Zlevel";
 import { changeMap, getActiveMap, setActiveMap } from "./map";
 import { setMenuMessage } from "../menuInfo/menu";
+import { screenToIso, screenToIso2, screenToIso_byChatGPT } from "../tools/screenToIso";
 let isDragging = false
 export function setupCameraControls(canvas: HTMLCanvasElement) {
     canvas.addEventListener("mousedown", (e) => {
@@ -36,7 +37,7 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
       const mouseX = e.clientX - rect.left;
       const mouseY = e.clientY - rect.top;
        //screenToIso_v4(mouseX,mouseY,0);
-       const possibles = screenToIsoCandidates(mouseX,mouseY,0)
+       const possibles = screenToIso_byChatGPT(mouseX,mouseY)
        console.log("possibles")
       console.log(possibles[0])
       let messages:string[] =[]
