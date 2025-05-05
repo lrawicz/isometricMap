@@ -4,8 +4,11 @@ import { loadTiles } from "./core/tileset";
 import { drawAll } from "./core/renderer";
 import { addObjects } from "./data/boats";
 import { scale } from "./core/camera";
-import { getActiveMap, loadMaps } from "./core/map";
+import { loadMaps } from "./core/map";
 import { drawInfo } from "./menuInfo/menu";
+
+const FramesPerSecond = 24
+
 async function start() {
   setupCameraControls(isometricCanvas);
   await loadTiles();
@@ -41,7 +44,7 @@ async function loop() {
     isometricCtx.restore();
     menuCtx.restore();
     //menu
-    await sleep(1000/30)
+    await sleep(1000/FramesPerSecond)
     requestAnimationFrame(loop);
 }
 
