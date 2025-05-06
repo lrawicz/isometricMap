@@ -51,7 +51,7 @@ export interface BoatSize {
   /** Nº de losetas desde la popa hasta la proa                       */
   length: number;
   /** Nº de losetas de manga (babor‑estribor). Normalmente 1 ó 2      */
-  beam:   number;
+  width:   number;
 }
 // -----------------------------------------------------------
 // vector unitario de avance por loseta según el rumbo
@@ -69,7 +69,7 @@ const DIR_VEC: Record<Direction, { dx: number; dy: number }> = {
 export function drawBoat(
   position:   { x: number; y: number; z: number }, // loseta de la popa
   direction:  Direction,
-  size:       { length: number; beam: number },
+  size:       BoatSize,
   tileNW:     HTMLImageElement,
   tileSE:     HTMLImageElement
 ) {
@@ -79,13 +79,13 @@ export function drawBoat(
   /* 2 — calculamos el CENTRO del footprint  ------------------------- */
   const v               = DIR_VEC[direction];               // vector avance
   const halfLen         = (size.length - 1) / 2;            // desplazamiento medio
-  const halfBeam        = (size.beam   - 1) / 2;
+  const halfWidth        = (size.width   - 1) / 2;
 
   // vector perpendicular para la manga (gira 90° => (dy,‑dx) )
   const p               = { dx: v.dy, dy: -v.dx };
 
-  const centerTileX     = position.x + v.dx * halfLen + p.dx * halfBeam;
-  const centerTileY     = position.y + v.dy * halfLen + p.dy * halfBeam;
+  const centerTileX     = position.x + v.dx * halfLen + p.dx * halfWidth;
+  const centerTileY     = position.y + v.dy * halfLen + p.dy * halfWidth;
   let [centerX]       = isoToScreen({ x: centerTileX, y: centerTileY, z: position.z });
 
   /* 3 — sprite, flip, caja destino ---------------------------------- */
@@ -133,19 +133,19 @@ export function drawBoat(
  *          dir  "NW" → { horz: 2, vert: 2 }  // cuadrado, se ve igual
  */
 function footprintSpan(
-  { length, beam }: BoatSize,
+  { length, width }: BoatSize,
   dir: Direction
 ): { horz: number; vert: number } {
 
   // Para rumbos que “avanzan” hacia la derecha (NE/NW), la eslora
   // se proyecta sobre el eje X de la pantalla; la manga, sobre el Y.
   if (dir === "NE" || dir === "NW") {
-    return { horz: length, vert: beam };
+    return { horz: length, vert: width };
   }
 
   // Para rumbos que avanzan hacia la izquierda (SE/SW) ocurre lo contrario:
   // la eslora se proyecta sobre el eje Y y la manga sobre el X.
-  return { horz: beam, vert: length };
+  return { horz: width, vert: length };
 }
 export function drawSquare(x:number,y:number,size:number = 20){
   isometricCtx.fillStyle = "#FF0000";
