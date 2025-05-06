@@ -32,10 +32,17 @@ export function generateMapWithZ(map:(null|string)[][]):(null|string)[][][]{
         for (let y = 0; y < map.length; y++) {
             tmp[z].push([])
             for (let x = 0; x < map[0].length; x++) {
-                tmp[z][y].push(map[y][x])
+                tmp[z][y].push(null)
                 //tmp[z][y][x] = map[y][x]
+
+                //water case
                 if(z<=waterLevel && tmp[z][y][x] === null) tmp[z][y][x] =  "water" //add water level
-                //if(z>=groundLevel) tmp[z][y][x] =map[y][x] //build until ground
+
+
+                //ground case
+                if(map[y][x] ==="ground"){
+                    if(z<=groundLevel) tmp[z][y][x] =map[y][x] //build until ground
+                }
                 //tmp[z][y][x] = "water"
             }
         }
