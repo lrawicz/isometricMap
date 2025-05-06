@@ -18,18 +18,18 @@ export const tiles = {
     star: new Image(),
   };
 export function loadTiles(): Promise<void> {
-    tiles.water.src = "public/tiles/waterCube.png";
-    tiles.dock.src = "public/tiles/landCube.png";
-    tiles.boat.src = "public/tiles/tronco.png";
-    tiles.land.src = "public/tiles/land.png";
-    tiles.boatNW.src = "public/objects/png/boat-NW.png";
-    tiles.boatSE.src = "public/objects/png/boat-SE.png";
-    tiles.yatchNW.src = "public/objects/superLancha-NW.svg";
-    tiles.yatchSE.src = "public/objects/superLancha-SE.svg";
-    tiles.shipNW.src = "public/objects/ship-NW.svg";
-    tiles.shipSE.src = "public/objects/ship-SE.svg";
-    tiles.castleSE.src = "public/escenario/castle-SE.png";
-    tiles.star.src = "public/icons/arrow.png";
+    tiles.water.src = "images/tiles/waterCube.png";
+    tiles.dock.src = "images/tiles/landCube.png";
+    tiles.boat.src = "images/tiles/tronco.png";
+    tiles.land.src = "images/tiles/land.png";
+    tiles.boatNW.src = "images/objects/png/boat-NW.png";
+    tiles.boatSE.src = "images/objects/png/boat-SE.png";
+    tiles.yatchNW.src = "images/objects/superLancha-NW.svg";
+    tiles.yatchSE.src = "images/objects/superLancha-SE.svg";
+    tiles.shipNW.src = "images/objects/ship-NW.svg";
+    tiles.shipSE.src = "images/objects/ship-SE.svg";
+    tiles.castleSE.src = "images/escenario/castle-SE.png";
+    tiles.star.src = "images/icons/arrow.png";
   
     return Promise.all(Object.values(tiles).map(img => new Promise(res => img.onload = res))).then(() => {});
   }
