@@ -5,7 +5,7 @@ export function calcHypotenuse(width:number,height:number){
 
 export const tiles = {
     water: new Image(),
-    dock: new Image(),
+    ground: new Image(),
     boat: new Image(),
     land: new Image(),
     boatNW: new Image(),
@@ -19,7 +19,7 @@ export const tiles = {
   };
 export function loadTiles(): Promise<void> {
     tiles.water.src = "images/tiles/waterCube.png";
-    tiles.dock.src = "images/tiles/landCube.png";
+    tiles.ground.src = "images/tiles/landCube.png";
     tiles.boat.src = "images/tiles/tronco.png";
     tiles.land.src = "images/tiles/land.png";
     tiles.boatNW.src = "images/objects/png/boat-NW.png";
