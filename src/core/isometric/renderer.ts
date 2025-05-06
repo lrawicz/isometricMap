@@ -1,7 +1,7 @@
 import { isoToScreen } from "../tools/math";
 import { tiles } from "./tileset";
-import { isometricCtx } from "./canvas";
-import { allObjects, Entity } from "../data/boats";
+import { isometricCtx } from "../canvas";
+import { allObjects, Entity } from "../../data/boats";
 import { scale } from "./camera";
 import { getActiveMap } from "./map";
 import { drawBoat, drawCastle, drawSprite1x1 } from "./draw";

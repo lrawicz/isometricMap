@@ -1,7 +1,7 @@
-import { groundLevel } from "../data/Zlevel";
+import { groundLevel } from "../../data/Zlevel";
 import { getScaleToFit, isoToScreen } from "../tools/math";
 import { scale } from "./camera";
-import { isometricCtx } from "./canvas";
+import { isometricCtx } from "../canvas";
 import { tiles } from "./tileset";
 import { Direction, TILE_HEIGHT, TILE_WIDTH } from "./types";
 

@@ -1,8 +1,9 @@
-import { camera, scale } from "../core/camera";
+
 import { isometricCanvas } from "../core/canvas";
-import { drawSquare } from "../core/draw";
-import { LEVEL_HEIGHT, TILE_HEIGHT, TILE_WIDTH } from "../core/types";
-import { setLogData } from "../menuInfo/menu";
+
+import { camera, scale } from "../core/isometric/camera";
+import { LEVEL_HEIGHT, TILE_HEIGHT, TILE_WIDTH } from "../core/isometric/types";
+import { setLogData } from "../core/menu/menu";
 import { getOriginY } from "./math";
 
 export function screenToIso(screenX:number,screenY:number){

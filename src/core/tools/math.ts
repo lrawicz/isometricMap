@@ -1,7 +1,8 @@
 
-import { camera, scale } from "../core/camera";
-import { isometricCanvas } from "../core/canvas";
-import { TILE_HEIGHT, TILE_WIDTH } from "../core/types";
+import { isometricCanvas } from "../canvas";
+import { camera, scale } from "../isometric/camera";
+import { TILE_HEIGHT, TILE_WIDTH } from "../isometric/types";
+
 const raw_origenY = 200
 
 export function getOriginY(){

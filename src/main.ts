@@ -1,11 +1,11 @@
 import { isometricCanvas, isometricCtx, menuCanvas, menuCtx } from "./core/canvas";
-import {  setupCameraControls } from "./core/events";
-import { loadTiles } from "./core/tileset";
-import { drawAll } from "./core/renderer";
 import { addObjects } from "./data/boats";
-import { scale } from "./core/camera";
-import { loadMaps } from "./core/map";
-import { drawInfo } from "./menuInfo/menu";
+import { drawInfo } from "./core/menu/menu";
+import { loadTiles } from "./core/isometric/tileset";
+import { loadMaps } from "./core/isometric/map";
+import { scale } from "./core/isometric/camera";
+import { drawAll } from "./core/isometric/renderer";
+import { setupCameraControls } from "./core/isometric/events";
 
 const FramesPerSecond = 24
 

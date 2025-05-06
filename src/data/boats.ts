@@ -1,7 +1,7 @@
-import { BoatSize } from "../core/draw";
-import { getActiveMap, setActiveMap } from "../core/map";
-import { tiles } from "../core/tileset";
-//import { getActiveMap, setActiveMap } from "./maps/actualMap";
+//import { BoatSize } from "../core/draw";
+import { BoatSize } from "../core/isometric/draw";
+import { getActiveMap, setActiveMap } from "../core/isometric/map";
+import { tiles } from "../core/isometric/tileset";
 
 import { groundLevel, maxZLevel, waterLevel } from "./Zlevel";
 

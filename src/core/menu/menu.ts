@@ -1,6 +1,6 @@
-import { camera, maxZoom, minZoom, scale } from "../core/camera";
-import { menuCtx } from "../core/canvas";
-import { waterLevel } from "../data/Zlevel";
+import { waterLevel } from "../../data/Zlevel";
+import { camera, maxZoom, minZoom, scale } from "../isometric/camera";
+import { menuCtx } from "../canvas";
 
 let messages:string[]=["Hello World"]
 export let logData:any={}
