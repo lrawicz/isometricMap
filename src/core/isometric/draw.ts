@@ -1,9 +1,12 @@
 import { groundLevel } from "../../data/Zlevel";
-import { getScaleToFit, isoToScreen } from "../tools/math";
+import { getScaleToFit } from "../tools/math";
 import { scale } from "./camera";
 import { isometricCtx } from "../canvas";
 import { tiles } from "./tileset";
-import { Direction, TILE_HEIGHT, TILE_WIDTH } from "./types";
+import { Direction } from "./types";
+import { tileHeight, tileWidth } from "./tileSize";
+import { isoToScreen } from "../tools/isoToScreen";
+
 
 export function drawSprite1x1(
     position: { x: number; y: number; z: number },
@@ -19,8 +22,8 @@ export function drawSprite1x1(
       ["NE", "NW"].includes(direction) ? tileNW : tileSE;
   
     // Caja 2 : 1 (ya con escala global)
-    const boxW = TILE_WIDTH  * scale;
-    const boxH = TILE_HEIGHT * scale;
+    const boxW = tileWidth();
+    const boxH = tileHeight();
   
     // Escalamos la imagen para que encaje en la caja manteniendo proporción
     const factor = getScaleToFit(tile.width, tile.height, boxW, boxH);
@@ -39,9 +42,9 @@ export function drawSprite1x1(
       isometricCtx.scale(-1, 1);              // espejado
       isometricCtx.translate(- (dx + dW / 2), 0); // volvemos
   
-      isometricCtx.drawImage(tile, dx, dy, dW, dH);
+      isometricCtx.drawImage(tile, dx, dy, tileWidth(), tileHeight()*2);
     } else {
-      isometricCtx.drawImage(tile, dx, dy, dW, dH);
+      isometricCtx.drawImage(tile, dx, dy, tileWidth(), tileHeight()*2);
     }
   
     isometricCtx.restore();
@@ -73,6 +76,11 @@ export function drawBoat(
   tileNW:     HTMLImageElement,
   tileSE:     HTMLImageElement
 ) {
+  position.x= 37
+  position.y= 37
+  size.length =4
+  size.width =3
+  direction = "NW"
   /* 1 — pantallazo de la POPA (ancla vertical) */
   const [sternX, sternY] = isoToScreen(position);
 
@@ -93,12 +101,12 @@ export function drawBoat(
   const tile = direction === "NE" || direction === "NW" ? tileNW : tileSE;
 
   const { horz, vert } = footprintSpan(size, direction);      // igual que antes
-  const boxW = horz * TILE_WIDTH  * scale;
-  const boxH = vert * TILE_HEIGHT * scale;
+  const boxW = horz * tileWidth();
+  const boxH = vert * tileHeight();
 
   const factor = getScaleToFit(tile.width, tile.height, boxW, boxH);
-  const dW = tile.width  * factor;
-  const dH = tile.height * factor;
+  let dW = tile.width  * factor;
+  let dH = tile.height * factor;
 
   /* 4 — posición final:             *
    *     X centrado en centreX       *
@@ -113,7 +121,32 @@ export function drawBoat(
     isometricCtx.scale(-1, 1);
     isometricCtx.translate(-(dx + dW / 2), 0);
   }
-  isometricCtx.drawImage(tile, dx, dy, dW, dH);
+  switch(size.length){
+    case 1:
+      dW = dW *2/4
+      dH = dH *2/4
+      dx = dx * 3/2
+      dy = dy *3/2
+      break;
+    case 2:
+      dx = dx + dW/4
+      dy = dy + dH/4
+      break
+    case 3:
+      dW = dW *3/4
+      dH = dH *3/4
+      dx = dx + dW/4
+      dy = dy + dH/4
+      break
+    case 4:
+      dW = dW *3/4
+      dH = dH *3/4
+      dx = dx + dW/4
+      dy = dy + dH/4
+      break
+  }
+  drawSquare(dx,dy)
+  isometricCtx.drawImage(tile, dx , dy , dW, dH);
   isometricCtx.restore();
 }
 
@@ -159,8 +192,8 @@ export function drawCastle(){
   let [x,y] = isoToScreen({x:0,y:0,z:groundLevel}) 
   let tile = tiles.castleSE
   drawSquare(x,y)
-  const boxW = TILE_WIDTH  * scale*(size.x);
-  const boxH = TILE_HEIGHT * scale*(size.y);
+  const boxW = tileWidth()  * scale*(size.x);
+  const boxH = tileHeight() * scale*(size.y);
   //const factor = getScaleToFit(tile.width, tile.height, boxW, boxH);
   isometricCtx.save();
   x = x-boxW/2

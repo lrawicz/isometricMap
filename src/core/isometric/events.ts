@@ -1,8 +1,9 @@
 import { camera, lastMouse, maxZoom, minZoom, scale, setScale } from "./camera";
 //import { changeMap, getActiveMap, setActiveMap } from "./data/maps/actualMap";
 
-import { changeMap, getActiveMap } from "./map";
-import {  screenToIso_byChatGPT } from "../tools/screenToIso";
+import { changeMap, getActiveMap, setActiveMap } from "./map";
+import {  screenToIso_byChatGPT, screenToIsoMultipleZ } from "../tools/screenToIso";
+import { setSelectedTile } from "./selectedTile";
 let isDragging = false
 export function setupCameraControls(canvas: HTMLCanvasElement) {
     canvas.addEventListener("mousedown", (e) => {
@@ -34,9 +35,10 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
       const mouseX = e.clientX - rect.left;
       const mouseY = e.clientY - rect.top;
        //screenToIso_v4(mouseX,mouseY,0);
-       const possibles = screenToIso_byChatGPT(mouseX,mouseY)
-       console.log("possibles")
-      console.log(possibles[0])
+       
+       const possibles = screenToIsoMultipleZ(mouseX,mouseY)
+      console.log(possibles[1])
+      setSelectedTile(possibles[1])
       let messages:string[] =[]
 
       //console.log("camera",camera)

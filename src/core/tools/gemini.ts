@@ -1,7 +1,7 @@
 
 import { isometricCanvas } from "../canvas";
 import { camera, scale } from "../isometric/camera";
-import { LEVEL_HEIGHT, TILE_HEIGHT, TILE_WIDTH } from "../isometric/types";
+import { levelHeight, tileHeight, tileWidth } from "../isometric/tileSize";
 import { setLogData } from "../menu/menu";
 import { getOriginY, isoToScreen } from "./math";
 /**
@@ -23,9 +23,8 @@ export function screenToIsoTile_Gemini(
 
   const validCandidates: { x: number; y: number; z: number }[] = [];
 
-  const halfW = TILE_WIDTH / 2;
-  const halfH = TILE_HEIGHT / 4; // Media altura de la proyección XY
-  const LEVEL_HEIGHT_WITH_SCALE = LEVEL_HEIGHT * scale; // Altura real de un nivel en píxeles, escalada
+  const halfW = tileWidth() / 2;
+  const halfH = tileHeight() / 4; // Media altura de la proyección XY
 
   const centerX = screenX - isometricCanvas.width / 2;
   const centerY = screenY - getOriginY() - isometricCanvas.height / 2;;
@@ -50,7 +49,7 @@ export function screenToIsoTile_Gemini(
     // (screenY - getOriginY()) / scale + camera.y + z * LEVEL_HEIGHT = baseY
 
     // La base Y (antes de la proyección isotextura y de la cámara)
-    const baseAdjustedY = centerY / scale + camera.y + (z * LEVEL_HEIGHT);
+    const baseAdjustedY = centerY / scale + camera.y + (z * levelHeight());
 
     // La base X (antes de la proyección isotextura y de la cámara)
     const baseAdjustedX = centerX / scale + camera.x;
@@ -89,8 +88,8 @@ export function screenToIsoTile_Gemini(
     // visual del tile en la pantalla para este nivel Z.
     // El área visual es el diamante base más la "cara" vertical.
 
-    const diamondWidth = TILE_WIDTH * scale;
-    const diamondHeight = (TILE_HEIGHT / 2) * scale; // Altura del diamante base proyectado XY
+    const diamondWidth = tileWidth();
+    const diamondHeight = (tileHeight() / 2); // Altura del diamante base proyectado XY
 
     // Condición para estar dentro del diamante base (usando la fórmula |x|/a + |y|/b <= 1)
     const isInsideDiamondBase =
@@ -100,7 +99,7 @@ export function screenToIsoTile_Gemini(
     // Condición para estar dentro de la altura vertical del nivel sobre el diamante base
     // relativeMouseY < 0  -> El clic está por encima de la base proyectada
     // relativeMouseY >= -LEVEL_HEIGHT_PX -> El clic está por encima o en el borde inferior de la cara vertical
-    const isWithinVerticalFaceHeight = relativeMouseY < 0 && relativeMouseY >= -LEVEL_HEIGHT_WITH_SCALE;
+    const isWithinVerticalFaceHeight = relativeMouseY < 0 && relativeMouseY >= -levelHeight();
 
 
     // Si el clic está dentro del área proyectada del tile en este nivel Z (el diamante base O la cara vertical),
@@ -148,7 +147,7 @@ export function screenToIsoTile_Gemini(
      // The top of the tile is at screenY = projectedTileBaseScreenY - LEVEL_HEIGHT_PX.
 
      // Check if the click is vertically aligned with the tile's height at this Z:
-     const isVerticallyAlignedWithTile = screenY <= projectedTileBaseScreenY && screenY >= projectedTileBaseScreenY - LEVEL_HEIGHT_WITH_SCALE;
+     const isVerticallyAlignedWithTile = screenY <= projectedTileBaseScreenY && screenY >= projectedTileBaseScreenY - levelHeight();
 
      // And also check if the click is horizontally aligned with the tile's diamond width at the corresponding height slice.
      // This is the tricky part. The width of the projected shape varies with height.
@@ -198,7 +197,7 @@ export function screenToIsoTile_Gemini(
 
      const isInsideProjectedTile =
        (Math.abs(relativeMouseX) / (diamondWidth / 2) + Math.abs(relativeMouseY) / (diamondHeight / 2) <= 1.05) || // Inside base diamond
-       (relativeMouseY < 0 && relativeMouseY >= -LEVEL_HEIGHT_WITH_SCALE && Math.abs(relativeMouseX) / (diamondWidth / 2) <= 1.05); // Inside vertical face (simplified horizontal check)
+       (relativeMouseY < 0 && relativeMouseY >= -levelHeight() && Math.abs(relativeMouseX) / (diamondWidth / 2) <= 1.05); // Inside vertical face (simplified horizontal check)
 
 
     // If the click is within the projected area of the tile candidate at this Z level, add it.
@@ -217,7 +216,7 @@ export function screenToIsoTile_Gemini(
      console.log(`candidateIsoX: ${candidateIsoX}, candidateIsoY: ${candidateIsoY}`);
      console.log(`projectedTileBaseScreenX: ${projectedTileBaseScreenX}, projectedTileBaseScreenY: ${projectedTileBaseScreenY}`);
      console.log(`relativeMouseX: ${relativeMouseX}, relativeMouseY: ${relativeMouseY}`);
-     console.log(`diamondWidth: ${diamondWidth}, diamondHeight: ${diamondHeight}, LEVEL_HEIGHT_PX: ${LEVEL_HEIGHT_WITH_SCALE}`);
+     console.log(`diamondWidth: ${diamondWidth}, diamondHeight: ${diamondHeight}, LEVEL_HEIGHT_PX: ${levelHeight()}`);
      console.log(`isInsideProjectedTile: ${isInsideProjectedTile}`)
      console.log("ISO TO SCREEN")
      console.log(isoToScreen({ x: candidateIsoX, y: candidateIsoY, z: z }))

@@ -1,13 +1,13 @@
 import { camera, scale } from "../isometric/camera";
 import { isometricCtx } from "../canvas";
-import { LEVEL_HEIGHT, TILE_HEIGHT, TILE_WIDTH } from "../isometric/types";
+import { levelHeight, tileHeight, tileWidth } from "../isometric/tileSize";
 
 export function fromScratch_screenToIso(screenX:number, screenY:number, z = 0) {
-    const halfW = TILE_WIDTH / 2;
-    const halfH = TILE_HEIGHT / 2;
+    const halfW = tileWidth() / 2;
+    const halfH = tileHeight() / 2;
   
     const worldX = screenX / scale + camera.x;
-    const worldY = screenY / scale + camera.y + z * LEVEL_HEIGHT;
+    const worldY = screenY / scale + camera.y + z * levelHeight();
   
     const x = (worldY / halfH + worldX / halfW) / 2;
     const y = (worldY / halfH - worldX / halfW) / 2;
@@ -15,11 +15,11 @@ export function fromScratch_screenToIso(screenX:number, screenY:number, z = 0) {
     return { x, y, z };
   }
 export function fromScratch_isoToScreen( iso:{x:number, y:number, z:number}) {
-    const halfW = TILE_WIDTH / 2;
-    const halfH = TILE_HEIGHT / 2;
+    const halfW = tileWidth() / 2;
+    const halfH = tileHeight() / 2;
   
     const worldX = (iso.x - iso.y) * halfW;
-    const worldY = (iso.x + iso.y) * halfH - iso.z * LEVEL_HEIGHT;
+    const worldY = (iso.x + iso.y) * halfH - iso.z * levelHeight();
   
     const screenX = (worldX - camera.x) * scale;
     const screenY = (worldY - camera.y) * scale;
@@ -30,8 +30,8 @@ export function fromScratch_isoToScreen( iso:{x:number, y:number, z:number}) {
     const [screenX, screenY] = fromScratch_isoToScreen(isoCoord);
   
     // Tamaño visible en pantalla (una loseta isométrica escalada)
-    const boxW = TILE_WIDTH * scale;
-    const boxH = TILE_HEIGHT * scale;
+    const boxW = tileWidth()
+    const boxH = tileHeight()
   
     // Escalado proporcional para que la imagen entre en la loseta
     const scaleFactor = Math.min(
