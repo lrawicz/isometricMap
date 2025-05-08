@@ -1,0 +1,21 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+#portCanvas {
+  background-color: #aee;
+  image-rendering: pixelated;
+  top: 0;
+  left: 0;
+}
+
+#menuCanvas {
+  position: absolute;
+  image-rendering: pixelated;
+  top: 0;
+  right: 1rem;
+  pointer-events: none; /* opcional: deja pasar clics al fondo */
+}

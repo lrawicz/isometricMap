@@ -1,4 +1,4 @@
-export let camera:{x:number,y:number} = {x:39.17,y:656.46}//{x:-172,y:28};
+export let camera:{x:number,y:number} = {x:-362,y:886.29}//{x:-172,y:28};
 export let scale =1//2.11//0.75;
 export const minZoom = 0.56
 export const maxZoom = 2.5

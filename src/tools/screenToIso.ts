@@ -4,7 +4,7 @@ import { isometricCanvas } from "../core/canvas";
 import { camera, scale } from "../core/isometric/camera";
 import { levelHeight, tileHeight, tileWidth } from "../core/isometric/tileSize";
 import { setLogData } from "../core/menu/menu";
-import { getOriginY } from "./math";
+import { getOriginY } from "../core/tools/math";
 
 export function screenToIso(screenX:number,screenY:number){
     let baseX = (screenX -( isometricCanvas.width / 2))/scale + camera.x

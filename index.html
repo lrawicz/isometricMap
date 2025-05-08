@@ -1,28 +1,24 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+   <link rel="stylesheet" href="style.css">
   <meta charset="UTF-8" />
   <title>Puerto Isométrico</title>
-  <style>
-    canvas {
-      background-color: #aee;
-      image-rendering: pixelated;
-    }
-    body {
-   height: 100%;
-   overflow-y: hidden;
-}
-  </style>
 </head>
 <body>
 
   <div>
-    <canvas id="portCanvas" width="800" height="600"></canvas>
+    <canvas id="portCanvas"></canvas>
     <textarea id="showData" width="400"   name="showData" rows="40" cols="50">
       data
     </textarea>
+  </div>
+    <script type="module" src="/src/main.ts"></script>
     <script type="module" src="/src/main.ts"></script>
   </div>
   <canvas id="menuCanvas" width="400" height="600"></canvas>
+  <script type="module" src="/src/main.ts"></script>
+  </div>
+  
 </body>
 </html>

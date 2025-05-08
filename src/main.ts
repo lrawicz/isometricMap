@@ -1,4 +1,4 @@
-import { isometricCanvas, isometricCtx, menuCanvas, menuCtx } from "./core/canvas";
+import { isometricCanvas, isometricCtx, menuCanvas, menuCtx, resizeAllCanvas } from "./core/canvas";
 import { addObjects } from "./data/boats";
 import { drawInfo } from "./core/menu/menu";
 import { loadTiles } from "./core/isometric/tileset";
@@ -21,31 +21,33 @@ function sleep (time:number) {
 }
 
 async function loop() {
-    isometricCtx.clearRect(0, 0, isometricCanvas.width, isometricCanvas.height);
-    menuCtx.clearRect(0, 0, menuCanvas.width, menuCanvas.height);
-    
-    
-    isometricCtx.fillStyle = "#555555";
-    menuCtx.fillStyle = "#555555";
+  resizeAllCanvas()
+  menuCtx.globalAlpha = 0.5
+  isometricCtx.clearRect(0, 0, isometricCanvas.width, isometricCanvas.height);
+  menuCtx.clearRect(0, 0, menuCanvas.width, menuCanvas.height);
+  
+  
+  isometricCtx.fillStyle = "#555555";
+  menuCtx.fillStyle = "#555555";
 
 
-    isometricCtx.fillRect(0, 0, isometricCanvas.width, isometricCanvas.height);
-    menuCtx.fillRect(0, 0, isometricCanvas.width, isometricCanvas.height);
+  isometricCtx.fillRect(0, 0, isometricCanvas.width, isometricCanvas.height);
+  menuCtx.fillRect(0, 0, isometricCanvas.width, isometricCanvas.height);
 
-    isometricCtx.save();
-    menuCtx.save();
-    
-    isometricCtx.translate(0, 0);
-    isometricCtx.scale(scale, scale);
+  isometricCtx.save();
+  menuCtx.save();
+  
+  isometricCtx.translate(0, 0);
+  isometricCtx.scale(scale, scale);
 
-    drawInfo()
-    drawAll();
-    
-    isometricCtx.restore();
-    menuCtx.restore();
-    //menu
-    await sleep(1000/FramesPerSecond)
-    requestAnimationFrame(loop);
+  drawInfo()
+  drawAll();
+  
+  isometricCtx.restore();
+  menuCtx.restore();
+  //menu
+  await sleep(1000/FramesPerSecond)
+  requestAnimationFrame(loop);
 }
 
 start();

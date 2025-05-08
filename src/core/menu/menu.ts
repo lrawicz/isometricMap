@@ -5,7 +5,7 @@ import { menuCtx } from "../canvas";
 let messages:string[]=["Hello World"]
 export let logData:any={}
 export function drawInfo(){
-    const fontSize = 22
+    const fontSize = 25
     menuCtx.fillStyle = "#FFFF";
     menuCtx.font = `${fontSize}px Arial `;
     messages = []
