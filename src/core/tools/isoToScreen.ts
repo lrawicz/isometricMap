@@ -1,5 +1,6 @@
 import { camera } from "../isometric/camera";
 import { tileHeight, tileWidth } from "../isometric/tileSize";
+import { originX, originY } from "./isometricOrigin";
 
 export function isoToScreen(
   { x, y, z }: { x: number; y: number; z: number },
@@ -13,7 +14,7 @@ export function isoToScreen(
   let screenY = (x + y) * (h / 2) - z * levelZ;
 
   // Ajuste de cámara
-  screenX -= camera.x;
-  screenY -= camera.y;
+  screenX -= camera.x - originX();
+  screenY -= camera.y - originY();
   return [ screenX, screenY ];
 }

@@ -1,6 +1,8 @@
 
+import { maxZLevel } from "../../data/Zlevel";
 import { camera, scale } from "../isometric/camera";
 import { levelHeight, tileHeight, tileWidth } from "../isometric/tileSize";
+import { originX, originY } from "./isometricOrigin";
 
 /** Devuelve todas las (x,y,z) que podrían corresponder a una coordenada
  *  de mouse, teniendo en cuenta zoom, cámara y nivel máximo.
@@ -10,17 +12,16 @@ import { levelHeight, tileHeight, tileWidth } from "../isometric/tileSize";
  *  @param zMax     –nivel máximo a comprobar (por defecto 5)
  */
 export function screenToIsoMultipleZ(
-  screenX: number,
-  screenY: number,
-  zMax: number = 5
+  screen:{x:number,y:number},
+  zMax: number = maxZLevel
 ): { x: number; y: number; z: number }[] {
 
-  const result: { x: number; y: number; z: number }[] = [];
-  const centerX = tileWidth()/4 //64 // hot fix
-  const originY = 0
+  let result: { x: number; y: number; z: number }[] = [];
+  const centerX = originX()*scale + tileWidth()/4
+  const centerY = originY()*scale -tileHeight()
   /* --- 1)  Convertimos pantalla → “mundo” quitando el zoom ----------- */
-  const baseX = (screenX - centerX) / scale + camera.x;
-  const baseY_noZ = (screenY - originY) / scale + camera.y;  // sin Z
+  const baseX = (screen.x - centerX) / scale + camera.x;
+  const baseY_noZ = (screen.y - centerY) / scale + camera.y;  // sin Z
 
   /* --- 2)  Constantes de proyección —¡¡ya incluyen el zoom!! --------- */
   const halfW = tileWidth()  / 2;   // 32 px * scale
@@ -41,6 +42,6 @@ export function screenToIsoMultipleZ(
 
     result.push({ x, y, z });
   }
-
+  //result = result.reverse()
   return result;
 }

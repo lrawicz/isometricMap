@@ -1,5 +1,7 @@
-export let camera:{x:number,y:number} = {x:-362,y:886.29}//{x:-172,y:28};
-export let scale =1//2.11//0.75;
+import { originX, originY } from "../tools/isometricOrigin"
+
+export let camera:{x:number,y:number} = {x:-originX(),y:originY()*5}//{x:-172,y:28};
+export let scale =0.83//2.11//0.75;
 export const minZoom = 0.56
 export const maxZoom = 2.5
 export let lastMouse:{x:number,y:number}={x:0,y:0}
