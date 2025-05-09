@@ -9,6 +9,3 @@ const dirVec: Record<Direction, { dx: number; dy: number }> = {
   SE: { dx:  1, dy:  1 },
   SW: { dx: -1, dy:  1 }
 };
-export const tileWidth=():number=>{return 64 * scale}
-export const tileHeight= ():number => {return tileWidth()};
-export const levelHeight=():number=>{return tileHeight()/2} 
