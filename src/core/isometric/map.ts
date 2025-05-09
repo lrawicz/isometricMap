@@ -27,7 +27,7 @@ export function changeMap(){
 export function generateMapWithZ(map:(null|string)[][]):(null|string)[][][]{
               // z  y  x
     let tmp:any [ ][ ][ ] = []
-    for (let z = 0; z < maxZLevel; z++) {
+    for (let z = 0; z <= maxZLevel; z++) {
         tmp.push([])
         for (let y = 0; y < map.length; y++) {
             tmp[z].push([])
