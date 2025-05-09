@@ -26,4 +26,5 @@ function resizeIsometricCanvas(canvas:HTMLCanvasElement, multW:number= 1,multH:n
 
 export function resizeAllCanvas(){
     resizeIsometricCanvas(isometricCanvas)
-    resizeIsometricCanvas(menuCanvas,0.3,0.4)}
+    resizeIsometricCanvas(menuCanvas,0.3,0.4)
+  }
