@@ -18,12 +18,12 @@ function resizeIsometricCanvas(canvas:HTMLCanvasElement,ctx, multW:number= 1,mul
     // 3. Ajusta tamaño CSS (para que ocupe todo sin desbordar)
     canvas.style.width  = w + 'px';
     canvas.style.height = h + 'px';
-    //const ctx = canvas.getContext("2d")
+    const ctx = canvas.getContext("2d")
     // 4. Re-escala el contexto para que las coordenadas sigan en px lógicos
-    ctx.scale(dpr, dpr);
+    if(ctx !==null) ctx.scale(dpr, dpr);
     
   }
 
 export function resizeAllCanvas(){
-    resizeIsometricCanvas(isometricCanvas,isometricCtx)
-    resizeIsometricCanvas(menuCanvas,menuCtx,0.3,0.4)}
+    resizeIsometricCanvas(isometricCanvas)
+    resizeIsometricCanvas(menuCanvas,0.3,0.4)}
