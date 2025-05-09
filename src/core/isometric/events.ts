@@ -1,9 +1,12 @@
 import { camera, lastMouse, maxZoom, minZoom, scale, setScale } from "./camera";
 //import { changeMap, getActiveMap, setActiveMap } from "./data/maps/actualMap";
 
-import { changeMap, getActiveMap, setActiveMap } from "./map";
-import {  screenToIso_byChatGPT, screenToIsoMultipleZ } from "../tools/screenToIso";
+import { changeMap, getActiveMap } from "./map";
+import {   screenToIsoMultipleZ } from "../tools/screenToIso";
 import { setSelectedTile } from "./selectedTile";
+import { maxZLevel } from "../../data/Zlevel";
+import { setLogData } from "../menu/menu";
+import { getFistZFromMap } from "../tools/firstZ";
 let isDragging = false
 export function setupCameraControls(canvas: HTMLCanvasElement) {
     canvas.addEventListener("mousedown", (e) => {
