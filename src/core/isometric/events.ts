@@ -34,18 +34,7 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
       const rect = canvas.getBoundingClientRect();
       const mouseX = e.clientX - rect.left;
       const mouseY = e.clientY - rect.top;
-       //screenToIso_v4(mouseX,mouseY,0);
-       
-       const possibles = screenToIsoMultipleZ(mouseX,mouseY)
-      console.log(possibles[1])
-      setSelectedTile(possibles[1])
-      let messages:string[] =[]
-
-      //console.log("camera",camera)
-      //console.log("scale",scale)
-
-      //const nivel = detectTileLevel(mouseX, mouseY, tile.x, tile.y,waterLevel);
-      //console.log(`Click en ${tile.x},${tile.y} en nivel visual ${nivel}`);
+      getFistZFromMap({x:mouseX,y:mouseY})
     });
     canvas.addEventListener("wheel", (e) => {
        // e.preventDefault();
