@@ -7,7 +7,17 @@ import { Direction } from "./types";
 import { tileHeight, tileWidth } from "./tileSize";
 import { isoToScreen } from "../tools/isoToScreen";
 
-
+export interface Size {
+  /** Nº de losetas desde la popa hasta la proa                       */
+  length: number;
+  /** Nº de losetas de manga (babor‑estribor). Normalmente 1 ó 2      */
+  width:   number;
+}
+export interface Position{
+  x:number,
+  y:number,
+  z?:number
+}
 export function drawSprite1x1(
     position: { x: number; y: number; z: number },
     direction: Direction,
@@ -50,12 +60,8 @@ export function drawSprite1x1(
     isometricCtx.restore();
   }
 
-export interface BoatSize {
-  /** Nº de losetas desde la popa hasta la proa                       */
-  length: number;
-  /** Nº de losetas de manga (babor‑estribor). Normalmente 1 ó 2      */
-  width:   number;
-}
+
+
 // -----------------------------------------------------------
 // vector unitario de avance por loseta según el rumbo
 // -----------------------------------------------------------
@@ -72,18 +78,19 @@ const DIR_VEC: Record<Direction, { dx: number; dy: number }> = {
 export function drawBoat(
   position:   { x: number; y: number; z: number }, // loseta de la popa
   direction:  Direction,
-  size:       BoatSize,
+  size:       Size,
   tileNW:     HTMLImageElement,
   tileSE:     HTMLImageElement
 ) {
-  position.x= 37
-  position.y= 37
-  size.length =4
-  size.width =3
-  direction = "NW"
+  // position.x= 37
+  // position.y= 37
+  // size.length =4
+  // size.width =3
+  // direction = "NW"
   /* 1 — pantallazo de la POPA (ancla vertical) */
   const [sternX, sternY] = isoToScreen(position);
 
+  //drawSquare(sternX, sternY)
   /* 2 — calculamos el CENTRO del footprint  ------------------------- */
   const v               = DIR_VEC[direction];               // vector avance
   const halfLen         = (size.length - 1) / 2;            // desplazamiento medio
@@ -101,8 +108,8 @@ export function drawBoat(
   const tile = direction === "NE" || direction === "NW" ? tileNW : tileSE;
 
   const { horz, vert } = footprintSpan(size, direction);      // igual que antes
-  const boxW = horz * tileWidth();
-  const boxH = vert * tileHeight();
+  const boxW =  tileWidth() *horz;
+  const boxH = tileHeight() * vert;
 
   const factor = getScaleToFit(tile.width, tile.height, boxW, boxH);
   let dW = tile.width  * factor;
@@ -111,8 +118,8 @@ export function drawBoat(
   /* 4 — posición final:             *
    *     X centrado en centreX       *
    *     Y apoyado en sternY         */
-  let dx = centerX - dW / 2;
-  let dy = sternY  - dH ;
+  let dx = centerX //- dW / 2;
+  let dy = sternY //+dH //- dH ;
   
 
   isometricCtx.save();
@@ -123,10 +130,10 @@ export function drawBoat(
   }
   switch(size.length){
     case 1:
-      dW = dW *2/4
-      dH = dH *2/4
-      dx = dx * 3/2
-      dy = dy *3/2
+      dW = dW *3/4//*2/4
+      dH = dH *3/4//*2/4
+      dx = dx //-dH//* 3/2
+      dy = dy //*3/2
       break;
     case 2:
       dx = dx + dW/4
@@ -145,7 +152,6 @@ export function drawBoat(
       dy = dy + dH/4
       break
   }
-  drawSquare(dx,dy)
   isometricCtx.drawImage(tile, dx , dy , dW, dH);
   isometricCtx.restore();
 }
@@ -166,7 +172,7 @@ export function drawBoat(
  *          dir  "NW" → { horz: 2, vert: 2 }  // cuadrado, se ve igual
  */
 function footprintSpan(
-  { length, width }: BoatSize,
+  { length, width }: Size,
   dir: Direction
 ): { horz: number; vert: number } {
 
@@ -192,8 +198,8 @@ export function drawCastle(){
   let [x,y] = isoToScreen({x:0,y:0,z:groundLevel}) 
   let tile = tiles.castleSE
   drawSquare(x,y)
-  const boxW = tileWidth()  * scale*(size.x);
-  const boxH = tileHeight() * scale*(size.y);
+  const boxW = tileWidth()  *size.x;
+  const boxH = tileHeight() *size.y;
   //const factor = getScaleToFit(tile.width, tile.height, boxW, boxH);
   isometricCtx.save();
   x = x-boxW/2

@@ -1,6 +1,6 @@
 //import { BoatSize } from "../core/draw";
-import { BoatSize } from "../core/isometric/draw";
-import { getActiveMap, setActiveMap } from "../core/isometric/map";
+import { Size } from "../core/isometric/draw";
+import { mapAdministrator } from "../core/isometric/mapAdministrator";
 import { tiles } from "../core/isometric/tileset";
 
 import { groundLevel, maxZLevel, waterLevel } from "./Zlevel";
@@ -8,7 +8,7 @@ import { groundLevel, maxZLevel, waterLevel } from "./Zlevel";
 export interface Entity {
     id: string;
     position: { x: number, y: number };
-    size:BoatSize
+    size:Size
     redimension?: number;
     direction:"NE" | "NW" | "SE" | "SW",
     overTile:"water"|"land"
@@ -32,18 +32,19 @@ export const allObjects:Entity[]= [
 
 ]
 
-export function addObjects() {
-  let map= getActiveMap()
-  allObjects.map((entitiy,index)=>{
-    //console.log(entitiy)
-    let z = entitiy.overTile === "water"? waterLevel:groundLevel
-    z ++
-    if(z<maxZLevel){
-      map[z][entitiy.position.y][entitiy.position.x] = `object-${index}`
-    }
-  })
-  setActiveMap([...map])
-}
+// export function addObjects() {
+//   let map= mapAdministrator.getActiveMap_withoutObjects()
+
+//   allObjects.map((entitiy,index)=>{
+//     //console.log(entitiy)
+//     let z = entitiy.overTile === "water"? waterLevel:groundLevel
+//     z ++
+//     if(z<maxZLevel){
+//       map[z][entitiy.position.y][entitiy.position.x] = `object-${index}`
+//     }
+//   })
+//   mapAdministrator.setActiveMap([...map])
+// }
 
   
   //export async function fetchBoats() {...}

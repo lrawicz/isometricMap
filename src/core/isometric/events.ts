@@ -1,11 +1,8 @@
-import { camera, lastMouse, maxZoom, minZoom, scale, setScale } from "./camera";
-//import { changeMap, getActiveMap, setActiveMap } from "./data/maps/actualMap";
+import { camera, maxZoom, minZoom, scale, setScale, zoomSpeed } from "./camera";
 
-import { changeMap, getActiveMap } from "./map";
-import {   screenToIsoMultipleZ } from "../tools/screenToIso";
-import { setSelectedTile } from "./selectedTile";
-import { maxZLevel } from "../../data/Zlevel";
-import { setLogData } from "../menu/menu";
+let lastMouse:{x:number,y:number}={x:0,y:0}
+
+import { mapAdministrator } from "./mapAdministrator";
 import { getFistZFromMap } from "../tools/firstZ";
 let isDragging = false
 export function setupCameraControls(canvas: HTMLCanvasElement) {
@@ -14,7 +11,9 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
         lastMouse.x = e.clientX;
         lastMouse.y = e.clientY;
       });
-      
+    canvas.addEventListener("mouseup", () => {
+        isDragging = false;
+    });
     canvas.addEventListener("mousemove", (e) => {
     if (isDragging) {
         const dx = (e.clientX - lastMouse.x) / scale;
@@ -25,15 +24,14 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
         lastMouse.y = e.clientY;
     }
     });
-    canvas.addEventListener("mouseup", () => {
-        isDragging = false;
-    });
+
     
     
-    canvas.addEventListener("mouseleave", () => {
+    canvas.addEventListener("mouseleave", (e) => {
         isDragging = false;
     });
     canvas.addEventListener("click", (e) => {
+      if(isDragging)return null
       const rect = canvas.getBoundingClientRect();
       const mouseX = e.clientX - rect.left;
       const mouseY = e.clientY - rect.top;
@@ -51,10 +49,8 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
         const worldY = (mouseY) / scale + camera.y;
         
         // 3. Cambiar scale
-        const zoomSpeed = 0.001;
-        const delta = e.deltaY * zoomSpeed;
+        const delta = zoomSpeed * e.deltaY;
         const newScale = Math.min(Math.max(scale - delta, minZoom), maxZoom);
-        console.log(newScale)
         // 4. Calcular nuevo cameraX y cameraY para mantener el mismo mundoX/worldY bajo el mouse
         camera.x = worldX - (mouseX - canvas.width / 2) / newScale;
         camera.y = worldY - (mouseY) / newScale;
@@ -63,7 +59,7 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
         setScale(newScale)
     },{passive:true});
     window.addEventListener("keydown", (e) => {
-      if (e.key === "m" || e.key === "M") changeMap()
+      if (e.key === "m" || e.key === "M") mapAdministrator.changeMap()
         
         if (e.key === "g" || e.key === "G") {
           //rotationState = (rotationState + 1) % 4; // Cicla entre 0-1-2-3
@@ -72,7 +68,7 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
       });
       
       function rotateMapClockwise() {
-        let map: any[][] = getActiveMap()
+        let map: any[][] = mapAdministrator.getActiveMap()
         const rows = map.length;
         const cols = map[0].length;
         const rotated: (string | null)[][] = [];

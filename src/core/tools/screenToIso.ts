@@ -42,6 +42,5 @@ export function screenToIsoMultipleZ(
 
     result.push({ x, y, z });
   }
-  //result = result.reverse()
   return result;
 }
