@@ -17,8 +17,8 @@ export function screenToIsoMultipleZ(
 ): { x: number; y: number; z: number }[] {
 
   let result: { x: number; y: number; z: number }[] = [];
-  const centerX = originX()*scale + tileWidth()/4
-  const centerY = originY()*scale -tileHeight()
+  const centerX = originX()*scale + levelHeight()*(scale/0.5)/4
+  const centerY = originY()*scale -tileHeight()*(scale/0.5)/4 
   /* --- 1)  Convertimos pantalla → “mundo” quitando el zoom ----------- */
   const baseX = (screen.x - centerX) / scale + camera.x;
   const baseY_noZ = (screen.y - centerY) / scale + camera.y;  // sin Z
