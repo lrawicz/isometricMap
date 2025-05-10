@@ -9,8 +9,8 @@ export function getFistZFromMap(screen:{x:number,y:number}){
 
     let checkLevel:number = groundLevel
     if(
-        getActiveMap()[checkLevel+1].length>=possiblesIso[checkLevel].y &&
-        getActiveMap()[checkLevel+1][possiblesIso[checkLevel].y].length>=possiblesIso[checkLevel].x  &&
+        getActiveMap()[checkLevel+1]?.length>=possiblesIso[checkLevel].y &&
+        getActiveMap()[checkLevel+1][possiblesIso[checkLevel].y]?.length>=possiblesIso[checkLevel].x  &&
         getActiveMap()[checkLevel][possiblesIso[checkLevel].y][possiblesIso[checkLevel].x] === "ground"
     ){
         setSelectedTile({x:possiblesIso[checkLevel].x,y:possiblesIso[checkLevel].y,z:checkLevel+1})
@@ -19,9 +19,9 @@ export function getFistZFromMap(screen:{x:number,y:number}){
     }
     checkLevel = waterLevel
     if(
-        getActiveMap()[checkLevel+1].length>=possiblesIso[checkLevel].y &&
-        getActiveMap()[checkLevel+1][possiblesIso[checkLevel].y].length>=possiblesIso[checkLevel].x  &&
-        getActiveMap()[checkLevel][possiblesIso[checkLevel].y][possiblesIso[checkLevel].x] !== null
+        getActiveMap()[checkLevel+1]?.length>=possiblesIso[checkLevel].y &&
+        getActiveMap()[checkLevel+1][possiblesIso[checkLevel].y]?.length>=possiblesIso[checkLevel].x  &&
+        getActiveMap()[checkLevel][possiblesIso[checkLevel].y][possiblesIso[checkLevel].x] === "water"
     ){
         let data = {x:possiblesIso[checkLevel].x,y:possiblesIso[checkLevel].y,z:checkLevel+1}
         setSelectedTile(data)
