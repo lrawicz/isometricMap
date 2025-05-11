@@ -2,6 +2,8 @@ import { map01 } from "../../data/maps/map01"
 import { map02 } from "../../data/maps/map02"
 import { map03 } from "../../data/maps/map03"
 import { groundLevel, maxZLevel, waterLevel } from "../../data/Zlevel"
+import { MovObjAdministrator } from "./MovingObjectAdministrator"
+import { userSelection } from "./UserSelection"
 
 export type map2D= (null|string)[][]
 export type map3D= (null|string)[][][]
@@ -46,6 +48,9 @@ class MapAdministrator{
     }
     changeMap(){
         this.indexMap = (this.indexMap+1===this.allMaps.length)? 0:this.indexMap+1
+        userSelection.setSelectedTile(null)
+        userSelection.setObject(null)
+        MovObjAdministrator.fetch()
         return [...this.allMaps[this.indexMap]]
     }
 

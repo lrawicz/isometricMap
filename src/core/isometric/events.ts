@@ -61,13 +61,9 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
         setScale(newScale)
     },{passive:true});
     window.addEventListener("keydown", (e) => {
-      if (e.key === "m" || e.key === "M") {
-        mapAdministrator.changeMap()
-        userSelection.setSelectedTile(null)
-        userSelection.setObject(null)
-        MovObjAdministrator.fetch()
-      }
-        
+      // change MAP
+      if (e.key === "m" || e.key === "M")  mapAdministrator.changeMap()
+
         if (e.key === "g" || e.key === "G") {
           //rotationState = (rotationState + 1) % 4; // Cicla entre 0-1-2-3
           rotateMapClockwise()
