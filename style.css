@@ -19,3 +19,11 @@ html, body {
   right: 1rem;
   pointer-events: none; /* opcional: deja pasar clics al fondo */
 }
+
+#logCanvas {
+  position: absolute;
+  image-rendering: pixelated;
+  top: 0;
+  left: 1rem;
+  pointer-events: none; /* opcional: deja pasar clics al fondo */
+}

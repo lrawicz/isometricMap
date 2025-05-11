@@ -7,7 +7,7 @@ import { setupCameraControls } from "./core/isometric/events";
 import { mapAdministrator } from "./core/isometric/mapAdministrator";
 import { MovObjAdministrator } from "./core/isometric/MovingObjectAdministrator";
 import { waterLevel } from "./data/Zlevel";
-import { followObject } from "./core/tools/followObject";
+import { userSelection } from "./core/isometric/UserSelection";
 
 const FramesPerSecond = 60
 
@@ -46,7 +46,7 @@ async function loop() {
   
   isometricCtx.translate(0, 0);
   isometricCtx.scale(scale, scale);
-  followObject.follow()
+  userSelection.follow()
   drawInfo()
   drawAll();
   

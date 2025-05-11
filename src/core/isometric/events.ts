@@ -4,6 +4,8 @@ let lastMouse:{x:number,y:number}={x:0,y:0}
 
 import { mapAdministrator } from "./mapAdministrator";
 import { getFistZFromMap } from "../tools/firstZ";
+import { MovObjAdministrator } from "./MovingObjectAdministrator";
+import { userSelection } from "./UserSelection";
 let isDragging = false
 export function setupCameraControls(canvas: HTMLCanvasElement) {
     canvas.addEventListener("mousedown", (e) => {
@@ -59,7 +61,12 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
         setScale(newScale)
     },{passive:true});
     window.addEventListener("keydown", (e) => {
-      if (e.key === "m" || e.key === "M") mapAdministrator.changeMap()
+      if (e.key === "m" || e.key === "M") {
+        mapAdministrator.changeMap()
+        userSelection.setSelectedTile(null)
+        userSelection.setObject(null)
+        MovObjAdministrator.fetch()
+      }
         
         if (e.key === "g" || e.key === "G") {
           //rotationState = (rotationState + 1) % 4; // Cicla entre 0-1-2-3

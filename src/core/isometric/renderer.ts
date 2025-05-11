@@ -1,16 +1,18 @@
 import { tiles } from "./tileset";
-import { allObjects, Entity } from "../../data/boats";
 import { mapAdministrator } from "./mapAdministrator";
 import { drawBoat, drawCastle, drawSprite1x1 } from "./draw";
-import { selectedTile } from "./selectedTile";
 import { MovingObject, MovObjAdministrator } from "./MovingObjectAdministrator";
+import { userSelection } from "./UserSelection";
 
 
 export function drawAll() {
   for (let z = 0; z < mapAdministrator.getActiveMap().length; z++) {
   for (let y = 0; y < mapAdministrator.getActiveMap()[0].length; y++) {
   for (let x = 0; x < mapAdministrator.getActiveMap()[0][0].length; x++) {
-    //console.log(getActiveMap()[z][y][x])
+
+
+    if(userSelection.selectedTile!==null && userSelection.selectedTile.x===x&& userSelection.selectedTile.y===y && userSelection.selectedTile.z===z)
+        userSelection.drawSelectionPart1()
     
     const tipo:string|null = mapAdministrator.getActiveMap()[z][y][x]
     if(tipo !== null){
@@ -27,10 +29,9 @@ export function drawAll() {
         drawSprite1x1({x, y,z},"NW",tile,tile);
       }
     }
-    if(selectedTile.x===x&& selectedTile.y===y && selectedTile.z===z){
-      drawSprite1x1({x, y,z:z},"NW",tiles.star,tiles.star);
-    }
+    if(userSelection.selectedTile!==null && userSelection.selectedTile.x===x&& userSelection.selectedTile.y===y && userSelection.selectedTile.z===z)
+      userSelection.drawSelectionPart2()
 
   }}}
-drawCastle()
+  drawCastle()
 }

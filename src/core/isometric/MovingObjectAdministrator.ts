@@ -8,6 +8,7 @@ import { tiles } from "./tileset";
 export interface MovingObject{
     size:Size
     position:Position
+    lastPosition:Position
     id:string
     type:string
     groundType:"ground"|"water"
@@ -31,14 +32,17 @@ class MovingObjectAdministrator{
     async fetch():Promise<null>{
         try{
             let result:any =  await axios.get(`http://localhost:3000/map/${mapAdministrator.indexMap}`)
-            this._totalMovObj = Object.entries(result.data.boats).map((data:[string,any])=>{
+            this._totalMovObj = Object
+                                    .entries(result.data.boats)
+                                    .map((data:[string,any])=>{
+                //const lastPosition = JSON.parse(JSON.stringify(MovObjAdministrator._totalMovObj[data[1].id].position))
                 return {...data[1],
                     orientation:"NW",
                     tileNW:tiles.boatNW,
                     tileSE:tiles.boatSE,
                     position:{x:data[1].position.x+20,y:data[1].position.y},
+                    //lastPosition,
                 }
-                //size:{width:1,height:1}
             }).reduce((prev:Record<string,MovingObject>,current:MovingObject)=>{
                 prev[current.id] = current
                 return prev
@@ -51,8 +55,7 @@ class MovingObjectAdministrator{
     loadEntitiesAtActiveMap(){
         
         
-        //const map:map3D = mapAdministrator.getActiveMap_withoutObjects()
-        const map:map3D = mapAdministrator.generateMapWithZ(JSON.parse(JSON.stringify(map01)))
+        const map:map3D = mapAdministrator.getActiveMap_withoutObjects()
         Object.entries(this._totalMovObj).map((value:[string,MovingObject],index:number)=>{
             const movObj:MovingObject = value[1]
             let z = movObj.groundType==="ground"?groundLevel:
@@ -62,7 +65,7 @@ class MovingObjectAdministrator{
             map[z][movObj.position.y][movObj.position.x] = movObj.id
         })
         //console.log(map[waterLevel+1])
-        mapAdministrator.setActiveMap(map)
+        mapAdministrator.setActiveMap([...map])
     }
     getAllMovingObjects(){
         return this._totalMovObj

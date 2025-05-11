@@ -16,7 +16,7 @@ export interface Size {
 export interface Position{
   x:number,
   y:number,
-  z?:number
+  z:number
 }
 export function drawSprite1x1(
     position: { x: number; y: number; z: number },
@@ -138,12 +138,30 @@ export function drawBoat(
     case 2:
       dx = dx + dW/4
       dy = dy + dH/4
+      dW = dW *8/4//*2/4
+      dH = dH *8/4//*2/4
+
       break
     case 3:
-      dW = dW *3/4
-      dH = dH *3/4
-      dx = dx + dW/4
-      dy = dy + dH/4
+      dW = dW //*2/4
+      dH = dH //*2/4
+      dx = dx - dW*6/4
+      dy = dy - dH
+      isometricCtx.restore();
+      if(false){
+
+        const angle = (13 * Math.PI) / 180
+        isometricCtx.translate(dx, dy);          // 1️⃣ movemos el ancla al (0,0)
+        isometricCtx.rotate(angle);                 // 2️⃣ giramos todo
+        isometricCtx.translate(-tile.width, -tile.height);    // 3️⃣ llevamos la imagen para que
+        //    su ancla quede en (0,0)
+        isometricCtx.drawImage(tile, 0,0,dW,dH);
+      }
+      
+      // isometricCtx.translate(dx, dy);
+      // isometricCtx.rotate(angle)
+      // isometricCtx.drawImage(tile, - dW/2 , - dH/2 , dW, dH);
+
       break
     case 4:
       dW = dW *3/4

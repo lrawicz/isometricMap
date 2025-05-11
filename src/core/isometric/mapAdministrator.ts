@@ -5,9 +5,18 @@ import { groundLevel, maxZLevel, waterLevel } from "../../data/Zlevel"
 
 export type map2D= (null|string)[][]
 export type map3D= (null|string)[][][]
+const cloneMap3D = <T>(m: T): T => structuredClone(m);
+
+// export function cloneMap3D(map: map3D): map3D {
+//     return map.map(layer =>
+//       layer.map(row =>
+//         [...row]               // copia de la fila (eje X)
+//       )
+//     );
+// }
 class MapAdministrator{
     private static _instance: MapAdministrator | null = null;
-
+    
     allMaps:map3D[] = []
     allMaps_withoutObjects:map3D[] = []
     activeMap:map3D = []
@@ -23,20 +32,21 @@ class MapAdministrator{
 
     }
     initialize(){
-        this.allMaps_withoutObjects.push(this.generateMapWithZ(JSON.parse(JSON.stringify(map01))))
-        this.allMaps_withoutObjects.push(this.generateMapWithZ(JSON.parse(JSON.stringify(map02))))
-        this.allMaps_withoutObjects.push(this.generateMapWithZ(JSON.parse(JSON.stringify(map03))))
+        this.allMaps_withoutObjects.push((this.generateMapWithZ([...map01])))
+        this.allMaps_withoutObjects.push((this.generateMapWithZ([...map02])))
+        this.allMaps_withoutObjects.push((this.generateMapWithZ([...map03])))
         this.allMaps = JSON.parse(JSON.stringify(this.allMaps_withoutObjects))
+        
     }
     getActiveMap(){
         return this.allMaps[this.indexMap]
     }
     getActiveMap_withoutObjects(){
-        return this.allMaps_withoutObjects[this.indexMap]
+        return JSON.parse(JSON.stringify(this.allMaps_withoutObjects[this.indexMap]))
     }
     changeMap(){
         this.indexMap = (this.indexMap+1===this.allMaps.length)? 0:this.indexMap+1
-        return this.getActiveMap()
+        return [...this.allMaps[this.indexMap]]
     }
 
     generateMapWithZ(map:map2D):map3D{
@@ -62,10 +72,10 @@ class MapAdministrator{
                 }
             }
         }
-        return tmp
+        return [...tmp]
     }
     setActiveMap(map:map3D){
-        this.allMaps[this.indexMap] = [...map]
+        this.allMaps[this.indexMap] =JSON.parse(JSON.stringify(map))
     }
 }
 export const mapAdministrator = MapAdministrator.instance;

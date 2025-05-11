@@ -1,11 +1,13 @@
 import { groundLevel, waterLevel } from "../../data/Zlevel"
-import { MovingObject, MovObjAdministrator } from "../isometric/MovingObjectAdministrator"
-import { setSelectedTile } from "../isometric/selectedTile"
+import { MovObjAdministrator } from "./MovingObjectAdministrator"
 import { setLogData } from "../menu/menu"
+import { drawSprite1x1, Position } from "./draw"
+import { tiles } from "./tileset"
 
-class FollowObject{
-    private static _instance:FollowObject|null = null
+class UserSelection{
+    private static _instance:UserSelection|null = null
     movObject:string|null = null
+    selectedTile:Position|null = null
     setObject(MovingObjectId:string|null){
         if(!MovingObjectId) {
             this.movObject = null
@@ -16,9 +18,9 @@ class FollowObject{
         0
     }
     
-    public static get instance(): FollowObject {
+    public static get instance(): UserSelection {
         if (this._instance === null) {
-          this._instance = new FollowObject();
+          this._instance = new UserSelection();
         }
         return this._instance;
       }
@@ -33,7 +35,17 @@ class FollowObject{
         z++
         console.log({x,y,z})
         setLogData({x,y,z})
-        setSelectedTile({x,y,z})
+        this.setSelectedTile({x,y,z})
+    }
+    drawSelectionPart1(){
+        
+    }
+    drawSelectionPart2(){
+        if(!this.selectedTile) return null
+        drawSprite1x1(this.selectedTile,"NW",tiles.star,tiles.star);
+    }
+    setSelectedTile(newData:Position|null){
+        this.selectedTile = newData
     }
 }
-export const followObject = FollowObject.instance
+export const userSelection = UserSelection.instance
