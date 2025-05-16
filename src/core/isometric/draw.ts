@@ -1,11 +1,11 @@
 import { groundLevel } from "../../data/Zlevel";
 import { getScaleToFit } from "../tools/math";
-import { scale } from "./camera";
 import { isometricCtx } from "../canvas";
 import { tiles } from "./tileset";
 import { Direction } from "./types";
-import { tileHeight, tileWidth } from "./tileSize";
+import { isometricType, tileHeight, tileRealSize, tileWidth } from "./tileSize";
 import { isoToScreen } from "../tools/isoToScreen";
+import { scale } from "./camera";
 
 export interface Size {
   /** Nº de losetas desde la popa hasta la proa                       */
@@ -18,7 +18,64 @@ export interface Position{
   y:number,
   z:number
 }
-export function drawSprite1x1(
+
+export function drawTile(position: { x: number; y: number; z: number },
+  direction: Direction,
+  tileNW: HTMLImageElement,
+  tileSE: HTMLImageElement){
+    switch (isometricType){
+      case "real":
+        drawSprite1x1_real(position,direction,tileNW,tileSE)
+        break;
+      case "videogame":
+        drawSprite1x1_videogame(position,direction,tileNW,tileSE)
+        break;
+
+    }
+}
+export function drawSprite1x1_real(
+  position: { x: number; y: number; z: number },
+  direction: Direction,
+  tileNW: HTMLImageElement,
+  tileSE: HTMLImageElement
+) {
+  
+  const [sx, sy] = isoToScreen(position); // <- usa proyección real
+
+  const flip = ["NE", "SW"].includes(direction);
+  const tile: HTMLImageElement =
+    ["NE", "NW"].includes(direction) ? tileNW : tileSE;
+
+  // En isometría real, todos los ejes tienen la misma escala, pero proyectados a 30°
+  const boxW = tileRealSize(); // usamos una constante de unidad real
+  const boxH = tileRealSize();
+
+  //const dW = tile.width 
+  //const dH = tile.height 
+  
+  let factor = getScaleToFit(tile.width, tile.height, 128*scale, 128*scale);
+  
+  const dW = tile.width  *factor*7/4//* factor*2;
+  const dH = tile.height *factor*7/4//* factor*2;
+  
+  const dx = sx - dW / 2;
+  const dy = sy - dH;
+  isometricCtx.save();
+
+  if (flip) {
+    isometricCtx.translate(dx + dW / 2, 0);
+    isometricCtx.scale(-1, 1);
+    isometricCtx.translate(-(dx + dW / 2), 0);
+  }
+
+  isometricCtx.drawImage(tile, dx, dy, dW, dH);
+  isometricCtx.restore();
+}
+
+
+
+
+export function drawSprite1x1_videogame(
     position: { x: number; y: number; z: number },
     direction: Direction,
     tileNW: HTMLImageElement,
