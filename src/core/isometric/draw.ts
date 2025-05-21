@@ -6,6 +6,7 @@ import { Direction } from "./types";
 import { isometricType, tileHeight, tileRealSize, tileWidth } from "./tileSize";
 import { isoToScreen } from "../tools/isoToScreen";
 import { scale } from "./camera";
+import { MovingObject } from "./MovingObjectAdministrator";
 
 export interface Size {
   /** Nº de losetas desde la popa hasta la proa                       */
@@ -18,11 +19,28 @@ export interface Position{
   y:number,
   z:number
 }
+export function drawObject(entity:MovingObject){
+  const originX = entity.spriteJSON.oneSquare.NW[0].startX
+  const originY = entity.spriteJSON.oneSquare.NW[0].startY
+  const originW = entity.spriteJSON.oneSquare.NW[0].width
+  const originH = entity.spriteJSON.oneSquare.NW[0].height
+  //console.log(entity.position)
+  let [dx,dy] =isoToScreen({x:entity.position.x,y:entity.position.y,z:waterLevel+1})
+  if(entity.spriteJSON.img === null) return true
+  dx = dx -128/2*scale + 128/4*scale
+  dy = dy - 128/2*scale - 128/8*scale
+  //console.log(originX,originY,originW,originH)
+  isometricCtx.drawImage(
+      entity.spriteJSON.img, 
+      originX,originY,originW,originH,
+      dx, dy, 128/2*scale, 128/2*scale);
+}
 
 export function drawTile(position: { x: number; y: number; z: number },
   direction: Direction,
-  tileNW: HTMLImageElement,
-  tileSE: HTMLImageElement){
+  tileNW: HTMLImageElement|null,
+  tileSE: HTMLImageElement|null){
+    if(tileNW ===null||tileSE===null) return null
     switch (isometricType){
       case "real":
         drawSprite1x1_real(position,direction,tileNW,tileSE)
@@ -39,37 +57,20 @@ export function drawSprite1x1_real(
   tileNW: HTMLImageElement,
   tileSE: HTMLImageElement
 ) {
-  
-  const [sx, sy] = isoToScreen(position); // <- usa proyección real
-
-  const flip = ["NE", "SW"].includes(direction);
-  const tile: HTMLImageElement =
-    ["NE", "NW"].includes(direction) ? tileNW : tileSE;
+  if(tileNW === null || tileSE === null) return null
+  let [dx, dy] = isoToScreen(position); // <- usa proyección real
+  const tile: HTMLImageElement =tileNW
 
   // En isometría real, todos los ejes tienen la misma escala, pero proyectados a 30°
   const boxW = tileRealSize(); // usamos una constante de unidad real
   const boxH = tileRealSize();
 
-  //const dW = tile.width 
-  //const dH = tile.height 
+  let factor = getScaleToFit(tile.width, tile.height, boxW, boxH);
   
-  let factor = getScaleToFit(tile.width, tile.height, 128*scale, 128*scale);
-  
-  const dW = tile.width  *factor*7/4//* factor*2;
-  const dH = tile.height *factor*7/4//* factor*2;
-  
-  const dx = sx - dW / 2;
-  const dy = sy - dH;
-  isometricCtx.save();
-
-  if (flip) {
-    isometricCtx.translate(dx + dW / 2, 0);
-    isometricCtx.scale(-1, 1);
-    isometricCtx.translate(-(dx + dW / 2), 0);
-  }
-
+  let dW = tile.width *Math.sqrt(3)* factor
+  let dH = tile.height *Math.sqrt(3)* factor 
   isometricCtx.drawImage(tile, dx, dy, dW, dH);
-  isometricCtx.restore();
+  drawSquare(dx,dy)
 }
 
 

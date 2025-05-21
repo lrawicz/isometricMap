@@ -1,7 +1,7 @@
 import { groundLevel, waterLevel } from "../../data/Zlevel"
 import { MovObjAdministrator } from "./MovingObjectAdministrator"
 import { setLogData } from "../menu/menu"
-import { drawSprite1x1, Position } from "./draw"
+import { drawSprite1x1_videogame, Position } from "./draw"
 import { tiles } from "./tileset"
 
 class UserSelection{
@@ -42,7 +42,7 @@ class UserSelection{
     }
     drawSelectionPart2(){
         if(!this.selectedTile) return null
-        drawSprite1x1(this.selectedTile,"NW",tiles.star,tiles.star);
+        drawSprite1x1_videogame(this.selectedTile,"NW",tiles.star,tiles.star);
     }
     setSelectedTile(newData:Position|null){
         this.selectedTile = newData
