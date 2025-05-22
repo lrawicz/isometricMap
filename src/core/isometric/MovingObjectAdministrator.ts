@@ -5,6 +5,7 @@ import { map3D, mapAdministrator } from "./mapAdministrator";
 
 import { carJSON } from "../../jsonData/car";
 import { boatJSON } from "../../jsonData/boat";
+import { SpriteJSONData } from "../../jsonData/interface";
 export interface MovingObject{
     size:Size
     position:Position

@@ -1,6 +1,6 @@
 import { tiles } from "./tileset";
 import { mapAdministrator } from "./mapAdministrator";
-import { drawBoat, drawCastle, drawSprite1x1_videogame, drawTile } from "./draw";
+import { drawBoat, drawCastle, drawObject, drawSprite1x1_videogame, drawTile } from "./draw";
 import { MovingObject, MovObjAdministrator } from "./MovingObjectAdministrator";
 import { userSelection } from "./UserSelection";
 
@@ -14,19 +14,17 @@ export function drawAll() {
     if(userSelection.selectedTile!==null && userSelection.selectedTile.x===x&& userSelection.selectedTile.y===y && userSelection.selectedTile.z===z)
         userSelection.drawSelectionPart1()
     
-    const tipo:string|null = mapAdministrator.getActiveMap()[z][y][x]
-    if(tipo !== null){
+    const objectId:string|null = mapAdministrator.getActiveMap()[z][y][x]
+    if(objectId !== null){
 
-      if(tipo.match(/boat-[0-9]*/)){
+      if(objectId.match(/boat-[0-9]*/)){
         //OBJECTS
-        //const boat:Entity=allObjects[Number(tipo.split("-")[1])]
-        const movingObj:MovingObject =MovObjAdministrator.getAllMovingObjects()[tipo]
-        //drawSprite1x1({x, y,z},"NW",movingObj.tileNW,movingObj.tileSE);
-        //drawBoat({x:39, y:39,z},"NW",{length:1,width:1},movingObj.tileNW,movingObj.tileSE)
-        drawTile({x:39, y:39,z},"NW",movingObj.tileNW,movingObj.tileSE)
+        const movingObj:MovingObject =MovObjAdministrator.getAllMovingObjects()[objectId]
+        drawObject(movingObj)
+        //drawTile({x:39, y:39,z},"NW",movingObj.spriteJSON.img,movingObj.spriteJSON.img)
       }else{
         //WATER OR GROUND
-        const tile = tiles[tipo as keyof typeof tiles];
+        const tile = tiles[objectId as keyof typeof tiles];
         
         drawTile({x, y,z},"NW",tile,tile);
       }

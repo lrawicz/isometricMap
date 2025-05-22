@@ -38,7 +38,7 @@ export function isoRealToScreen(
   iso: { x: number; y: number; z: number },
 ): [number, number ]
  {
-  const tileUnit = tileRealSize()/scale
+  const tileUnit = 128
   /* --- 1)  Dimensiones básicas para isométrico real (30°) ------------ */
   const halfW       = (Math.sqrt(3) * tileUnit) / 2; // ≈ 0,866 × tileUnit
   const halfH       =  tileUnit / 2;                 // = 0,5   × tileUnit
@@ -54,4 +54,3 @@ export function isoRealToScreen(
   //drawSquare(screenX, screenY)
   return [screenX, screenY ];
 }
-

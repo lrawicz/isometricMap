@@ -1,4 +1,4 @@
-import { groundLevel } from "../../data/Zlevel";
+import { groundLevel, waterLevel } from "../../data/Zlevel";
 import { getScaleToFit } from "../tools/math";
 import { isometricCtx } from "../canvas";
 import { tiles } from "./tileset";
@@ -7,6 +7,7 @@ import { isometricType, tileHeight, tileRealSize, tileWidth } from "./tileSize";
 import { isoToScreen } from "../tools/isoToScreen";
 import { scale } from "./camera";
 import { MovingObject } from "./MovingObjectAdministrator";
+import { tone } from "./sombreado";
 
 export interface Size {
   /** Nº de losetas desde la popa hasta la proa                       */
@@ -20,20 +21,60 @@ export interface Position{
   z:number
 }
 export function drawObject(entity:MovingObject){
+  return false
   const originX = entity.spriteJSON.oneSquare.NW[0].startX
-  const originY = entity.spriteJSON.oneSquare.NW[0].startY
+  const originY = 128//entity.spriteJSON.oneSquare.NW[0].startY
   const originW = entity.spriteJSON.oneSquare.NW[0].width
   const originH = entity.spriteJSON.oneSquare.NW[0].height
   //console.log(entity.position)
-  let [dx,dy] =isoToScreen({x:entity.position.x,y:entity.position.y,z:waterLevel+1})
+  //let [dx,dy] =isoToScreen({x:entity.position.x,y:entity.position.y,z:waterLevel+1})
+  let [dx,dy] =isoToScreen({x:38,y:38,z:waterLevel+1})
+  let dW,dH, destinyX = 0, destinyY =0
   if(entity.spriteJSON.img === null) return true
-  dx = dx -128/2*scale + 128/4*scale
-  dy = dy - 128/2*scale - 128/8*scale
+  let largo:number =2
+  //NE
+  //S
+    //size 1 -- largo: 1
+    if (largo===1){ // SE
+      destinyX = dx + tileRealSize() * 14/32
+      destinyY = dy + tileRealSize() * 18/32
+      dW = tileRealSize()
+      dH = tileRealSize()
+    }
+    if(largo===2 ){ //SE
+      destinyX = dx + (tileRealSize()*6/16) //- (tileRealSize() * 4/16)
+      destinyY = dy + (tileRealSize() *3/16)
+      dW = tileRealSize()*2
+      dH = tileRealSize()*2
+    }
+    
+    // size 2 -- largo: 2
+    if(largo===2 && false){
+      destinyX = dx - (tileRealSize() * 10/16)
+      destinyY = dy - (tileRealSize() * 34/16)
+      dW = tileRealSize()*2
+      dH = tileRealSize()*2
+    }
+  // size 3 -- largo 3
+  if(largo===3){
+    destinyX = dx - tileRealSize() * 19/16
+    destinyY = dy - tileRealSize() * 53/16
+    dW = tileRealSize()*3
+    dH = tileRealSize()*3
+  }
+  // size 4 -- largo 4
+  if(largo===4){
+    destinyX = dx - tileRealSize() * 10/8
+    destinyY = dy - tileRealSize() * 17/4
+    dW = tileRealSize()*4
+    dH = tileRealSize()*4
+  }
+  
   //console.log(originX,originY,originW,originH)
   isometricCtx.drawImage(
       entity.spriteJSON.img, 
       originX,originY,originW,originH,
-      dx, dy, 128/2*scale, 128/2*scale);
+      destinyX, destinyY, dW, dH);
 }
 
 export function drawTile(position: { x: number; y: number; z: number },
@@ -44,6 +85,7 @@ export function drawTile(position: { x: number; y: number; z: number },
     switch (isometricType){
       case "real":
         drawSprite1x1_real(position,direction,tileNW,tileSE)
+        //drawIsoRealCube(position)
         break;
       case "videogame":
         drawSprite1x1_videogame(position,direction,tileNW,tileSE)
@@ -54,8 +96,8 @@ export function drawTile(position: { x: number; y: number; z: number },
 export function drawSprite1x1_real(
   position: { x: number; y: number; z: number },
   direction: Direction,
-  tileNW: HTMLImageElement,
-  tileSE: HTMLImageElement
+  tileNW: HTMLImageElement|null,
+  tileSE: HTMLImageElement|null
 ) {
   if(tileNW === null || tileSE === null) return null
   let [dx, dy] = isoToScreen(position); // <- usa proyección real
@@ -70,7 +112,11 @@ export function drawSprite1x1_real(
   let dW = tile.width *Math.sqrt(3)* factor
   let dH = tile.height *Math.sqrt(3)* factor 
   isometricCtx.drawImage(tile, dx, dy, dW, dH);
-  drawSquare(dx,dy)
+  let [x,y] = isoToScreen({x:position.x,y:position.y,z:waterLevel})
+  drawSquare(x,y)
+  //drawSquare(x+(Math.sqrt(3) * 128) ,y)
+  //drawSquare(x+(Math.sqrt(3) * 128)/2 ,y+128/2)
+  //drawSquare(x+(Math.sqrt(3) * 128)/2 ,y-128/2)
 }
 
 
@@ -262,7 +308,7 @@ function footprintSpan(
   // la eslora se proyecta sobre el eje Y y la manga sobre el X.
   return { horz: width, vert: length };
 }
-export function drawSquare(x:number,y:number,size:number = 20){
+export function drawSquare(x:number,y:number,size:number = 15){
   isometricCtx.fillStyle = "#FF0000";
   isometricCtx.fillRect (x,y, size, size)
 }
@@ -282,4 +328,117 @@ export function drawCastle(){
   y = y-boxH/2
   isometricCtx.drawImage(tile, x, y, boxW, boxH);
   isometricCtx.restore();
+}
+/**
+ * Dibuja un sprite de 1 × 1 losetas en proyección isométrica real (30°).
+ * El sprite se ancla por el centro-inferior (punto de contacto con el suelo).
+ *
+ * @param position   Coordenada isométrica (x,y,z).
+ * @param direction  NE | NW | SE | SW → elige sprite y si se invierte.
+ * @param tileNW     Imagen que mira al NW/NE.
+ * @param tileSE     Imagen que mira al SE/SW.
+ */
+export function drawSprite1x1_real_chatgpt(
+  position: { x: number; y: number; z: number },
+  direction: Direction,
+  tileNW: HTMLImageElement | null,
+  tileSE: HTMLImageElement | null
+) {
+  if (!tileNW || !tileSE) return;
+
+  /* --- 1)  Punto base en pantalla (bottom-center) ------------------- */
+  const [sx, sy] = isoToScreen(position);        // ya incluye cámara + zoom
+  const tile  =  tileNW 
+
+  /* --- 3)  Tamaño objetivo de la caja  (rombo  √3 : 1) -------------- */
+  //   – tileUnit = arista real de la loseta (¡SIN zoom!)
+  //   – en pantalla la caja que la contiene mide:
+  //       width  = √3 · tileUnit · scale
+  //       height =       tileUnit · scale
+  const tileUnit = tileRealSize();               // unidad “real”
+  const boxW     = Math.sqrt(3) * tileUnit * scale;
+  const boxH     =               tileUnit * scale;
+
+  /* --- 4)  Escalamos el sprite para que quepa en la caja ------------ */
+  const factor = getScaleToFit(tile.width, tile.height, boxW, boxH);
+  const dW = tile.width  * factor;
+  const dH = tile.height * factor;
+
+  /* --- 5)  Punto destino (bottom-center) ---------------------------- */
+  const dx = sx - dW / 2;
+  const dy = sy - dH;            // la base del sprite toca el suelo
+
+  /* --- 6)  Dibujamos con posible flip ------------------------------- */
+  isometricCtx.save();
+
+  isometricCtx.drawImage(tile, dx, dy, dW, dH);
+
+  // ♦ DEBUG opcional
+  // drawSquare(dx, dy);  // si quieres ver la caja de destino
+  isometricCtx.restore();
+}
+
+export function drawIsoRealCube(
+  origin: { x: number; y: number; z: number },
+) {
+  const size = 1
+  const ctx = isometricCtx
+  const shades = { top: 0.15, left: -0.05, right: -0.15 }
+  const baseColor= "#AACCCC"
+   const colors = {
+    top:   tone(baseColor, shades.top),
+    left:  tone(baseColor, shades.left),
+    right: tone(baseColor, shades.right),
+  };
+  //const colors = { top: "#d7d7d7", left: "#bababa", right: "#9e9e9e" }
+  /* Utilidad interna: proyecta vértice isométrico → pantalla */
+  const P = (o: { x: number; y: number; z: number }) => {
+    const [sx, sy] = isoToScreen(o);           // ← ya incluye cámara/zoom
+    return { x: sx, y: sy };
+  };
+
+  /* --- 1) Construimos los 8 vértices del cubo ------------------------ */
+  const A = P({ x: origin.x,       y: origin.y,       z: origin.z       });
+  const B = P({ x: origin.x+size,  y: origin.y,       z: origin.z       });
+  const C = P({ x: origin.x+size,  y: origin.y+size,  z: origin.z       });
+  const D = P({ x: origin.x,       y: origin.y+size,  z: origin.z       });
+  const E = P({ x: origin.x,       y: origin.y,       z: origin.z+size });
+  const F = P({ x: origin.x+size,  y: origin.y,       z: origin.z+size });
+  const G = P({ x: origin.x+size,  y: origin.y+size,  z: origin.z+size });
+  const H = P({ x: origin.x,       y: origin.y+size,  z: origin.z+size });
+
+  ctx.lineWidth = 1;
+
+  /* --- 2) Cara TOP (E-F-G-H) ---------------------------------------- */
+  ctx.beginPath();
+  ctx.moveTo(E.x, E.y);
+  ctx.lineTo(F.x, F.y);
+  ctx.lineTo(G.x, G.y);
+  ctx.lineTo(H.x, H.y);
+  ctx.closePath();
+  ctx.fillStyle = colors.top;
+  ctx.fill();
+  ctx.stroke();
+
+  /* --- 3) Cara LEFT (D-H-G-C) --------------------------------------- */
+  ctx.beginPath();
+  ctx.moveTo(D.x, D.y);
+  ctx.lineTo(H.x, H.y);
+  ctx.lineTo(G.x, G.y);
+  ctx.lineTo(C.x, C.y);
+  ctx.closePath();
+  ctx.fillStyle = colors.left;
+  ctx.fill();
+  ctx.stroke();
+
+  /* --- 4) Cara RIGHT (B-F-G-C) -------------------------------------- */
+  ctx.beginPath();
+  ctx.moveTo(B.x, B.y);
+  ctx.lineTo(F.x, F.y);
+  ctx.lineTo(G.x, G.y);
+  ctx.lineTo(C.x, C.y);
+  ctx.closePath();
+  ctx.fillStyle = colors.right;
+  ctx.fill();
+  ctx.stroke();
 }

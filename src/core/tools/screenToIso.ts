@@ -164,19 +164,18 @@ export function screenToIsoReal_Gemini2(
   Zmax: number = 5,
 ): Position[] {
   const possibleCoords: Position[] = [];
-  const tileUnit = tileRealSize() /scale;
+  const tileUnit = 128;
   const halfW = (Math.sqrt(3) * tileUnit) / 2; // ≈ 0.866 × tileUnit
   const halfH = tileUnit / 2;                 // = 0.5   × tileUnit
-  const levelHeight =    tileUnit
-  const origin_x:number = originX() - tileUnit*scale
-  const origin_y:number = originY() - tileUnit*scale //-(Math.sqrt(3)) * tileUnit
+  const levelHeight =   (Math.sqrt(3)-1) * tileUnit
+  //const levelHeight =    tileUnit
+  const origin_x:number = originX() 
+  const origin_y:number = originY()  //-(Math.sqrt(3)) * tileUnit
   // --- 1) Invertir la aplicación de la cámara y el zoom (Pantalla → Mundo) ---
   // Original: screenX = (worldX - camera.x - originX()) * scale;
   // Invertido: worldX = (screenX / scale) + camera.x + originX();
-  const worldX = (screen.x / scale) + camera.x 
-                + origin_x //- tileUnit*2.5 //+tileUnit
-  const worldY = (screen.y / scale) + camera.y 
-                + origin_y 
+  const worldX = (screen.x / scale) + camera.x + origin_x 
+  const worldY = (screen.y / scale) + camera.y + origin_y 
                 //- tileUnit; // hotfix
   // --- 2) Invertir la proyección isométrica (Mundo → Isométrico) ---
   // Iteramos Z desde 0 hacia Zmax.
@@ -199,7 +198,7 @@ export function screenToIsoReal_Gemini2(
     // iso.y = (C2 - C1) / 2
 
     const C1 = worldX / (halfW );
-    const C2 = (worldY+ z * levelHeight) / (halfH);
+    const C2 = (worldY+ (z * levelHeight)) / (halfH);
 
     const isoX = ((C1 + C2) / 2)
     const isoY = ((C2 - C1) / 2)
@@ -208,4 +207,42 @@ export function screenToIsoReal_Gemini2(
     //possibleCoords.push({ x: 39, y: Math.floor(isoY), z: z });
   }
   return possibleCoords;
+}
+
+export function screenToIsoRealTiles(
+  screen: { x: number; y: number },
+  maxZ = 5,
+  eps  = 0.05            // tolerancia = ±5 % de un tile
+): { x: number; y: number; z: number }[] {
+
+  /* --- 1) Deshacer zoom + cámara EXACTAMENTE al revés que pintas ---- */
+  const worldX = (screen.x - originX()) / scale + camera.x;
+  const worldY = (screen.y - originY()) / scale + camera.y;
+
+  /* --- 2) Constantes geométricas de TU proyección ------------------- */
+  const tileUnit    = tileRealSize();              // sin dividir otra vez
+  const halfW       = Math.sqrt(3) * tileUnit / 2; // ≈ 0,866·tileUnit
+  const halfH       = tileUnit / 2;                // 0,5 ·tileUnit
+  const levelHeight = (Math.sqrt(3) - 1) * tileUnit;
+
+  /* --- 3) Barrido descendente de z ---------------------------------- */
+  const hits: { x: number; y: number; z: number }[] = [];
+
+  for (let z = maxZ; z >= 0; z--) {
+    const syNoZ = worldY + z * levelHeight;
+
+    const u = worldX / halfW;     //  (x - y)
+    const v = syNoZ  / halfH;     //  (x + y)
+
+    const x  = (u + v) / 2;
+    const y  = (v - u) / 2;
+
+    const ix = Math.round(x);
+    const iy = Math.round(y);
+
+    if (Math.abs(x - ix) <= eps && Math.abs(y - iy) <= eps) {
+      hits.push({ x: ix, y: iy, z });
+    }
+  }
+  return hits;
 }
