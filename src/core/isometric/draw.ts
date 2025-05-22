@@ -21,17 +21,16 @@ export interface Position{
   z:number
 }
 export function drawObject(entity:MovingObject){
-  return false
   const originX = entity.spriteJSON.oneSquare.NW[0].startX
   const originY = 128//entity.spriteJSON.oneSquare.NW[0].startY
   const originW = entity.spriteJSON.oneSquare.NW[0].width
   const originH = entity.spriteJSON.oneSquare.NW[0].height
   //console.log(entity.position)
-  //let [dx,dy] =isoToScreen({x:entity.position.x,y:entity.position.y,z:waterLevel+1})
-  let [dx,dy] =isoToScreen({x:38,y:38,z:waterLevel+1})
+  let [dx,dy] =isoToScreen({x:entity.position.x,y:entity.position.y,z:waterLevel+1})
+  //let [dx,dy] =isoToScreen({x:38,y:38,z:waterLevel+1})
   let dW,dH, destinyX = 0, destinyY =0
   if(entity.spriteJSON.img === null) return true
-  let largo:number =2
+  let largo:number =1
   //NE
   //S
     //size 1 -- largo: 1
@@ -113,7 +112,7 @@ export function drawSprite1x1_real(
   let dH = tile.height *Math.sqrt(3)* factor 
   isometricCtx.drawImage(tile, dx, dy, dW, dH);
   let [x,y] = isoToScreen({x:position.x,y:position.y,z:waterLevel})
-  drawSquare(x,y)
+  drawSquare(dx, dy)
   //drawSquare(x+(Math.sqrt(3) * 128) ,y)
   //drawSquare(x+(Math.sqrt(3) * 128)/2 ,y+128/2)
   //drawSquare(x+(Math.sqrt(3) * 128)/2 ,y-128/2)
