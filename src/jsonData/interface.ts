@@ -5,7 +5,8 @@ export interface Frame {
     startY:number,
     width:number,
     height:number
-    frames:null|number    
+    frames:null|number,
+    anchorOffset?: { x: number, y: number }; // Point in sprite (relative to its top-left) for world anchoring
 }
 
 export interface SpriteJSONData {

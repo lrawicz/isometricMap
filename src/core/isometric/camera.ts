@@ -1,6 +1,6 @@
 import { originX, originY } from "../tools/isometricOrigin"
 
-export let camera:{x:number,y:number} = {x:-822.72,y:3952}//{x:-originX(),y:originY()*5}//{x:-172,y:28};
+export let camera:{x:number,y:number} = {x:-368,y:4520}//{x:-originX(),y:originY()*5}//{x:-172,y:28};
 export let scale =1.00//2.11//0.75;
 export const zoomSpeed =0.001//2.11//0.75;
 export const minZoom = 0.4

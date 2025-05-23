@@ -1,5 +1,3 @@
-import { scale } from "./camera";
-
 export type Direction = "NW" | "NE" | "SE" | "SW";
 
 

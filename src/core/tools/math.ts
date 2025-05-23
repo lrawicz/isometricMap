@@ -1,6 +1,5 @@
 export function getOriginY(){
   return 200
-  //return raw_origenY + tileHeight + (tileHeight / 2) * scale;
 }
 
 export function getScaleToFit(

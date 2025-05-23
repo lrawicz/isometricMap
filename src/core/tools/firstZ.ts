@@ -7,8 +7,7 @@ import { screenToIsoMultipleZ } from "./screenToIso";
 export function getFistZFromMap(screen:{x:number,y:number}){
     let possiblesIso = screenToIsoMultipleZ(screen)
     let checkLevel = waterLevel
-    userSelection.setSelectedTile({x:possiblesIso[checkLevel+1].x,y:possiblesIso[checkLevel+1].y,z:checkLevel+1})
-    return null
+//        userSelection.setSelectedTile({x:possiblesIso[checkLevel+1].x,y:possiblesIso[checkLevel+1].y,z:checkLevel+1})
     if(possiblesIso === undefined) return null
     checkLevel = groundLevel
     if(        

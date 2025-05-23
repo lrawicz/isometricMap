@@ -1,12 +1,13 @@
 import { groundLevel, waterLevel } from "../../data/Zlevel";
 import { getScaleToFit } from "../tools/math";
 import { isometricCtx } from "../canvas";
-import { tiles } from "./tileset";
+import { scale } from "./camera"; // Importar scale global
+import { tiles } from "./tileset"; // Asegúrate que TILE_HEIGHT_HALF_UNSCALED sea accesible o recalculado
 import { Direction } from "./types";
 import { isometricType, tileHeight, tileRealSize, tileWidth } from "./tileSize";
 import { isoToScreen } from "../tools/isoToScreen";
-import { scale } from "./camera";
-import { MovingObject } from "./MovingObjectAdministrator";
+import { MovingObject, SpriteJSONData } from "./MovingObjectAdministrator"; // Importar SpriteJSONData si Frame está allí, o Frame directamente
+import { Frame } from "../../jsonData/interface"; // Importar Frame
 import { tone } from "./sombreado";
 
 export interface Size {
@@ -14,66 +15,104 @@ export interface Size {
   length: number;
   /** Nº de losetas de manga (babor‑estribor). Normalmente 1 ó 2      */
   width:   number;
+  
 }
 export interface Position{
   x:number,
   y:number,
   z:number
 }
-export function drawObject(entity:MovingObject){
-  const originX = entity.spriteJSON.oneSquare.NW[0].startX
-  const originY = 128//entity.spriteJSON.oneSquare.NW[0].startY
-  const originW = entity.spriteJSON.oneSquare.NW[0].width
-  const originH = entity.spriteJSON.oneSquare.NW[0].height
-  //console.log(entity.position)
-  let [dx,dy] =isoToScreen({x:entity.position.x,y:entity.position.y,z:waterLevel+1})
-  //let [dx,dy] =isoToScreen({x:38,y:38,z:waterLevel+1})
-  let dW,dH, destinyX = 0, destinyY =0
-  if(entity.spriteJSON.img === null) return true
-  let largo:number =1
-  //NE
-  //S
-    //size 1 -- largo: 1
-    if (largo===1){ // SE
-      destinyX = dx + tileRealSize() * 14/32
-      destinyY = dy + tileRealSize() * 18/32
-      dW = tileRealSize()
-      dH = tileRealSize()
+
+// Constante para la proyección isométrica real, basada en `isometric_calculation.ts`
+// TILE_HEIGHT_HALF = unidad_base * sin(30°) = 128 * 0.5 = 64
+const TILE_HEIGHT_HALF_UNSCALED = 64;
+
+export function drawObject(entity: MovingObject) {
+    if (!entity.spriteJSON?.img) {
+        // console.warn(`Objeto ${entity.id} sin spriteJSON.img`);
+        return;
     }
-    if(largo===2 ){ //SE
-      destinyX = dx + (tileRealSize()*6/16) //- (tileRealSize() * 4/16)
-      destinyY = dy + (tileRealSize() *3/16)
-      dW = tileRealSize()*2
-      dH = tileRealSize()*2
+    entity.position = {x:39,y:39,z:waterLevel}
+    entity.size.length= 2
+    entity.size.width= 2
+    const spriteSheet = entity.spriteJSON.img;
+    const orientation = entity.orientation;
+
+    // 1. Coordenadas de pantalla para la loseta de anclaje (popa)
+    // entity.position ya debe tener el Z visual correcto (ej. waterLevel + 1)
+    // isoToScreen devuelve la punta superior del rombo de la loseta.
+    let [anchorTileScreenX, anchorTileScreenY] = isoToScreen(entity.position);
+
+    // El punto de anclaje del objeto en pantalla será el *centro* de la loseta de la popa.
+    const objectAnchorScreenX = anchorTileScreenX; // La X de la punta superior del rombo es el centro X de la loseta
+    const objectAnchorScreenY = anchorTileScreenY + (TILE_HEIGHT_HALF_UNSCALED * scale); // El centro Y de la loseta
+
+    // 2. Seleccionar el frame del spritesheet y determinar si se necesita espejar
+    let sourceFrameConfig: Frame | undefined;
+    let needsFlip = false;
+
+    if (entity.spriteJSON.oneSquare.NW && entity.spriteJSON.oneSquare.SE) {
+        if (orientation === "NW") {
+            sourceFrameConfig = entity.spriteJSON.oneSquare.NW[0];
+        } else if (orientation === "NE") {
+            sourceFrameConfig = entity.spriteJSON.oneSquare.NW[0]; // Usar frame NW
+            needsFlip = true;                                  // Espejar para NE
+        } else if (orientation === "SE") {
+            sourceFrameConfig = entity.spriteJSON.oneSquare.SE[0];
+        } else { // SW
+            sourceFrameConfig = entity.spriteJSON.oneSquare.SE[0]; // Usar frame SE
+            needsFlip = true;                                  // Espejar para SW
+        }
+    } else if (entity.spriteJSON.oneSquare.NW) { // Fallback si solo hay NW
+        sourceFrameConfig = entity.spriteJSON.oneSquare.NW[0];
+        if (orientation === "NE" || orientation === "SE") { // Ajustar según cómo sea el sprite
+             needsFlip = true;
+        }
     }
-    
-    // size 2 -- largo: 2
-    if(largo===2 && false){
-      destinyX = dx - (tileRealSize() * 10/16)
-      destinyY = dy - (tileRealSize() * 34/16)
-      dW = tileRealSize()*2
-      dH = tileRealSize()*2
+
+    if (!sourceFrameConfig) {
+        console.warn(`No se encontró configuración de frame para objeto ${entity.id} con orientación ${orientation}`);
+        return;
     }
-  // size 3 -- largo 3
-  if(largo===3){
-    destinyX = dx - tileRealSize() * 19/16
-    destinyY = dy - tileRealSize() * 53/16
-    dW = tileRealSize()*3
-    dH = tileRealSize()*3
-  }
-  // size 4 -- largo 4
-  if(largo===4){
-    destinyX = dx - tileRealSize() * 10/8
-    destinyY = dy - tileRealSize() * 17/4
-    dW = tileRealSize()*4
-    dH = tileRealSize()*4
-  }
-  
-  //console.log(originX,originY,originW,originH)
-  isometricCtx.drawImage(
-      entity.spriteJSON.img, 
-      originX,originY,originW,originH,
-      destinyX, destinyY, dW, dH);
+
+    const sX = sourceFrameConfig.startX; // Coordenada X del frame en el spritesheet
+    const sY = sourceFrameConfig.startY; // Coordenada Y del frame en el spritesheet
+    const sW = sourceFrameConfig.width;  // Ancho original del frame en el spritesheet
+    const sH = sourceFrameConfig.height; // Alto original del frame en el spritesheet
+
+    // 3. Calcular dimensiones de dibujado (escaladas por el zoom global)
+    // Asumimos que sW y sH ya representan el tamaño correcto del objeto para scale = 1
+    const dW = sW * scale; // Ancho de dibujado en pantalla
+    const dH = sH * scale; // Alto de dibujado en pantalla
+
+    // 4. Calcular la posición de dibujado (esquina superior izquierda del sprite en el canvas)
+    // spriteAnchorOffset es el punto (en coordenadas del frame original) que es la "popa"
+    // y que debe alinearse con objectAnchorScreenX, objectAnchorScreenY.
+    const spriteAnchorOffsetX = sourceFrameConfig.anchorOffset?.x ?? (sW / 2); // Default: centro X del sprite
+    const spriteAnchorOffsetY = sourceFrameConfig.anchorOffset?.y ?? sH;     // Default: base central Y del sprite
+
+    isometricCtx.save();
+    // Mover el origen del canvas al punto de anclaje del objeto en pantalla (centro de la loseta de popa)
+    isometricCtx.translate(objectAnchorScreenX, objectAnchorScreenY);
+    if (needsFlip) {
+        isometricCtx.scale(-1, 1); // Espejar horizontalmente alrededor del nuevo origen (eje Y del canvas)
+    }
+
+    // Dibujar el sprite. Su (spriteAnchorOffsetX, spriteAnchorOffsetY) * scale
+    // debe coincidir con el nuevo origen (0,0) del canvas transformado.
+    // Por lo tanto, la esquina superior izquierda del sprite se dibuja en:
+    const finalDrawX = -(spriteAnchorOffsetX * scale);
+    const finalDrawY = -(spriteAnchorOffsetY * scale);
+    drawSquare(finalDrawX, finalDrawY)
+    isometricCtx.drawImage(
+        spriteSheet,
+        sX, sY, sW, sH,         // Coordenadas y tamaño de la fuente (en el spritesheet)
+        finalDrawX, finalDrawY, dW, dH // Coordenadas y tamaño del destino (en el canvas)
+    );
+    isometricCtx.restore();
+
+    // Para depuración:
+    // drawSquare(objectAnchorScreenX, objectAnchorScreenY, 5); // Dibuja en el centro de la loseta de anclaje
 }
 
 export function drawTile(position: { x: number; y: number; z: number },
@@ -104,18 +143,17 @@ export function drawSprite1x1_real(
 
   // En isometría real, todos los ejes tienen la misma escala, pero proyectados a 30°
   const boxW = tileRealSize(); // usamos una constante de unidad real
-  const boxH = tileRealSize();
+  const boxH =  tileRealSize();
 
-  let factor = getScaleToFit(tile.width, tile.height, boxW, boxH);
+  let factor = getScaleToFit(tile.width, tile.height, 
+                            boxW* Math.sqrt(3),
+                            boxH* Math.sqrt(3)
+                          );
   
-  let dW = tile.width *Math.sqrt(3)* factor
-  let dH = tile.height *Math.sqrt(3)* factor 
+  let dW = tile.width * factor 
+  let dH = tile.height * factor
   isometricCtx.drawImage(tile, dx, dy, dW, dH);
   let [x,y] = isoToScreen({x:position.x,y:position.y,z:waterLevel})
-  drawSquare(dx, dy)
-  //drawSquare(x+(Math.sqrt(3) * 128) ,y)
-  //drawSquare(x+(Math.sqrt(3) * 128)/2 ,y+128/2)
-  //drawSquare(x+(Math.sqrt(3) * 128)/2 ,y-128/2)
 }
 
 
@@ -318,7 +356,6 @@ export function drawCastle(){
   }
   let [x,y] = isoToScreen({x:0,y:0,z:groundLevel}) 
   let tile = tiles.castleSE
-  drawSquare(x,y)
   const boxW = tileWidth()  *size.x;
   const boxH = tileHeight() *size.y;
   //const factor = getScaleToFit(tile.width, tile.height, boxW, boxH);
@@ -326,54 +363,6 @@ export function drawCastle(){
   x = x-boxW/2
   y = y-boxH/2
   isometricCtx.drawImage(tile, x, y, boxW, boxH);
-  isometricCtx.restore();
-}
-/**
- * Dibuja un sprite de 1 × 1 losetas en proyección isométrica real (30°).
- * El sprite se ancla por el centro-inferior (punto de contacto con el suelo).
- *
- * @param position   Coordenada isométrica (x,y,z).
- * @param direction  NE | NW | SE | SW → elige sprite y si se invierte.
- * @param tileNW     Imagen que mira al NW/NE.
- * @param tileSE     Imagen que mira al SE/SW.
- */
-export function drawSprite1x1_real_chatgpt(
-  position: { x: number; y: number; z: number },
-  direction: Direction,
-  tileNW: HTMLImageElement | null,
-  tileSE: HTMLImageElement | null
-) {
-  if (!tileNW || !tileSE) return;
-
-  /* --- 1)  Punto base en pantalla (bottom-center) ------------------- */
-  const [sx, sy] = isoToScreen(position);        // ya incluye cámara + zoom
-  const tile  =  tileNW 
-
-  /* --- 3)  Tamaño objetivo de la caja  (rombo  √3 : 1) -------------- */
-  //   – tileUnit = arista real de la loseta (¡SIN zoom!)
-  //   – en pantalla la caja que la contiene mide:
-  //       width  = √3 · tileUnit · scale
-  //       height =       tileUnit · scale
-  const tileUnit = tileRealSize();               // unidad “real”
-  const boxW     = Math.sqrt(3) * tileUnit * scale;
-  const boxH     =               tileUnit * scale;
-
-  /* --- 4)  Escalamos el sprite para que quepa en la caja ------------ */
-  const factor = getScaleToFit(tile.width, tile.height, boxW, boxH);
-  const dW = tile.width  * factor;
-  const dH = tile.height * factor;
-
-  /* --- 5)  Punto destino (bottom-center) ---------------------------- */
-  const dx = sx - dW / 2;
-  const dy = sy - dH;            // la base del sprite toca el suelo
-
-  /* --- 6)  Dibujamos con posible flip ------------------------------- */
-  isometricCtx.save();
-
-  isometricCtx.drawImage(tile, dx, dy, dW, dH);
-
-  // ♦ DEBUG opcional
-  // drawSquare(dx, dy);  // si quieres ver la caja de destino
   isometricCtx.restore();
 }
 

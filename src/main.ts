@@ -45,7 +45,6 @@ async function loop() {
   menuCtx.save();
   
   isometricCtx.translate(0, 0);
-  isometricCtx.scale(scale, scale);
   userSelection.follow()
   drawInfo()
   drawAll();

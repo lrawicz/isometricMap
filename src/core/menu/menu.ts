@@ -16,7 +16,7 @@ export function drawInfo(){
     messages.push(`-------------`)
     messages.push(JSON.stringify(logData,null,2))
     setMenuMessage(messages)
-    messages.map((message,index)=>{
+   messages.map((message,index)=>{
         message.split("\n").map((msg:string,index2)=>{
             menuCtx.fillText(msg,10,40+(fontSize*1.2)*index + (fontSize)*index2);
 

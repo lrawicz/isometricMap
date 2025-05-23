@@ -1,0 +1,110 @@
+import { camera, scale } from "../isometric/camera";
+import { drawSquare, Position } from "../isometric/draw";
+
+
+// Variables globales (ajusta según sea necesario)
+//let camera: { x: number; y: number } = { x: 0, y: 0 }; // Posición de la cámara
+// --- Constantes para Proyección Isométrica Real ---
+// Decide una longitud base para la proyección de una unidad isométrica en pantalla (L).
+// Por ejemplo, si una unidad de tu mundo isométrico debe medir 64px en la dirección Z en pantalla (sin zoom):
+
+const unidad_base = 128
+const L_PROJECTED_UNIT_LENGTH: number = 92; // Longitud de una unidad isométrica proyectada en pantalla
+const TILE_DEPTH_HEIGHT: number = 92; // Altura en pantalla por unidad de Z ( L )
+const TILE_HEIGHT_HALF: number = unidad_base * Math.sin(Math.PI / 6); // L * sin(30°) = L * 0.5
+const TILE_WIDTH_HALF: number = unidad_base * Math.cos(Math.PI / 6); // L * cos(30°) ≈ L * 0.866
+
+/*
+   Ejemplo con L_PROJECTED_UNIT_LENGTH = 64px:
+   TILE_DEPTH_HEIGHT = 128;
+   TILE_HEIGHT_HALF = 64;    // 64 * 0.5
+   TILE_WIDTH_HALF = 110.848; // 64 * ~0.866 (aproximadamente)
+
+   Nota: En el "isométrico de videojuego" común (dimétrico 2:1), si TILE_HEIGHT_HALF es 32,
+   TILE_WIDTH_HALF sería 64. Esto es diferente de la proyección isométrica real.
+*/
+
+interface IsometricPosition {
+  x: number;
+  y: number;
+  z: number;
+}
+
+interface ScreenPosition {
+  x: number;
+  y: number;
+}
+
+/**
+ * Convierte coordenadas isométricas a coordenadas de pantalla.
+ * Utiliza las constantes TILE_WIDTH_HALF, TILE_HEIGHT_HALF y TILE_DEPTH_HEIGHT
+ * definidas para la proyección isométrica real.
+ * @param isoPos La posición isométrica (x, y, z).
+ * @returns La posición en pantalla (x, y).
+ */
+export function isometricToScreen(isoPos: Position):[number, number] {
+  // Proyección base
+  const screenX_base: number = (isoPos.x - isoPos.y) * TILE_WIDTH_HALF;
+  const screenY_base: number = (isoPos.x + isoPos.y) * TILE_HEIGHT_HALF;
+
+  // Aplicar Z (profundidad/altura)
+  // En una proyección isométrica real, Z afecta directamente a la coordenada Y de la pantalla.
+  // Si Z positivo es "hacia arriba" en el mundo, se resta de la Y de pantalla (que aumenta hacia abajo).
+  const screenY_with_Z: number = screenY_base - isoPos.z * TILE_DEPTH_HEIGHT;
+
+  // Aplicar zoom y cámara
+  const finalScreenX: number = screenX_base * scale - camera.x;
+  const finalScreenY: number = screenY_with_Z * scale - camera.y;
+  return [finalScreenX,finalScreenY]
+}
+
+/**
+ * Convierte coordenadas de pantalla a un array de posibles posiciones isométricas,
+ * considerando la profundidad hasta un maxZ.
+ * Utiliza las constantes TILE_WIDTH_HALF, TILE_HEIGHT_HALF y TILE_DEPTH_HEIGHT
+ * definidas para la proyección isométrica real.
+ * @param screenPos La posición en pantalla (x, y).
+ * @param maxZ La profundidad máxima a considerar.
+ * @returns Un array de posibles posiciones isométricas (x, y, z).
+ */
+export function screenToIsometric(screenPos: ScreenPosition, maxZ: number): IsometricPosition[] {
+  const possiblePositions: IsometricPosition[] = [];
+
+  // Ajustar coordenadas de pantalla por cámara y zoom (operaciones inversas)
+  const adjustedScreenX: number = (screenPos.x + camera.x) / scale;
+  const adjustedScreenY: number = (screenPos.y + camera.y) / scale;
+
+  for (let z = 0; z <= maxZ; z++) {
+    // Considerar el desplazamiento Z para la Y de pantalla actual
+    // screenY_with_Z = (isoX + isoY) * TILE_HEIGHT_HALF - z * TILE_DEPTH_HEIGHT  (original)
+    // adjustedScreenY (que es screenY_with_Z / scale) = ((isoX + isoY) * TILE_HEIGHT_HALF - z * TILE_DEPTH_HEIGHT) / scale
+    // (adjustedScreenY * scale + z * TILE_DEPTH_HEIGHT * scale) / scale = (isoX + isoY) * TILE_HEIGHT_HALF
+    // adjustedScreenY + z * TILE_DEPTH_HEIGHT = (isoX + isoY) * TILE_HEIGHT_HALF
+    // Esta es la Y de pantalla efectiva para el plano Z=0 si el tile estuviera en la capa z actual.
+    const yForPlaneZ0: number = adjustedScreenY + z * TILE_DEPTH_HEIGHT;
+
+    // Fórmulas inversas para la proyección isométrica (despejando isoX e isoY):
+    // adjustedScreenX = (isoX - isoY) * TILE_WIDTH_HALF
+    // yForPlaneZ0   = (isoX + isoY) * TILE_HEIGHT_HALF
+
+    // isoX = ( adjustedScreenX / TILE_WIDTH_HALF + yForPlaneZ0 / TILE_HEIGHT_HALF ) / 2
+    // isoY = ( yForPlaneZ0 / TILE_HEIGHT_HALF - adjustedScreenX / TILE_WIDTH_HALF ) / 2
+
+    // Prevenir división por cero si TILE_WIDTH_HALF o TILE_HEIGHT_HALF son cero (aunque no deberían serlo)
+    if (TILE_WIDTH_HALF === 0 || TILE_HEIGHT_HALF === 0) continue;
+
+    const isoX: number =
+      (adjustedScreenX / TILE_WIDTH_HALF + yForPlaneZ0 / TILE_HEIGHT_HALF) / 2;
+    const isoY: number =
+      (yForPlaneZ0 / TILE_HEIGHT_HALF - adjustedScreenX / TILE_WIDTH_HALF) / 2;
+
+    // Redondear a las coordenadas de la grilla más cercanas
+    const roundedIsoX = Math.round(isoX);
+    const roundedIsoY = Math.round(isoY);
+
+    possiblePositions.push({ x: roundedIsoX-1, y: roundedIsoY, z: z });
+  }
+  return possiblePositions
+  // Ordenar por Z descendente (los tiles más altos primero, ya que suelen estar visualmente encima)
+  return possiblePositions.sort((a, b) => b.z - a.z);
+}

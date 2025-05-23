@@ -33,7 +33,7 @@ class UserSelection{
         let z = movObj.groundType ==="ground"?groundLevel:
         movObj.groundType ==="water"?waterLevel:0
         z++
-        console.log({x,y,z})
+        //console.log({x,y,z})
         setLogData({x,y,z})
         this.setSelectedTile({x,y,z})
     }
