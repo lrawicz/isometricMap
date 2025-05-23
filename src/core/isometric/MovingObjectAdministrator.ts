@@ -96,7 +96,8 @@ class MovingObjectAdministrator{
             let z = movObj.groundType==="ground"?groundLevel:
                     movObj.groundType==="water"?waterLevel:
                     0
-            z++
+            z++; // Visual layer is one above the ground/water level
+            movObj.position.z = z; // Store the calculated Z in the object's position
             if (map.length>z && map[z].length>movObj.position.y && map[z][movObj.position.y].length> movObj.position.x){
                 map[z][movObj.position.y][movObj.position.x] = movObj.id
             }
