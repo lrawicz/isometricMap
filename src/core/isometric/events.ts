@@ -4,8 +4,6 @@ let lastMouse:{x:number,y:number}={x:0,y:0}
 
 import { mapAdministrator } from "./mapAdministrator";
 import { getFistZFromMap } from "../tools/firstZ";
-import { MovObjAdministrator } from "./MovingObjectAdministrator";
-import { userSelection } from "./UserSelection";
 
 let isDragging = false
 // Para distinguir clic de arrastre

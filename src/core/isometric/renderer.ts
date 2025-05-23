@@ -1,6 +1,6 @@
 import { tiles } from "./tileset";
 import { mapAdministrator } from "./mapAdministrator";
-import { drawBoat, drawCastle, drawObject, drawSprite1x1_videogame, drawTile } from "./draw";
+import { drawObject, drawTile } from "./draw";
 import { MovingObject, MovObjAdministrator } from "./MovingObjectAdministrator";
 import { userSelection } from "./UserSelection";
 

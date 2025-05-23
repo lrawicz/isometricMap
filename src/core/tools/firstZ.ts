@@ -1,11 +1,11 @@
-import { groundLevel, waterLevel } from "../../data/Zlevel";
+import { groundLevel, maxZLevel, waterLevel } from "../../data/Zlevel";
 import { mapAdministrator } from "../isometric/mapAdministrator";
-import { setLogData } from "../menu/menu";
+
 import { userSelection } from "../isometric/UserSelection";
-import { screenToIsoMultipleZ } from "./screenToIso";
+import { screenToIsometric } from "./isometric_calculation";
 
 export function getFistZFromMap(screen:{x:number,y:number}){
-    let possiblesIso = screenToIsoMultipleZ(screen)
+    let possiblesIso = screenToIsometric(screen,maxZLevel)
     let checkLevel = waterLevel
 //        userSelection.setSelectedTile({x:possiblesIso[checkLevel+1].x,y:possiblesIso[checkLevel+1].y,z:checkLevel+1})
     if(possiblesIso === undefined) return null

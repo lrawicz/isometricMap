@@ -1,7 +1,7 @@
 import { groundLevel, waterLevel } from "../../data/Zlevel"
 import { MovObjAdministrator } from "./MovingObjectAdministrator"
 import { setLogData } from "../menu/menu"
-import { drawSprite1x1_real, drawSquare, Position } from "./draw"
+import { drawSprite1x1_real, Position } from "./draw"
 import { tiles } from "./tileset"
 
 class UserSelection{

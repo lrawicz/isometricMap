@@ -1,12 +1,10 @@
 import { isometricCanvas, isometricCtx, menuCanvas, menuCtx, resizeAllCanvas } from "./core/canvas";
 import { drawInfo } from "./core/menu/menu";
 import { loadTiles } from "./core/isometric/tileset";
-import { scale } from "./core/isometric/camera";
 import { drawAll } from "./core/isometric/renderer";
 import { setupCameraControls } from "./core/isometric/events";
 import { mapAdministrator } from "./core/isometric/mapAdministrator";
 import { MovObjAdministrator } from "./core/isometric/MovingObjectAdministrator";
-import { waterLevel } from "./data/Zlevel";
 import { userSelection } from "./core/isometric/UserSelection";
 
 const FramesPerSecond = 60

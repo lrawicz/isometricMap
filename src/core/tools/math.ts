@@ -1,7 +1,3 @@
-export function getOriginY(){
-  return 200
-}
-
 export function getScaleToFit(
     imgW: number,
     imgH: number,

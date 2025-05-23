@@ -5,11 +5,9 @@ import { scale } from "./camera"; // Importar scale global
 import { tiles } from "./tileset"; // Asegúrate que TILE_HEIGHT_HALF_UNSCALED sea accesible o recalculado
 import { Direction } from "./types";
 import { isometricType, tileHeight, tileRealSize, tileWidth } from "./tileSize";
-import { isoToScreen } from "../tools/isoToScreen";
-import { MovingObject, SpriteJSONData } from "./MovingObjectAdministrator"; // Importar SpriteJSONData si Frame está allí, o Frame directamente
+import { MovingObject } from "./MovingObjectAdministrator"; // Importar SpriteJSONData si Frame está allí, o Frame directamente
 import { Frame } from "../../jsonData/interface"; // Importar Frame
-import { tone } from "./sombreado";
-
+import { isometricToScreen } from "../tools/isometric_calculation";
 export interface Size {
   /** Nº de losetas desde la popa hasta la proa                       */
   length: number;
@@ -41,7 +39,7 @@ export function drawObject(entity: MovingObject) {
     // 1. Coordenadas de pantalla para la loseta de anclaje (popa)
     // entity.position ya debe tener el Z visual correcto (ej. waterLevel + 1)
     // isoToScreen devuelve la punta superior del rombo de la loseta.
-    let [anchorTileScreenX, anchorTileScreenY] = isoToScreen(entity.position);
+    let [anchorTileScreenX, anchorTileScreenY] = isometricToScreen(entity.position);
 
     // El punto de anclaje del objeto en pantalla será el *centro* de la loseta de la popa.
     const objectAnchorScreenX = anchorTileScreenX; // La X de la punta superior del rombo es el centro X de la loseta
@@ -138,7 +136,7 @@ export function drawSprite1x1_real(
   tileSE: HTMLImageElement|null
 ) {
   if(tileNW === null || tileSE === null) return null
-  let [dx, dy] = isoToScreen(position); // <- usa proyección real
+  let [dx, dy] = isometricToScreen(position); // <- usa proyección real
   const tile: HTMLImageElement =tileNW
 
   // En isometría real, todos los ejes tienen la misma escala, pero proyectados a 30°
@@ -153,7 +151,7 @@ export function drawSprite1x1_real(
   let dW = tile.width * factor 
   let dH = tile.height * factor
   isometricCtx.drawImage(tile, dx, dy, dW, dH);
-  let [x,y] = isoToScreen({x:position.x,y:position.y,z:waterLevel})
+  let [x,y] = isometricToScreen({x:position.x,y:position.y,z:waterLevel})
 }
 
 
@@ -165,7 +163,7 @@ export function drawSprite1x1_videogame(
     tileNW: HTMLImageElement,
     tileSE: HTMLImageElement
   ) {
-    const [sx, sy] = isoToScreen(position);
+    const [sx, sy] = isometricToScreen(position);
   
     // ¿hay que espejar?
     const flip  = ["NE", "SW"].includes(direction);
@@ -229,7 +227,7 @@ export function drawBoat(
   // size.width =3
   // direction = "NW"
   /* 1 — pantallazo de la POPA (ancla vertical) */
-  const [sternX, sternY] = isoToScreen(position);
+  const [sternX, sternY] = isometricToScreen(position);
 
   //drawSquare(sternX, sternY)
   /* 2 — calculamos el CENTRO del footprint  ------------------------- */
@@ -242,7 +240,7 @@ export function drawBoat(
 
   const centerTileX     = position.x + v.dx * halfLen + p.dx * halfWidth;
   const centerTileY     = position.y + v.dy * halfLen + p.dy * halfWidth;
-  let [centerX]       = isoToScreen({ x: centerTileX, y: centerTileY, z: position.z });
+  let [centerX]       = isometricToScreen({ x: centerTileX, y: centerTileY, z: position.z });
 
   /* 3 — sprite, flip, caja destino ---------------------------------- */
   const flip = direction === "NE" || direction === "SW";
@@ -354,7 +352,7 @@ export function drawCastle(){
     x:6,
     y:6
   }
-  let [x,y] = isoToScreen({x:0,y:0,z:groundLevel}) 
+  let [x,y] = isometricToScreen({x:0,y:0,z:groundLevel}) 
   let tile = tiles.castleSE
   const boxW = tileWidth()  *size.x;
   const boxH = tileHeight() *size.y;
@@ -364,69 +362,4 @@ export function drawCastle(){
   y = y-boxH/2
   isometricCtx.drawImage(tile, x, y, boxW, boxH);
   isometricCtx.restore();
-}
-
-export function drawIsoRealCube(
-  origin: { x: number; y: number; z: number },
-) {
-  const size = 1
-  const ctx = isometricCtx
-  const shades = { top: 0.15, left: -0.05, right: -0.15 }
-  const baseColor= "#AACCCC"
-   const colors = {
-    top:   tone(baseColor, shades.top),
-    left:  tone(baseColor, shades.left),
-    right: tone(baseColor, shades.right),
-  };
-  //const colors = { top: "#d7d7d7", left: "#bababa", right: "#9e9e9e" }
-  /* Utilidad interna: proyecta vértice isométrico → pantalla */
-  const P = (o: { x: number; y: number; z: number }) => {
-    const [sx, sy] = isoToScreen(o);           // ← ya incluye cámara/zoom
-    return { x: sx, y: sy };
-  };
-
-  /* --- 1) Construimos los 8 vértices del cubo ------------------------ */
-  const A = P({ x: origin.x,       y: origin.y,       z: origin.z       });
-  const B = P({ x: origin.x+size,  y: origin.y,       z: origin.z       });
-  const C = P({ x: origin.x+size,  y: origin.y+size,  z: origin.z       });
-  const D = P({ x: origin.x,       y: origin.y+size,  z: origin.z       });
-  const E = P({ x: origin.x,       y: origin.y,       z: origin.z+size });
-  const F = P({ x: origin.x+size,  y: origin.y,       z: origin.z+size });
-  const G = P({ x: origin.x+size,  y: origin.y+size,  z: origin.z+size });
-  const H = P({ x: origin.x,       y: origin.y+size,  z: origin.z+size });
-
-  ctx.lineWidth = 1;
-
-  /* --- 2) Cara TOP (E-F-G-H) ---------------------------------------- */
-  ctx.beginPath();
-  ctx.moveTo(E.x, E.y);
-  ctx.lineTo(F.x, F.y);
-  ctx.lineTo(G.x, G.y);
-  ctx.lineTo(H.x, H.y);
-  ctx.closePath();
-  ctx.fillStyle = colors.top;
-  ctx.fill();
-  ctx.stroke();
-
-  /* --- 3) Cara LEFT (D-H-G-C) --------------------------------------- */
-  ctx.beginPath();
-  ctx.moveTo(D.x, D.y);
-  ctx.lineTo(H.x, H.y);
-  ctx.lineTo(G.x, G.y);
-  ctx.lineTo(C.x, C.y);
-  ctx.closePath();
-  ctx.fillStyle = colors.left;
-  ctx.fill();
-  ctx.stroke();
-
-  /* --- 4) Cara RIGHT (B-F-G-C) -------------------------------------- */
-  ctx.beginPath();
-  ctx.moveTo(B.x, B.y);
-  ctx.lineTo(F.x, F.y);
-  ctx.lineTo(G.x, G.y);
-  ctx.lineTo(C.x, C.y);
-  ctx.closePath();
-  ctx.fillStyle = colors.right;
-  ctx.fill();
-  ctx.stroke();
 }
