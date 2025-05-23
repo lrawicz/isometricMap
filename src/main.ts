@@ -21,7 +21,7 @@ async function start() {
   loop() //loop prinicpal
   //await loop();
 }
-function sleep (time:number) {
+function sleep(time: number) {
   return new Promise((resolve) => setTimeout(resolve, time));
 }
 
@@ -32,32 +32,32 @@ async function loop() {
   menuCtx.globalAlpha = 0.5
   isometricCtx.clearRect(0, 0, isometricCanvas.width, isometricCanvas.height);
   menuCtx.clearRect(0, 0, menuCanvas.width, menuCanvas.height);
-  
-  
+
+
   isometricCtx.fillStyle = "#555555";
   menuCtx.fillStyle = "#555555";
 
 
-  isometricCtx.fillRect(0, 0, isometricCanvas.width*2, isometricCanvas.height*2);
+  isometricCtx.fillRect(0, 0, isometricCanvas.width * 2, isometricCanvas.height * 2);
   menuCtx.fillRect(0, 0, menuCanvas.width, menuCanvas.height);
 
   isometricCtx.save();
   menuCtx.save();
-  
+
   isometricCtx.translate(0, 0);
   userSelection.follow()
   drawInfo()
   drawAll();
-  
+
   isometricCtx.restore();
   menuCtx.restore();
   //menu
-  await sleep(1000/FramesPerSecond)
+  await sleep(1000 / FramesPerSecond)
   requestAnimationFrame(loop);
 }
-async function fetchObjects(){
+async function fetchObjects() {
   await MovObjAdministrator.fetch()
-  await sleep(1500).then(()=>{
+  await sleep(1500).then(() => {
     //console.log(mapAdministrator.getActiveMap()[waterLevel+1])
 
   })
@@ -65,3 +65,25 @@ async function fetchObjects(){
 }
 
 start();
+
+
+// Cargar el loader y el contenido principal
+document.addEventListener('DOMContentLoaded', () => {
+  const loader = document.getElementById('loader') as HTMLElement;
+  const content = document.getElementById('content') as HTMLElement;
+
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      loader.style.opacity = '0';
+      setTimeout(() => {
+        loader.style.display = 'none';
+        content.style.display = 'block';
+      }, 500);
+    }, 500);
+  });
+
+  setTimeout(() => {
+    loader.style.display = 'none';
+    content.style.display = 'block';
+  }, 5000);
+});
