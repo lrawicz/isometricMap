@@ -6,19 +6,42 @@ import { setupCameraControls } from "./core/isometric/events";
 import { mapAdministrator } from "./core/isometric/mapAdministrator";
 import { MovObjAdministrator } from "./core/isometric/MovingObjectAdministrator";
 import { userSelection } from "./core/isometric/UserSelection";
+import { LoaderSystem } from "./core/loader";
 
 const FramesPerSecond = 60
 
 async function start() {
-  setupCameraControls(isometricCanvas);
-  await loadTiles();
-  mapAdministrator.initialize()
+  try {
+    LoaderSystem.show('Iniciando Puerto Isométrico...');
 
-  //loops
-  fetchObjects() // obtiene data cada 1 segundo
-  loop() //loop prinicpal
-  //await loop();
+    LoaderSystem.update(0, 'Configurando controles...');
+    setupCameraControls(isometricCanvas);
+
+    await loadTiles();
+
+    LoaderSystem.update(100, 'Inicializando mapa...');
+    mapAdministrator.initialize();
+
+    fetchObjects();
+    loop();
+
+    setTimeout(() => {
+      LoaderSystem.hide();
+      document.getElementById('content')!.style.display = 'block';
+      document.getElementById('menuCanvas')!.style.display = 'block';
+      document.getElementById('logCanvas')!.style.display = 'block';
+    }, 800);
+
+  } catch (error) {
+    console.error("Error de inicialización:", error);
+    LoaderSystem.update(
+      0,
+      'Error al cargar',
+      error instanceof Error ? error.message : 'Error desconocido'
+    );
+  }
 }
+
 function sleep(time: number) {
   return new Promise((resolve) => setTimeout(resolve, time));
 }
@@ -63,25 +86,3 @@ async function fetchObjects() {
 }
 
 start();
-
-
-// Cargar el loader y el contenido principal
-document.addEventListener('DOMContentLoaded', () => {
-  const loader = document.getElementById('loader') as HTMLElement;
-  const content = document.getElementById('content') as HTMLElement;
-
-  window.addEventListener('load', () => {
-    setTimeout(() => {
-      loader.style.opacity = '0';
-      setTimeout(() => {
-        loader.style.display = 'none';
-        content.style.display = 'block';
-      }, 500);
-    }, 500);
-  });
-
-  setTimeout(() => {
-    loader.style.display = 'none';
-    content.style.display = 'block';
-  }, 5000);
-});
