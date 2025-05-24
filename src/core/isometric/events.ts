@@ -26,7 +26,7 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
             const rect = canvas.getBoundingClientRect();
             const mouseX = e.clientX - rect.left;
             const mouseY = e.clientY - rect.top;
-            getFistZFromMap({ x: mouseX, y: mouseY });
+            getFirstZFromMap({ x: mouseX, y: mouseY });
         }
         isDragging = false;
     });

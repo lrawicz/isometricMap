@@ -4,7 +4,7 @@ import { mapAdministrator } from "../isometric/mapAdministrator";
 import { userSelection } from "../isometric/UserSelection";
 import { screenToIsometric } from "./isometric_calculation";
 
-export function getFistZFromMap(screen:{x:number,y:number}){
+export function getFirstZFromMap(screen:{x:number,y:number}){
     let possiblesIso = screenToIsometric(screen,maxZLevel)
     let checkLevel = waterLevel
 //        userSelection.setSelectedTile({x:possiblesIso[checkLevel+1].x,y:possiblesIso[checkLevel+1].y,z:checkLevel+1})
