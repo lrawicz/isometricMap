@@ -1,5 +1,5 @@
-export let camera:{x:number,y:number} = {x:-666.26,y:-127}//{x:-originX(),y:originY()*5}//{x:-172,y:28};
-export let scale =0.1//2.11//0.75;
+export let camera:{x:number,y:number} = {x:-528,y:621}
+export let scale =0.28//2.11//0.75;
 export const zoomSpeed =0.001//2.11//0.75;
 export const minZoom = 0.1
 export const maxZoom = 8
