@@ -1,5 +1,5 @@
 import { isometricCanvas, isometricCtx, menuCanvas, menuCtx, resizeAllCanvas } from "./core/canvas";
-import { drawInfo } from "./core/menu/menu";
+import { drawInfo, setLogData } from "./core/menu/menu";
 import { loadTiles } from "./core/isometric/tileset";
 import { drawAll } from "./core/isometric/renderer";
 import { setupCameraControls } from "./core/isometric/events";
@@ -73,6 +73,7 @@ async function loop() {
   isometricCtx.restore();
   menuCtx.restore();
   //menu
+  setLogData(userSelection.selectedTile)
   await sleep(1000 / FramesPerSecond)
   requestAnimationFrame(loop);
 }
