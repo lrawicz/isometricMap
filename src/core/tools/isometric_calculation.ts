@@ -1,5 +1,5 @@
 import { camera, scale } from "../isometric/camera";
-import { Position } from "../isometric/draw";
+import { isoPosition } from "../isometric/types";
 
 
 // Variables globales (ajusta según sea necesario)
@@ -40,7 +40,7 @@ interface ScreenPosition {
  * @param isoPos La posición isométrica (x, y, z).
  * @returns La posición en pantalla (x, y).
  */
-export function isometricToScreen(isoPos: Position):[number, number] {
+export function isometricToScreen(isoPos: isoPosition):[number, number] {
   // Proyección base
   const screenX_base: number = (isoPos.x - isoPos.y) * TILE_WIDTH_HALF;
   const screenY_base: number = (isoPos.x + isoPos.y) * TILE_HEIGHT_HALF;
