@@ -7,33 +7,11 @@ export function calcHypotenuse(width: number, height: number) {
 
 
 export const tiles = {
-  water: new Image(),
-  ground: new Image(),
-  boat: new Image(),
-  land: new Image(),
-  boatNW: new Image(),
-  boatSE: new Image(),
-  yatchNW: new Image(),
-  yatchSE: new Image(),
-  shipNW: new Image(),
-  shipSE: new Image(),
-  castleSE: new Image(),
   star: new Image(),
 };
 
 export async function loadTiles(): Promise<void> {
   const images = [
-    { name: 'water', src: "images/tiles/agua-testing.png" },
-    { name: 'ground', src: "images/tiles/suelo1.png" },
-    { name: 'boat', src: "images/tiles/tronco.png" },
-    { name: 'land', src: "images/tiles/land.png" },
-    { name: 'boatNW', src: "images/objects/png/containernuevo03.png" },
-    { name: 'boatSE', src: "images/objects/png/boat-SE.png" },
-    { name: 'yatchNW', src: "images/objects/superLancha-NW.svg" },
-    { name: 'yatchSE', src: "images/objects/superLancha-SE.svg" },
-    { name: 'shipNW', src: "images/objects/ship-NW.svg" },
-    { name: 'shipSE', src: "images/objects/ship-SE.svg" },
-    { name: 'castleSE', src: "images/escenario/castle-SE.png" },
     { name: 'star', src: "images/icons/arrow_isometric.png" }
   ];
 

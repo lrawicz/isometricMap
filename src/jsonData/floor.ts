@@ -1,0 +1,78 @@
+import { SpriteJSONData } from "./interface";
+
+export const floorJSON:SpriteJSONData = {
+    spriteSheetSrc:"images/tiles/spritesheet/floor.png",
+    sprites:{
+        lineaSurEste:{
+            SE:[{
+                startX:0,
+                startY:0,
+                width: 128,
+                height: 128,
+                frames:null,
+                anchorOffset: { x: 0,  y: 0 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
+            }],
+        },
+        lineaNorOeste:{
+            SE:[{
+                startX:0,
+                startY:128,
+                width: 128,
+                height: 128,
+                frames:null,
+                anchorOffset: { x: 0,  y: 0 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
+            }],
+        },
+        doblePunteado:{
+            SE:[{
+                startX:0,
+                startY:128*2,
+                width: 128,
+                height: 128,
+                frames:null,
+                anchorOffset: { x: 0,  y: 0 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
+            }],
+        },
+        cemento:{
+            SE:[{
+                startX:0,
+                startY:128*3,
+                width: 128,
+                height: 128,
+                frames:null,
+                anchorOffset: { x: 0,  y: 0 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
+            }],
+        },
+        water:{
+            SE:[{
+                startX:0,
+                startY:128*4,
+                width: 128,
+                height: 128,
+                frames:null,
+                anchorOffset: { x: 0,  y: 0 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
+            }],
+        },
+        ground:{
+            SE:[{
+                startX:0,
+                startY:128*7,
+                width: 128,
+                height: 128,
+                frames:null,
+                anchorOffset: { x: 0,  y: 0 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
+            }],
+        },
+        grass:{
+            SE:[{
+                startX:0,
+                startY:128*9,
+                width: 128,
+                height: 128,
+                frames:null,
+                anchorOffset: { x: 0,  y: 0 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
+            }],
+        },
+  
+}
+}

@@ -1,0 +1,37 @@
+import { isometricCtx } from "../../canvas";
+import { isometricToScreen } from "../../tools/isometric_calculation";
+import { getScaleToFit } from "../../tools/math";
+import { tileRealSize } from "../tileSize";
+import { MovingObject } from "../types";
+
+
+export function drawTile(
+  entity:MovingObject,
+) {
+  let [dx, dy] = isometricToScreen(entity.position); // <- usa proyección real
+  if(!entity.spriteJSON.img){
+    console.log(`el sprite de la entidad ${entity.id} no fue cargada con exito`)
+    return false
+  }
+  if(!entity.spriteSelected){
+    console.log(`sprite not selected for entity ${entity.id}`)
+    return false
+  }
+  let spriteInfo = entity.spriteJSON.sprites[entity.spriteSelected].SE[0]
+  const ox = spriteInfo.startX
+  const oy = spriteInfo.startY
+  const oW = spriteInfo.width
+  const oH = spriteInfo.height
+   
+  const tile: HTMLImageElement =entity.spriteJSON.img
+
+  // En isometría real, todos los ejes tienen la misma escala, pero proyectados a 30°
+  const boxW = tileRealSize() * Math.sqrt(3); // usamos una constante de unidad real
+  const boxH =  tileRealSize() * Math.sqrt(3);
+
+  const factor = getScaleToFit(oW, oH, boxW, boxH);
+  
+  isometricCtx.drawImage(tile, 
+    ox, oy, oW, oH,
+    dx, dy, oW * factor, oH * factor);
+}

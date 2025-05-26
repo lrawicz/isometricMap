@@ -1,8 +1,12 @@
 import { tiles } from "./tileset";
 import { mapAdministrator } from "./mapAdministrator";
-import { drawObject, drawTile } from "./draw";
-import { MovingObject, MovObjAdministrator } from "./MovingObjectAdministrator";
+import { MovObjAdministrator } from "./MovingObjectAdministrator";
+
 import { userSelection } from "./UserSelection";
+import { drawMultiTileObject } from "./drawMultiTileObject";
+import { MovingObject } from "./types";
+import { drawStaticObject } from "./drawObjects/drawStaticObject";
+import { drawTile } from "./drawObjects/drawTile";
 
 
 export function drawAll() {
@@ -20,13 +24,34 @@ export function drawAll() {
       if(objectId.match(/boat-[0-9]*/)){
         //OBJECTS
         const movingObj:MovingObject =MovObjAdministrator.getAllMovingObjects()[objectId]
-        drawObject(movingObj)
+        //drawObject(movingObj)
+        //movingObj.redimension.width = 1
+        //movingObj.redimension.length = 1
+        //drawMultiTileObject(movingObj)
+        //drawStaticObject(movingObj)
+        drawTile(movingObj)
+
         //drawTile({x:39, y:39,z},"NW",movingObj.spriteJSON.img,movingObj.spriteJSON.img)
       }else{
         //WATER OR GROUND
-        const tile = tiles[objectId as keyof typeof tiles];
-        
-        drawTile({x, y,z},"NW",tile,tile);
+        const [type,spriteSelected] = objectId.split("-")
+        if(type==="floor"){
+          const entity:MovingObject ={
+            floorType:null,
+            id:JSON.stringify({type:"floor",x,y,z}),
+            lastPosition:{x,y,z},
+            position:{x,y,z},
+            redimension:{width:1,length:1},
+            orientation:"SW",
+            spriteJSON:MovObjAdministrator.objectJSONData["floor"],
+            info:null,
+            spriteSelected:spriteSelected,
+          }
+          drawTile(entity)
+        }
+          
+        // const tile = tiles[objectId as keyof typeof tiles];
+        // drawTile({x, y,z},"NW",tile,tile);
       }
     }
     if(userSelection.selectedTile!==null && userSelection.selectedTile.x===x&& userSelection.selectedTile.y===y && userSelection.selectedTile.z===z)

@@ -1,13 +1,14 @@
 import { groundLevel, waterLevel } from "../../data/Zlevel"
 import { MovObjAdministrator } from "./MovingObjectAdministrator"
 import { setLogData } from "../menu/menu"
-import { drawSprite1x1_real, Position } from "./draw"
 import { tiles } from "./tileset"
+import { drawSelection_part2 } from "./drawObjects/drawSelection"
+import { isoPosition } from "./types"
 
 class UserSelection{
     private static _instance:UserSelection|null = null
     movObject:string|null = null
-    selectedTile:Position|null = null
+    selectedTile:isoPosition|null = null
     setObject(MovingObjectId:string|null){
         if(!MovingObjectId) {
             this.movObject = null
@@ -30,8 +31,7 @@ class UserSelection{
         let movObj = MovObjAdministrator.getAllMovingObjects()[this.movObject]
         const x:number = movObj.position.x||0
         const y:number = movObj.position.y||0
-        let z = movObj.groundType ==="ground"?groundLevel:
-        movObj.groundType ==="water"?waterLevel:0
+        let z = movObj.floorType !=="water"?groundLevel:waterLevel
         z++
         //console.log({x,y,z})
         setLogData({x,y,z})
@@ -43,11 +43,9 @@ class UserSelection{
     drawSelectionPart2(){
         if(this.selectedTile===undefined) return null
         if(!this.selectedTile) return null
-        //this.selectedTile.x= 39
-        //this.selectedTile.y= 39
-        drawSprite1x1_real(this.selectedTile,"NW",tiles.star,tiles.star);
+        drawSelection_part2(this.selectedTile,tiles.star,tiles.star)
     }
-    setSelectedTile(newData:Position|null){
+    setSelectedTile(newData:isoPosition|null){
         this.selectedTile = newData
     }
 }

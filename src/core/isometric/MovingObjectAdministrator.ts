@@ -1,22 +1,12 @@
 import axios from "../../../node_modules/axios/index";
 import { groundLevel, waterLevel } from "../../data/Zlevel";
-import { drawSprite1x1_real, Position, Size } from "./draw";
 import { map3D, mapAdministrator } from "./mapAdministrator";
-
+import {MovingObject} from "./types"
 import { carJSON } from "../../jsonData/car";
-import { boatJSON } from "../../jsonData/boat";
 import { SpriteJSONData } from "../../jsonData/interface";
-export interface MovingObject{
-    size:Size
-    position:Position
-    lastPosition:Position
-    id:string
-    spriteJSON:SpriteJSONData
-    type:string
-    groundType:"ground"|"water"
-    orientation:"NW"|"NE"|"SW"|"SE"
-    srpiteToDraw:String
-}
+import { boatJSON } from "../../jsonData/boat";
+import { floorJSON } from "../../jsonData/floor";
+
 class MovingObjectAdministrator{
     url= "localhost:3000"
     objectJSONData:Record<string,SpriteJSONData> = {}
@@ -34,7 +24,8 @@ class MovingObjectAdministrator{
     async loadSpriteSheets(): Promise<boolean> {
         this.objectJSONData = { 
             car: carJSON, 
-            boat: boatJSON 
+            boat: boatJSON ,
+            floor: floorJSON
         };
       
         await Promise.all(
@@ -62,9 +53,6 @@ class MovingObjectAdministrator{
       
         return true;
       }
-    testLoading(){
-        drawSprite1x1_real({x:39,y:39,z:5},"NW",this.objectJSONData["car"].img,this.objectJSONData["car"].img)
-    }
     async fetch():Promise<null>{
         try{
             let result:any =  await axios.get(`http://localhost:3000/map/${mapAdministrator.indexMap}`)
@@ -76,6 +64,7 @@ class MovingObjectAdministrator{
                     orientation:"NW",
                     position:{x:data[1].position.x+20,y:data[1].position.y},
                     spriteJSON:this.objectJSONData[data[1].type],
+                    spriteSelected:"base"
                     //lastPosition,
                 }
             }).reduce((prev:Record<string,MovingObject>,current:MovingObject)=>{
@@ -93,8 +82,8 @@ class MovingObjectAdministrator{
         const map:map3D = mapAdministrator.getActiveMap_withoutObjects()
         Object.entries(this._totalMovObj).map((value:[string,MovingObject],index:number)=>{
             const movObj:MovingObject = value[1]
-            let z = movObj.groundType==="ground"?groundLevel:
-                    movObj.groundType==="water"?waterLevel:
+            let z = movObj.floorType==="ground"?groundLevel:
+                    movObj.floorType==="water"?waterLevel:
                     0
             z++; // Visual layer is one above the ground/water level
             movObj.position.z = z; // Store the calculated Z in the object's position

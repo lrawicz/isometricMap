@@ -1,5 +1,5 @@
 import { camera, scale } from "../isometric/camera";
-import { drawSquare, Position } from "../isometric/draw";
+import { Position } from "../isometric/draw";
 
 
 // Variables globales (ajusta según sea necesario)
@@ -9,13 +9,11 @@ import { drawSquare, Position } from "../isometric/draw";
 // Por ejemplo, si una unidad de tu mundo isométrico debe medir 64px en la dirección Z en pantalla (sin zoom):
 
 const unidad_base = 128
-const L_PROJECTED_UNIT_LENGTH: number = 92; // Longitud de una unidad isométrica proyectada en pantalla
-const TILE_DEPTH_HEIGHT: number = 92; // Altura en pantalla por unidad de Z ( L )
-const TILE_HEIGHT_HALF: number = unidad_base * Math.sin(Math.PI / 6); // L * sin(30°) = L * 0.5
-const TILE_WIDTH_HALF: number = unidad_base * Math.cos(Math.PI / 6); // L * cos(30°) ≈ L * 0.866
+export const TILE_DEPTH_HEIGHT: number = 92; // Altura en pantalla por unidad de Z ( L )
+export const TILE_HEIGHT_HALF: number = unidad_base * Math.sin(Math.PI / 6); // L * sin(30°) = L * 0.5
+export const TILE_WIDTH_HALF: number = unidad_base * Math.cos(Math.PI / 6); // L * cos(30°) ≈ L * 0.866
 
 /*
-   Ejemplo con L_PROJECTED_UNIT_LENGTH = 64px:
    TILE_DEPTH_HEIGHT = 128;
    TILE_HEIGHT_HALF = 64;    // 64 * 0.5
    TILE_WIDTH_HALF = 110.848; // 64 * ~0.866 (aproximadamente)
@@ -99,10 +97,10 @@ export function screenToIsometric(screenPos: ScreenPosition, maxZ: number): Isom
       (yForPlaneZ0 / TILE_HEIGHT_HALF - adjustedScreenX / TILE_WIDTH_HALF) / 2;
 
     // Redondear a las coordenadas de la grilla más cercanas
-    const roundedIsoX = Math.round(isoX);
+    const roundedIsoX = Math.round(isoX-1);
     const roundedIsoY = Math.round(isoY);
 
-    possiblePositions.push({ x: roundedIsoX-1, y: roundedIsoY, z: z });
+    possiblePositions.push({ x: roundedIsoX, y: roundedIsoY, z: z });
   }
   return possiblePositions
   // Ordenar por Z descendente (los tiles más altos primero, ya que suelen estar visualmente encima)
