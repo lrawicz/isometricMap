@@ -1,9 +1,34 @@
-export type Direction = "NW" | "NE" | "SE" | "SW";
+import { SpriteJSONData } from "../../jsonData/interface";
 
+export type Orientation = "NW" | "NE" | "SE" | "SW";
 
-const dirVec: Record<Direction, { dx: number; dy: number }> = {
-  NE: { dx:  1, dy: -1 },
-  NW: { dx: -1, dy: -1 },
-  SE: { dx:  1, dy:  1 },
-  SW: { dx: -1, dy:  1 }
-};
+export interface isoPosition{
+  x:number,
+  y:number,
+  z:number
+}
+export interface isoSize {
+  /** Nº de losetas desde la popa hasta la proa [LARGO]                       */
+  length: number; 
+  /** Nº de losetas de manga (babor‑estribor). Normalmente 1 ó 2 [ANCHO]      */
+  width:   number;
+  /* Altura o profundidad */
+  height?: number;
+}
+
+export interface MovingObject{
+    redimension:isoSize
+    position:isoPosition
+    lastPosition:isoPosition
+    id:string
+    spriteJSON:SpriteJSONData
+    floorType:"ground"|"water"|null
+    orientation:Orientation
+    info?:Record<string,any>|null
+    spriteSelected?:string
+}
+export interface staticObject{
+  position:isoPosition
+  spriteJSON:SpriteJSONData
+}
+// Note: dirVec was moved to utils.ts
