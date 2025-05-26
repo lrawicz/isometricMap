@@ -3,7 +3,7 @@ import { camera, maxZoom, minZoom, scale, setScale, zoomSpeed } from "./camera";
 let lastMouse:{x:number,y:number}={x:0,y:0}
 
 import { mapAdministrator } from "./mapAdministrator";
-import { getFistZFromMap } from "../tools/firstZ";
+import { getFirstZFromMap } from "../tools/firstZ";
 
 let isDragging = false
 // Para distinguir clic de arrastre
