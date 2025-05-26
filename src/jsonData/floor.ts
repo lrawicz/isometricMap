@@ -33,7 +33,7 @@ export const floorJSON:SpriteJSONData = {
                 anchorOffset: { x: 0,  y: 0 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
             }],
         },
-        cemento:{
+        concrete:{
             SE:[{
                 startX:0,
                 startY:128*3,
