@@ -8,7 +8,7 @@ import { MovObjAdministrator } from "./core/isometric/MovingObjectAdministrator"
 import { userSelection } from "./core/isometric/UserSelection";
 import { LoaderSystem } from "./core/loader";
 
-const FramesPerSecond = 60
+const FramesPerSecond = 24
 
 async function start() {
   try {
@@ -74,7 +74,7 @@ async function loop() {
   menuCtx.restore();
   //menu
   setLogData(userSelection.selectedTile)
-  await sleep(1000 / FramesPerSecond)
+  //await sleep(Math.floor( 1000 / FramesPerSecond))   //<--  comentar esta linea
   requestAnimationFrame(loop);
 }
 async function fetchObjects() {
