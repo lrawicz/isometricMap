@@ -69,7 +69,7 @@ class MapAdministrator{
                 tmp[z].push([])
                 for (let x = 0; x < map[0].length; x++) {
                     tmp[z][y].push(null)
-                    if(z<=waterLevel && tmp[z][y][x] === null) {
+                    if(z<=waterLevel && map[y][x] === null) {
                         tmp[z][y][x] =  "floor-water" //add water level
                     } else{
                         if(z<=groundLevel) tmp[z][y][x] =map[y][x] //build until ground
