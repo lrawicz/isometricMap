@@ -13,7 +13,7 @@ export function drawCar(entity: MovingObject) {
     //  entity.position.x = 39; // Mantener comentado o eliminar para uso general
     //  entity.position.y = 39; // Mantener comentado o eliminar para uso general
      entity.position.z--
-     entity.orientation = "NE"; // Mantener comentado o eliminar para uso general
+    //entity.orientation = "NE"; // Mantener comentado o eliminar para uso general
 
     if (!entity.spriteJSON?.img) {
         console.warn(`Entidad ${entity.id} (coche) sin spriteJSON.img`);
