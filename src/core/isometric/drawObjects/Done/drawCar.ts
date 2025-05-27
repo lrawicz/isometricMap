@@ -10,10 +10,11 @@ import { drawSquere } from "./drawSquere";
 
 export function drawCar(entity: MovingObject) {
     // Eliminar hardcoding para pruebas
-    //  entity.position.x = 39; // Mantener comentado o eliminar para uso general
-    //  entity.position.y = 39; // Mantener comentado o eliminar para uso general
-     entity.position.z--
-    //entity.orientation = "NE"; // Mantener comentado o eliminar para uso general
+      //entity.position.x = 39; // Mantener comentado o eliminar para uso general
+      //entity.position.y = 39; // Mantener comentado o eliminar para uso general
+     //entity.position.z--
+     
+    entity.orientation = "SE"; // Mantener comentado o eliminar para uso general
 
     if (!entity.spriteJSON?.img) {
         console.warn(`Entidad ${entity.id} (coche) sin spriteJSON.img`);
@@ -75,7 +76,7 @@ export function drawCar(entity: MovingObject) {
     //    Este punto es la superficie superior de la loseta donde se apoya el coche.
     //    entity.position ya debería tener el Z correcto para la capa de objetos.
     let [tileTopX, tileTopY] = isometricToScreen(entity.position);
-    
+    //drawSquere(tileTopX, tileTopY)
     // objectAnchorScreenX es la coordenada X en pantalla de la "punta" de la loseta (x,y,z).
     const objectAnchorScreenX = tileTopX; // La punta X de la loseta
     // objectAnchorScreenY es la coordenada Y en pantalla de la "punta" superior de la loseta (x,y,z).
@@ -117,9 +118,9 @@ export function drawCar(entity: MovingObject) {
         isometricCtx.drawImage(
             spritesheet,
             sX, sY, sW_original, sH_original,
-            -scaledSpriteAnchorOffsetX, // X es negativo porque el ancla está ahora a la "derecha" del origen espejado
-            -scaledSpriteAnchorOffsetY, // Y es negativo porque el ancla está "arriba" del origen
-            -dW_sprite, dH_sprite
+            -scaledSpriteAnchorOffsetX -30*scale, // X es negativo porque el ancla está ahora a la "derecha" del origen espejado
+            -scaledSpriteAnchorOffsetY + 20*scale, // Y es negativo porque el ancla está "arriba" del origen
+            -dW_sprite*(Math.sqrt(3)-1), dH_sprite*(Math.sqrt(3)-1)
         );
     } else {
         // Calcular la posición de dibujado (esquina superior izquierda del sprite en el canvas)
@@ -128,8 +129,8 @@ export function drawCar(entity: MovingObject) {
         isometricCtx.drawImage(
             spritesheet,
             sX, sY, sW_original, sH_original,
-            drawX, drawY,
-            dW_sprite, dH_sprite
+            drawX + 30*scale, drawY + 20*scale,
+            dW_sprite*(Math.sqrt(3)-1), dH_sprite*(Math.sqrt(3)-1)
         );
     }
 
