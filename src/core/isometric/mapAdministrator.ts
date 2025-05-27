@@ -1,28 +1,18 @@
-import { map01 } from "../../data/maps/map01"
-import { map02 } from "../../data/maps/map02"
-import { map03 } from "../../data/maps/map03"
+import { all2DMaps } from "../../data/maps/allmaps"
 import { groundLevel, maxZLevel, waterLevel } from "../../data/Zlevel"
 import { MovObjAdministrator } from "./MovingObjectAdministrator"
 import { userSelection } from "./UserSelection"
 
 export type map2D= (null|string)[][]
 export type map3D= (null|string)[][][]
-const cloneMap3D = <T>(m: T): T => structuredClone(m);
 
-// export function cloneMap3D(map: map3D): map3D {
-//     return map.map(layer =>
-//       layer.map(row =>
-//         [...row]               // copia de la fila (eje X)
-//       )
-//     );
-// }
 class MapAdministrator{
     private static _instance: MapAdministrator | null = null;
     
-    allMaps:map3D[] = []
-    allMaps_withoutObjects:map3D[] = []
+    allMaps:Record<string,map3D> = {}
+    allMaps_withoutObjects:Record<string,map3D> = {}
     activeMap:map3D = []
-    indexMap:number = 0
+    indexMap:string = ""
     public static get instance(): MapAdministrator {
         if (this._instance === null) {
           this._instance = new MapAdministrator();
@@ -34,11 +24,17 @@ class MapAdministrator{
 
     }
     initialize(){
-        this.allMaps_withoutObjects.push((this.generateMapWithZ([...map01])))
-        this.allMaps_withoutObjects.push((this.generateMapWithZ([...map02])))
-        this.allMaps_withoutObjects.push((this.generateMapWithZ([...map03])))
-        this.allMaps = JSON.parse(JSON.stringify(this.allMaps_withoutObjects))
+        const all2DMapsKeys = Object.keys(all2DMaps)
         
+        Object.entries(all2DMaps).map((value:[string,map2D],index)=>{
+            const mapKey = value[0]
+            const map2D = value[1]
+            this.allMaps_withoutObjects[mapKey] = this.generateMapWithZ([...map2D])
+        })
+
+        this.allMaps = JSON.parse(JSON.stringify(this.allMaps_withoutObjects))
+        this.indexMap = all2DMapsKeys[0]
+        this.activeMap = this.allMaps[this.indexMap]
     }
     getActiveMap(){
         return this.allMaps[this.indexMap]
@@ -47,11 +43,21 @@ class MapAdministrator{
         return JSON.parse(JSON.stringify(this.allMaps_withoutObjects[this.indexMap]))
     }
     changeMap(){
-        this.indexMap = (this.indexMap+1===this.allMaps.length)? 0:this.indexMap+1
-        userSelection.setSelectedTile(null)
-        userSelection.setObject(null)
-        MovObjAdministrator.fetch()
-        return [...this.allMaps[this.indexMap]]
+        const all2DMapsKeys = Object.keys(all2DMaps)
+        for (let index = 0; index < all2DMapsKeys.length; index++) {
+            const element = all2DMapsKeys[index];
+            if (element === this.indexMap) {
+                this.indexMap = all2DMapsKeys[(index+1)%all2DMapsKeys.length]
+                break;
+            }
+        }
+        this.activeMap = this.allMaps[this.indexMap]
+        return this.activeMap
+        // this.indexMap = (this.indexMap+1===this.allMaps.length)? 0:this.indexMap+1
+        // userSelection.setSelectedTile(null)
+        // userSelection.setObject(null)
+        // MovObjAdministrator.fetch()
+        // return [...this.allMaps[this.indexMap]]
     }
 
     generateMapWithZ(map:map2D):map3D{

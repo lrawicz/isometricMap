@@ -1,6 +1,7 @@
 import { waterLevel } from "../../data/Zlevel";
 import { camera, maxZoom, minZoom, scale } from "../isometric/camera";
 import { menuCtx } from "../canvas";
+import { mapAdministrator } from "../isometric/mapAdministrator";
 
 let messages:string[]=["Hello World"]
 export let logData:any={}
@@ -9,6 +10,7 @@ export function drawInfo(){
     menuCtx.fillStyle = "#FFFF";
     menuCtx.font = `${fontSize}px Arial `;
     messages = []
+    messages.push(`${mapAdministrator.indexMap}`)
     messages.push(`Scale: ${scale.toFixed(2)} // min: ${minZoom}, max: ${maxZoom}`)
     messages.push(`Camera.x: ${camera.x.toFixed(2)}`)
     messages.push(`Camera.y: ${camera.y.toFixed(2)}`)

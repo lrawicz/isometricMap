@@ -17,9 +17,9 @@ export interface isoSize {
 }
 
 export interface MovingObject{
-    redimension:isoSize
+    redimension?:isoSize
     position:isoPosition
-    lastPosition:isoPosition
+    lastPosition?:isoPosition
     id:string
     spriteJSON:SpriteJSONData
     floorType:"ground"|"water"|null
