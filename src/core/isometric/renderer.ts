@@ -21,7 +21,7 @@ export function drawAll() {
     const objectId:string|null = mapAdministrator.getActiveMap()[z][y][x]
     if(objectId !== null){
 
-      if(objectId.match(/boat-[0-9]*/)){
+      if(objectId.match(/dynaminIObject-[0-9]*/)){
         //OBJECTS
         const movingObj:MovingObject =MovObjAdministrator.getAllMovingObjects()[objectId]
         //drawObject(movingObj)
