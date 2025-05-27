@@ -1,7 +1,7 @@
-import { isometricCtx } from "../../canvas";
-import { isometricToScreen } from "../../tools/isometric_calculation";
-import { getScaleToFit } from "../../tools/math";
-import { tileRealSize } from "../tileSize";
+import { isometricCtx } from "../../../canvas";
+import { isometricToScreen } from "../../../tools/isometric_calculation";
+import { getScaleToFit } from "../../../tools/math";
+import { tileRealSize } from "../../tileSize";
 
 
 export function drawSelection_part2(

@@ -6,7 +6,8 @@ import { userSelection } from "./UserSelection";
 import { drawMultiTileObject } from "./drawMultiTileObject";
 import { MovingObject } from "./types";
 import { drawStaticObject } from "./drawObjects/drawStaticObject";
-import { drawTile } from "./drawObjects/drawTile";
+import { drawTile } from "./drawObjects/Done/drawTile";
+import { drawObject } from "./drawObjects/drawObject";
 
 
 export function drawAll() {
@@ -23,14 +24,15 @@ export function drawAll() {
 
       if(objectId.match(/dynaminIObject-[0-9]*/)){
         //OBJECTS
-        const movingObj:MovingObject =MovObjAdministrator.getAllMovingObjects()[objectId]
+        const entity:MovingObject =MovObjAdministrator.getAllMovingObjects()[objectId]
         //drawObject(movingObj)
         //movingObj.redimension.width = 1
         //movingObj.redimension.length = 1
         //drawMultiTileObject(movingObj)
         //drawStaticObject(movingObj)
-        drawTile(movingObj)
-
+        //drawTile(movingObj)
+        entity.type = "boat"
+        drawObject(entity)
         //drawTile({x:39, y:39,z},"NW",movingObj.spriteJSON.img,movingObj.spriteJSON.img)
       }else{
         //WATER OR GROUND
@@ -38,6 +40,7 @@ export function drawAll() {
         if(type==="floor"){
           const entity:MovingObject ={
             floorType:null,
+            type:"tile",
             id:JSON.stringify({type:"floor",x,y,z}),
             lastPosition:{x,y,z},
             position:{x,y,z},
@@ -47,7 +50,8 @@ export function drawAll() {
             info:null,
             spriteSelected:spriteSelected,
           }
-          drawTile(entity)
+          drawObject(entity)
+          //drawTile(entity)
         }
           
         // const tile = tiles[objectId as keyof typeof tiles];

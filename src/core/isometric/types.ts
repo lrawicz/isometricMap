@@ -21,6 +21,7 @@ export interface MovingObject{
     position:isoPosition
     lastPosition?:isoPosition
     id:string
+    type:"tile"|"boat"|"car"|"montacarga"|"grua"|"carbon"|"container"|"truck"|"wood"
     spriteJSON:SpriteJSONData
     floorType:"ground"|"water"|null
     orientation:Orientation

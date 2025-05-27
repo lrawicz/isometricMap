@@ -2,7 +2,7 @@ import { groundLevel, waterLevel } from "../../data/Zlevel"
 import { MovObjAdministrator } from "./MovingObjectAdministrator"
 import { setLogData } from "../menu/menu"
 import { tiles } from "./tileset"
-import { drawSelection_part2 } from "./drawObjects/drawSelection"
+import { drawSelection_part2 } from "./drawObjects/Done/drawSelection"
 import { isoPosition } from "./types"
 
 class UserSelection{
@@ -28,14 +28,14 @@ class UserSelection{
     
     follow(){
         if(!this.movObject) return null
-        let movObj = MovObjAdministrator.getAllMovingObjects()[this.movObject]
-        const x:number = movObj.position.x||0
-        const y:number = movObj.position.y||0
-        let z = movObj.floorType !=="water"?groundLevel:waterLevel
-        z++
-        //console.log({x,y,z})
-        setLogData({x,y,z})
-        this.setSelectedTile({x,y,z})
+            let movObj = MovObjAdministrator.getAllMovingObjects()[this.movObject]
+            const x:number = movObj.position.x||0
+            const y:number = movObj.position.y||0
+            let z = movObj.floorType !=="water"?groundLevel:waterLevel
+            z++
+            //console.log({x,y,z})
+            setLogData({x,y,z})
+            this.setSelectedTile({x,y,z})
     }
     drawSelectionPart1(){
         

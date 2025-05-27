@@ -8,10 +8,6 @@ import { isoPosition, MovingObject, Orientation } from "../types"; // Importar F
 import { Frame } from "../../../jsonData/interface";
 
 export function drawStaticObject(entity:MovingObject){
-    // entity.position.x = 39
-    // entity.position.y = 39
-    // entity.redimension = {length:1,width:1}
-    // entity.orientation ="NW"
     const spriteSheet = entity.spriteJSON.img;
     if(!spriteSheet ){
         console.log(`sprite no cargado con exito para el id ${entity.id}`)

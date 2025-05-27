@@ -1,8 +1,8 @@
-import { isometricCtx } from "../../canvas";
-import { isometricToScreen } from "../../tools/isometric_calculation";
-import { getScaleToFit } from "../../tools/math";
-import { tileRealSize } from "../tileSize";
-import { MovingObject } from "../types";
+import { isometricCtx } from "../../../canvas";
+import { isometricToScreen } from "../../../tools/isometric_calculation";
+import { getScaleToFit } from "../../../tools/math";
+import { tileRealSize } from "../../tileSize";
+import { MovingObject } from "../../types";
 
 
 export function drawTile(
