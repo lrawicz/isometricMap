@@ -41,6 +41,7 @@ export function drawAll() {
           const entity:MovingObject ={
             floorType:null,
             type:"tile",
+            size:{width:1,length:1},
             id:JSON.stringify({type:"floor",x,y,z}),
             lastPosition:{x,y,z},
             position:{x,y,z},
