@@ -7,10 +7,6 @@ import { scale } from "../../camera"; // Importar scale de la cámara
 
 export function drawBoat(entity: MovingObject) {
     let length =entity.size.length
-    length = 2
-    entity.position.x= 37
-    entity.position.y= 37
-    entity.orientation = "NE"
     let savePosition = JSON.parse(JSON.stringify(entity.position))
     const difPosition:Record<string,{x:number,y:number}>={
         NW:{x:-1,y:0},
@@ -63,7 +59,7 @@ export function drawBoat(entity: MovingObject) {
         drawPart(entity)    
 
     }
-
+    entity.position = JSON.parse(JSON.stringify(savePosition))
 }
 
 function drawPart(entity: MovingObject) {
