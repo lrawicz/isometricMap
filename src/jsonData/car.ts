@@ -1,7 +1,7 @@
 import { SpriteJSONData } from "./interface";
 
 export const carJSON:SpriteJSONData = {
-    spriteSheetSrc:"images/objects/spritesheet/coche128-02.png",
+    spriteSheetSrc:"images/objects/spritesheet/coche128-fix2.png",
     //img:undefined, definido a futuro
     sprites:{
         base:{
@@ -9,18 +9,25 @@ export const carJSON:SpriteJSONData = {
                 startX:0,
                 startY:0,
                 width: 128,
-                height: 140,
+                height: 128,
                 frames:null,
-                anchorOffset: { x: 12,  y: 70 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
+                anchorOffset: { x: -128/2+15,  y: -128/2-15 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
+            }],
+            SW:[{
+                anchorOffset:{x:-(-128/2+15),y:+(-128/2-15)}
+            }],
+            NE:[{
+                anchorOffset:{x:+128/2-15,y:-128/2-15}
             }],
             NW:[{
                 startX:0,
-                startY:82,
+                startY:0,
                 width: 128,
-                height: 82,
+                height: 128,
                 frames:null,
-                anchorOffset: { x: 12,   y: 92 }// Ejemplo: Popa en la parte inf-der del sprite
+                anchorOffset: { x: -128/2+15,   y: -128/2-15 }// Ejemplo: Popa en la parte inf-der del sprite
             }]
+
         }
     }
 }

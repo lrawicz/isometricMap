@@ -6,16 +6,12 @@ import { getScaleToFit } from "../../../tools/math";
 import { MovingObject, Orientation } from "../../types";
 import { scale } from "../../camera"; // Importar scale de la cámara
 import { drawSquere } from "./drawSquere";
+import { MovObjAdministrator } from "../../MovingObjectAdministrator";
 
 
 export function drawCar(entity: MovingObject) {
     // Eliminar hardcoding para pruebas
-      //entity.position.x = 39; // Mantener comentado o eliminar para uso general
-      //entity.position.y = 39; // Mantener comentado o eliminar para uso general
-     //entity.position.z--
-     
-    entity.orientation = "SE"; // Mantener comentado o eliminar para uso general
-
+    
     if (!entity.spriteJSON?.img) {
         console.warn(`Entidad ${entity.id} (coche) sin spriteJSON.img`);
         return;
@@ -24,7 +20,6 @@ export function drawCar(entity: MovingObject) {
 
     const orientation:Orientation = entity.orientation;
     entity.spriteSelected = entity.spriteSelected === undefined ? "base" : entity.spriteSelected;
-
     if (!entity.spriteSelected || !entity.spriteJSON.sprites[entity.spriteSelected]) {
         console.warn(`Sprite no seleccionado o no definido para la entidad ${entity.id}: ${entity.spriteSelected}`);
         return;
@@ -33,7 +28,7 @@ export function drawCar(entity: MovingObject) {
 
     let sourceFrameConfig: Frame | undefined;
     let needsFlip = false;
-
+    
     switch (orientation) {
         case "NW":
             sourceFrameConfig = spriteSet.NW?.[0];
@@ -69,9 +64,16 @@ export function drawCar(entity: MovingObject) {
     // - `anchorOffset.y`: Debería ser la coordenada Y (desde el borde superior del frame del sprite)
     //   que corresponde a la BASE del coche (donde las ruedas tocan el suelo).
     //   Si el coche ocupa toda la altura del frame y su base está en el borde inferior, sería `sH_original`.
-    const spriteAnchorOffsetX_original = sourceFrameConfig.anchorOffset?.x ?? (sW_original / 2); // Default: centro X del frame
-    const spriteAnchorOffsetY_original = sourceFrameConfig.anchorOffset?.y ?? sH_original; // Default: base inferior del frame
-
+    let spriteAnchorOffsetX_original = 0
+    let spriteAnchorOffsetY_original = 0
+    if(spriteSet[orientation] && spriteSet[orientation].length >0){
+        const data = spriteSet[orientation][0]
+        if(data){
+            spriteAnchorOffsetX_original = data.anchorOffset.x
+            spriteAnchorOffsetY_original = data.anchorOffset.y
+        }
+    }
+    
     // 1. Calcular el punto de anclaje del objeto en pantalla.
     //    Este punto es la superficie superior de la loseta donde se apoya el coche.
     //    entity.position ya debería tener el Z correcto para la capa de objetos.
@@ -118,9 +120,9 @@ export function drawCar(entity: MovingObject) {
         isometricCtx.drawImage(
             spritesheet,
             sX, sY, sW_original, sH_original,
-            -scaledSpriteAnchorOffsetX -30*scale, // X es negativo porque el ancla está ahora a la "derecha" del origen espejado
-            -scaledSpriteAnchorOffsetY + 20*scale, // Y es negativo porque el ancla está "arriba" del origen
-            -dW_sprite*(Math.sqrt(3)-1), dH_sprite*(Math.sqrt(3)-1)
+            -scaledSpriteAnchorOffsetX , // X es negativo porque el ancla está ahora a la "derecha" del origen espejado
+            -scaledSpriteAnchorOffsetY , // Y es negativo porque el ancla está "arriba" del origen
+            -dW_sprite, dH_sprite
         );
     } else {
         // Calcular la posición de dibujado (esquina superior izquierda del sprite en el canvas)
@@ -129,8 +131,9 @@ export function drawCar(entity: MovingObject) {
         isometricCtx.drawImage(
             spritesheet,
             sX, sY, sW_original, sH_original,
-            drawX + 30*scale, drawY + 20*scale,
-            dW_sprite*(Math.sqrt(3)-1), dH_sprite*(Math.sqrt(3)-1)
+            drawX, drawY,
+            dW_sprite,
+            dH_sprite,
         );
     }
 
