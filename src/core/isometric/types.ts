@@ -20,7 +20,8 @@ export interface MovingObject{
     redimension?:isoSize
     position:isoPosition
     lastPosition?:isoPosition
-    id:string
+    id:string,
+    size:isoSize,
     type:"tile"|"boat"|"car"|"montacarga"|"grua"|"carbon"|"container"|"truck"|"wood"
     spriteJSON:SpriteJSONData
     floorType:"ground"|"water"|null

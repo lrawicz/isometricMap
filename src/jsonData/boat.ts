@@ -27,7 +27,7 @@ export const boatJSON:SpriteJSONData = {
                 anchorOffset: { x: 30,   y: 117 }
             }],
             SW:[{
-                anchorOffset: { x: -77,   y: 100 }
+                anchorOffset: { x: -45,   y: 120 }
             }]
         },
         body:{
