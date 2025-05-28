@@ -18,24 +18,26 @@ export const boatJSON:SpriteJSONData = {
             NE:[{
                 anchorOffset: { x: 40,  y: 58}  
             }],
-            //SW:[{}]
             SE:[{
                 startX:0,
                 startY:0,
                 width: 256,
                 height: 256,
                 frames:null,
-                anchorOffset: { x: 10,   y: 130 }
+                anchorOffset: { x: 30,   y: 117 }
+            }],
+            SW:[{
+                anchorOffset: { x: -77,   y: 100 }
             }]
         },
         body:{
             SE:[{
-                startX:256,
+                startX:0,
                 startY:256,
                 width: 256,
                 height: 256,
                 frames:null,
-                anchorOffset: { x: 78,  y: 64 }  // Ejemplo: Popa en la parte sup-izq del sprite
+                anchorOffset: { x: 53,  y: 60 } 
             }],
             NW:[{
                 startX:256,
@@ -43,20 +45,23 @@ export const boatJSON:SpriteJSONData = {
                 width: 256,
                 height: 256,
                 frames:null,
-                anchorOffset: { x: 40,   y: 44 }// Ejemplo: Popa en la parte inf-der del sprite
+                anchorOffset: { x: 40,   y: 44 }
             }],
             NE:[{
-                anchorOffset: { x: 40,   y: 44 }// Ejemplo: Popa en la parte inf-der del sprite
+                anchorOffset: { x: 40,   y: 44 }
+            }],
+            SW:[{
+                anchorOffset: { x: -54,   y: 45 }
             }]
         },
         popa:{
             SE:[{
                 startX:0,
-                startY:128+a,
-                width: 128,
-                height: 128-a,
+                startY:256*2,
+                width: 256,
+                height: 256,
                 frames:null,
-                anchorOffset: { x: 0,  y: -128/2+12 }  // Ejemplo: Popa en la parte sup-izq del sprite
+                anchorOffset: { x: 40,  y: 70 }  
             }],
             NW:[{
                 startX:256,
@@ -64,10 +69,13 @@ export const boatJSON:SpriteJSONData = {
                 width: 256,
                 height: 256,
                 frames:null,
-                anchorOffset: { x: 40,   y: 70 }// Ejemplo: Popa en la parte inf-der del sprite
+                anchorOffset: { x: 40,   y: 70 }
             }],
             NE:[{
-                anchorOffset: { x: 40,   y: 70 }// Ejemplo: Popa en la parte inf-der del sprite
+                anchorOffset: { x: 40,   y: 70 }
+            }],
+            SW:[{
+                anchorOffset: { x: -40,   y: 70 }
             }]
         },
 

@@ -6,8 +6,6 @@ import { drawTile } from "./Done/drawTile";
 
 export function drawObject(entity:MovingObject){
     if(entity.floorType!==null){
-        entity.position.x = 39
-        entity.position.y = 39
         //console.log( MovObjAdministrator.objectJSONData["car"])
         entity.type = "boat"
         entity.orientation ="NW"

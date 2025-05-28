@@ -3,42 +3,41 @@ import { isometricCtx } from "../../../canvas";
 import { isometricToScreen, TILE_HEIGHT_HALF, TILE_WIDTH_HALF } from "../../../tools/isometric_calculation"; // Importar constantes de tile
 import { getScaleToFit } from "../../../tools/math";
 // import { tileRealSize } from "../../tileSize"; // No es necesario si usamos TILE_WIDTH_HALF y TILE_HEIGHT_HALF
-import { MovingObject, Orientation } from "../../types";
+import { isoPosition, MovingObject, Orientation } from "../../types";
 import { scale } from "../../camera"; // Importar scale de la cámara
 import { drawSquere } from "./drawSquere";
 import { drawCar } from "./drawCar";
 
 export function drawBoat(entity: MovingObject) {
-
-    ///
-    /// NW
-    /// proa
-    /// body
-    /// popa
-    ///
-    ///
-    entity.orientation = "NW"
-    entity.position.x = 36
-    entity.position.y = 38
+    const length =3
+    const difPosition:Record<string,{x:number,y:number}>={
+        NW:{x:-1,y:0},
+        NE:{x:0,y:-1},
+        SE:{x:+1,y:0},
+        SW:{x:0,y:+1},
+    }
+    let savePosition = JSON.parse(JSON.stringify(entity.position))
+    // PROA
+    entity.position.x = savePosition.x + difPosition[entity.orientation].x*(length-1)
+    entity.position.y = savePosition.y+ difPosition[entity.orientation].y*(length-1)
     entity.spriteSelected = "proa"
+    //entity.spriteSelected = ["NW","NE"].includes(entity.orientation)? "proa":"popa"
+    drawPart(entity)    
+    // BODY X
+    for (let index = 0; index < length-2; index++) {
+        entity.position.x = savePosition.x+ difPosition[entity.orientation].x*(index+1) 
+        entity.position.y = savePosition.y+ difPosition[entity.orientation].y*(index+1)
+        entity.spriteSelected = "body"
+        drawPart(entity)    
+    }
+    // disminuir X
+    
+    entity.position.y = savePosition.y
+    entity.position.x = savePosition.x 
+    entity.spriteSelected =  "popa"
+
     drawPart(entity)
     
-    entity.position.x = 37
-    entity.position.y = 38
-    entity.spriteSelected = "body"
-    drawPart(entity)
-    entity.position.x = 38
-    entity.position.y = 38
-    entity.spriteSelected = "popa"
-    drawPart(entity)
-
-
-
-    // entity.position.x = 38
-    // entity.position.y = 39
-    // entity.spriteSelected = "body"
-    // drawPart(entity)
-
 
 }
 
