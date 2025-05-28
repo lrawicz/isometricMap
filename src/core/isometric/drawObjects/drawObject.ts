@@ -8,7 +8,6 @@ export function drawObject(entity:MovingObject){
     if(entity.floorType!==null){
         //console.log( MovObjAdministrator.objectJSONData["car"])
         entity.type = "boat"
-        entity.orientation ="NW"
         entity.spriteJSON = MovObjAdministrator.objectJSONData[entity.type]
     }
     switch(entity.type){

@@ -61,7 +61,7 @@ class MovingObjectAdministrator{
                                     .map((data:[string,any])=>{
                 //const lastPosition = JSON.parse(JSON.stringify(MovObjAdministrator._totalMovObj[data[1].id].position))
                 return {...data[1],
-                    orientation:"NW",
+                    //orientation:"NW",
                     position:{x:data[1].position.x+20,y:data[1].position.y},
                     spriteJSON:this.objectJSONData[data[1].type],
                     spriteSelected:"base"
