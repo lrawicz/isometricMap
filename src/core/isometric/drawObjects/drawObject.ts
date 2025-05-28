@@ -9,9 +9,9 @@ export function drawObject(entity:MovingObject){
         entity.position.x = 39
         entity.position.y = 39
         //console.log( MovObjAdministrator.objectJSONData["car"])
-        entity.type = "car"
-        entity.orientation ="NE"
-        entity.spriteJSON = MovObjAdministrator.objectJSONData["car"]
+        entity.type = "boat"
+        entity.orientation ="NW"
+        entity.spriteJSON = MovObjAdministrator.objectJSONData[entity.type]
     }
     switch(entity.type){
         case "tile":
