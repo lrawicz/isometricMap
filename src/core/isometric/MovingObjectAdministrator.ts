@@ -1,5 +1,5 @@
 import axios from "../../../node_modules/axios/index";
-import { groundLevel, waterLevel } from "../../data/Zlevel";
+import { groundLevel, getWaterLevel } from "../../data/Zlevel";
 import { map3D, mapAdministrator } from "./mapAdministrator";
 import {MovingObject} from "./types"
 import { carJSON } from "../../jsonData/car";
@@ -83,7 +83,7 @@ class MovingObjectAdministrator{
         Object.entries(this._totalMovObj).map((value:[string,MovingObject],index:number)=>{
             const movObj:MovingObject = value[1]
             let z = movObj.floorType==="ground"?groundLevel:
-                    movObj.floorType==="water"?waterLevel:
+                    movObj.floorType==="water"?getWaterLevel():
                     0
             z++; // Visual layer is one above the ground/water level
             movObj.position.z = z; // Store the calculated Z in the object's position

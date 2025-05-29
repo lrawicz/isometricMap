@@ -50,8 +50,7 @@ export function drawAll() {
             info:null,
             spriteSelected:spriteSelected,
           }
-          drawObject(entity)
-          //drawTile(entity)
+          drawObject(entity);
         }
           
         // const tile = tiles[objectId as keyof typeof tiles];

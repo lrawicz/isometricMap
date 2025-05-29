@@ -1,53 +1,54 @@
 import { all2DMaps } from "../../data/maps/allmaps"
-import { groundLevel, maxZLevel, waterLevel } from "../../data/Zlevel"
+import { groundLevel, maxZLevel, getWaterLevel, registerWaterLevelCallback } from "../../data/Zlevel"
 import { MovObjAdministrator } from "./MovingObjectAdministrator"
 import { userSelection } from "./UserSelection"
 
-export type map2D= (null|string)[][]
-export type map3D= (null|string)[][][]
+export type map2D = (null | string)[][]
+export type map3D = (null | string)[][][]
 
-class MapAdministrator{
+class MapAdministrator {
     private static _instance: MapAdministrator | null = null;
-    
-    allMaps:Record<string,map3D> = {}
-    allMaps_withoutObjects:Record<string,map3D> = {}
-    activeMap:map3D = []
-    indexMap:string = ""
+
+    allMaps: Record<string, map3D> = {}
+    allMaps_withoutObjects: Record<string, map3D> = {}
+    activeMap: map3D = []
+    indexMap: string = ""
     public static get instance(): MapAdministrator {
         if (this._instance === null) {
-          this._instance = new MapAdministrator();
+            this._instance = new MapAdministrator();
+            registerWaterLevelCallback(() => {
+                this._instance!.updateWaterLevels();
+            });
         }
         return this._instance;
-      }
-    
-    constructor(){
-
     }
-    initialize(){
+
+    constructor() {
+    }
+
+    initialize() {
         const all2DMapsKeys = Object.keys(all2DMaps)
-        
-        Object.entries(all2DMaps).map((value:[string,map2D],index)=>{
-            const mapKey = value[0]
-            const map2D = value[1]
-            this.allMaps_withoutObjects[mapKey] = this.generateMapWithZ([...map2D])
-        })
+
+        Object.entries(all2DMaps).forEach(([mapKey, map2D]) => {
+            this.allMaps_withoutObjects[mapKey] = this.generateMapWithZ([...map2D]);
+        });
 
         this.allMaps = JSON.parse(JSON.stringify(this.allMaps_withoutObjects))
         this.indexMap = all2DMapsKeys[0]
         this.activeMap = this.allMaps[this.indexMap]
     }
-    getActiveMap(){
+    getActiveMap() {
         return this.allMaps[this.indexMap]
     }
-    getActiveMap_withoutObjects(){
+    getActiveMap_withoutObjects() {
         return JSON.parse(JSON.stringify(this.allMaps_withoutObjects[this.indexMap]))
     }
-    changeMap(){
+    changeMap() {
         const all2DMapsKeys = Object.keys(all2DMaps)
         for (let index = 0; index < all2DMapsKeys.length; index++) {
             const element = all2DMapsKeys[index];
             if (element === this.indexMap) {
-                this.indexMap = all2DMapsKeys[(index+1)%all2DMapsKeys.length]
+                this.indexMap = all2DMapsKeys[(index + 1) % all2DMapsKeys.length]
                 break;
             }
         }
@@ -60,27 +61,71 @@ class MapAdministrator{
         // return [...this.allMaps[this.indexMap]]
     }
 
-    generateMapWithZ(map:map2D):map3D{
-                  // z  y  x
-        let tmp:any [ ][ ][ ] = []
+    generateMapWithZ(map: map2D): map3D {
+        let tmp: map3D = [];
+        const waterLevel = getWaterLevel();
+
         for (let z = 0; z <= maxZLevel; z++) {
-            tmp.push([])
+            tmp.push([]);
             for (let y = 0; y < map.length; y++) {
-                tmp[z].push([])
+                tmp[z].push([]);
                 for (let x = 0; x < map[0].length; x++) {
-                    tmp[z][y].push(null)
-                    if(z<=waterLevel && map[y][x] === null) {
-                        tmp[z][y][x] =  "floor-water" //add water level
-                    } else{
-                        if(z<=groundLevel) tmp[z][y][x] =map[y][x] //build until ground
+                    if (z === 0 && map[y][x] === null) {
+                        tmp[z][y][x] = "floor-water";
+                    } else if (z <= waterLevel && z > 0 && map[y][x] === null) {
+                        tmp[z][y][x] = "floor-water";
+                    } else if (z <= groundLevel) {
+                        tmp[z][y][x] = map[y][x];
+                    } else {
+                        tmp[z][y][x] = null;
                     }
                 }
             }
         }
-        return [...tmp]
+        return tmp;
     }
-    setActiveMap(map:map3D){
-        this.allMaps[this.indexMap] =JSON.parse(JSON.stringify(map))
+    setActiveMap(map: map3D) {
+        this.allMaps[this.indexMap] = JSON.parse(JSON.stringify(map))
+    }
+
+    public updateWaterLevels(): void {
+        const currentWaterLevel = getWaterLevel();
+
+        Object.keys(this.allMaps_withoutObjects).forEach(mapKey => {
+            const baseMap = this.allMaps_withoutObjects[mapKey][0];
+            const map3D = this.allMaps_withoutObjects[mapKey];
+
+            for (let z = 0; z <= maxZLevel; z++) {
+                let waterTilesAdded = 0;
+                let waterTilesRemoved = 0;
+
+                for (let y = 0; y < baseMap.length; y++) {
+                    for (let x = 0; x < baseMap[0].length; x++) {
+                        const baseTile = baseMap[y][x];
+                        const currentTile = map3D[z]?.[y]?.[x];
+
+                        if (z === 0 && baseTile === null) {
+                            map3D[z][y][x] = "floor-water";
+                            waterTilesAdded++;
+                        } else if (z > 0 && z <= currentWaterLevel) {
+                            if (baseTile === null || (z > 1 && map3D[z - 1]?.[y]?.[x] === "floor-water")) {
+                                if (currentTile !== "floor-water") {
+                                    map3D[z][y][x] = "floor-water";
+                                    waterTilesAdded++;
+                                }
+                            }
+                        } else if (z > currentWaterLevel && currentTile === "floor-water") {
+                            map3D[z][y][x] = null;
+                            waterTilesRemoved++;
+                        }
+                    }
+                }
+            }
+
+            this.allMaps[mapKey] = JSON.parse(JSON.stringify(map3D));
+        });
+
+        this.activeMap = this.allMaps[this.indexMap];
     }
 }
 export const mapAdministrator = MapAdministrator.instance;
