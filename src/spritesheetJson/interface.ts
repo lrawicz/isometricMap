@@ -14,8 +14,11 @@ export interface SpriteJSONData {
     spriteSheetSrc:string,
     img?: HTMLImageElement,
     sprites:    Record<string, {
-        SE:Frame[],
         NW?:Frame[],
+        NE?:Pick<Frame,"anchorOffset">[],
+        SE:Frame[],
+        SW?:Pick<Frame,"anchorOffset">[],
+
     }
     >
 }
