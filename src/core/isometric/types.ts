@@ -1,4 +1,4 @@
-import { SpriteJSONData } from "../../jsonData/interface";
+import { SpriteJSONData } from "../../spritesheetJson/interface";
 
 export type Orientation = "NW" | "NE" | "SE" | "SW";
 
@@ -22,8 +22,7 @@ export interface MovingObject{
     lastPosition?:isoPosition
     id:string,
     size:isoSize,
-    type:"tile"|"boat"|"car"|"montacarga"|"grua"|"carbon"|"container"|"truck"|"wood"
-    spriteJSON:SpriteJSONData
+    type:"floor"|"boat"|"car"|"montacarga"|"grua"|"carbon"|"container"|"truck"|"wood"
     floorType:"ground"|"water"|null
     orientation:Orientation
     info?:Record<string,any>|null

@@ -4,7 +4,7 @@ import { loadTiles } from "./core/isometric/tileset";
 import { drawAll } from "./core/isometric/renderer";
 import { setupCameraControls } from "./core/isometric/events";
 import { mapAdministrator } from "./core/isometric/mapAdministrator";
-import { MovObjAdministrator } from "./core/isometric/MovingObjectAdministrator";
+import { ObjAdministrator } from "./core/isometric/objectAdministrator";
 import { userSelection } from "./core/isometric/UserSelection";
 import { LoaderSystem } from "./core/loader";
 
@@ -48,7 +48,7 @@ function sleep(time: number) {
 
 async function loop() {
   //addObjects()
-  MovObjAdministrator.loadEntitiesAtActiveMap()
+  ObjAdministrator.loadEntitiesAtActiveMap()
   resizeAllCanvas()
   menuCtx.globalAlpha = 0.5
   isometricCtx.clearRect(0, 0, isometricCanvas.width, isometricCanvas.height);
@@ -78,7 +78,7 @@ async function loop() {
   requestAnimationFrame(loop);
 }
 async function fetchObjects() {
-  await MovObjAdministrator.fetch()
+  await ObjAdministrator.fetch()
   await sleep(1500).then(() => {
     //console.log(mapAdministrator.getActiveMap()[waterLevel+1])
 

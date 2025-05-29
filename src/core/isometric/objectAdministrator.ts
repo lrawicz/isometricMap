@@ -2,19 +2,18 @@ import axios from "../../../node_modules/axios/index";
 import { groundLevel, waterLevel } from "../../data/Zlevel";
 import { map3D, mapAdministrator } from "./mapAdministrator";
 import {MovingObject} from "./types"
-import { carJSON } from "../../jsonData/car";
-import { SpriteJSONData } from "../../jsonData/interface";
-import { boatJSON } from "../../jsonData/boat";
-import { floorJSON } from "../../jsonData/floor";
+import { carJSON } from "../../spritesheetJson/car";
+import { SpriteJSONData } from "../../spritesheetJson/interface";
+import { boatJSON } from "../../spritesheetJson/boat";
+import { floorJSON } from "../../spritesheetJson/floor";
 
-class MovingObjectAdministrator{
-    url= "localhost:3000"
-    objectJSONData:Record<string,SpriteJSONData> = {}
+class objectAdministrator{
+    spriteSheetJSON:Record<string,SpriteJSONData> = {}
     private _totalMovObj:Record<string,MovingObject> = {}
-    private static _instance: MovingObjectAdministrator | null = null;
-    public static get instance(): MovingObjectAdministrator {
+    private static _instance: objectAdministrator | null = null;
+    public static get instance(): objectAdministrator {
         if (this._instance === null) {
-          this._instance = new MovingObjectAdministrator();
+          this._instance = new objectAdministrator();
         }
         return this._instance;
       }
@@ -22,14 +21,14 @@ class MovingObjectAdministrator{
 
     }
     async loadSpriteSheets(): Promise<boolean> {
-        this.objectJSONData = { 
+        this.spriteSheetJSON = { 
             car: carJSON, 
             boat: boatJSON ,
             floor: floorJSON
         };
       
         await Promise.all(
-          Object.entries(this.objectJSONData).map(([key, entity]:[string,any]) => {
+          Object.entries(this.spriteSheetJSON).map(([key, entity]:[string,any]) => {
             return new Promise<void>((resolve, reject) => {
               const img = new Image();
       
@@ -46,7 +45,7 @@ class MovingObjectAdministrator{
               // Ahora sí: disparar la descarga
               img.src = entity.spriteSheetSrc;
 
-              this.objectJSONData[key].img = img;
+              this.spriteSheetJSON[key].img = img;
             });
           })
         );
@@ -63,7 +62,7 @@ class MovingObjectAdministrator{
                 return {...data[1],
                     //orientation:"NW",
                     position:{x:data[1].position.x+20,y:data[1].position.y},
-                    spriteJSON:this.objectJSONData[data[1].type],
+                    spriteJSON:this.spriteSheetJSON[data[1].type],
                     spriteSelected:"base"
                     //lastPosition,
                 }
@@ -98,4 +97,4 @@ class MovingObjectAdministrator{
         return this._totalMovObj
     }
 }
-export const MovObjAdministrator = MovingObjectAdministrator.instance;
+export const ObjAdministrator = objectAdministrator.instance;

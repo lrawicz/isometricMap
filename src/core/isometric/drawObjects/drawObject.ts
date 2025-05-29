@@ -1,4 +1,4 @@
-import { MovObjAdministrator } from "../MovingObjectAdministrator";
+import { ObjAdministrator } from "../objectAdministrator";
 import { MovingObject } from "../types";
 import { drawBoat } from "./Done/drawBoat";
 import { drawCar } from "./Done/drawCar";
@@ -8,10 +8,9 @@ export function drawObject(entity:MovingObject){
     if(entity.floorType!==null){
         //console.log( MovObjAdministrator.objectJSONData["car"])
         entity.type = "boat"
-        entity.spriteJSON = MovObjAdministrator.objectJSONData[entity.type]
     }
     switch(entity.type){
-        case "tile":
+        case "floor":
             drawTile(entity)
             break;
         case "boat":

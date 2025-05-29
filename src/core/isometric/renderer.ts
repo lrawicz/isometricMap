@@ -1,6 +1,6 @@
 import { tiles } from "./tileset";
 import { mapAdministrator } from "./mapAdministrator";
-import { MovObjAdministrator } from "./MovingObjectAdministrator";
+import { ObjAdministrator } from "./objectAdministrator";
 
 import { userSelection } from "./UserSelection";
 import { drawMultiTileObject } from "./drawMultiTileObject";
@@ -24,7 +24,7 @@ export function drawAll() {
 
       if(objectId.match(/dynaminIObject-[0-9]*/)){
         //OBJECTS
-        const entity:MovingObject =MovObjAdministrator.getAllMovingObjects()[objectId]
+        const entity:MovingObject =ObjAdministrator.getAllMovingObjects()[objectId]
         //drawObject(movingObj)
         //movingObj.redimension.width = 1
         //movingObj.redimension.length = 1
@@ -40,14 +40,13 @@ export function drawAll() {
         if(type==="floor"){
           const entity:MovingObject ={
             floorType:null,
-            type:"tile",
+            type:"floor",
             size:{width:1,length:1},
             id:JSON.stringify({type:"floor",x,y,z}),
             lastPosition:{x,y,z},
             position:{x,y,z},
             redimension:{width:1,length:1},
             orientation:"SW",
-            spriteJSON:MovObjAdministrator.objectJSONData["floor"],
             info:null,
             spriteSelected:spriteSelected,
           }

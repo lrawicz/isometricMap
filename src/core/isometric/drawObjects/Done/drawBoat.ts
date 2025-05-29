@@ -1,9 +1,10 @@
-import { Frame } from "../../../../jsonData/interface";
+import { Frame } from "../../../../spritesheetJson/interface";
 import { isometricCtx } from "../../../canvas";
 import { isometricToScreen, TILE_HEIGHT_HALF, TILE_WIDTH_HALF } from "../../../tools/isometric_calculation"; // Importar constantes de tile
 import { getScaleToFit } from "../../../tools/math";
 import { MovingObject, Orientation } from "../../types";
 import { scale } from "../../camera"; // Importar scale de la cámara
+import { ObjAdministrator } from "../../objectAdministrator";
 
 export function drawBoat(entity: MovingObject) {
     let length =entity.size.length
@@ -64,20 +65,21 @@ export function drawBoat(entity: MovingObject) {
 
 function drawPart(entity: MovingObject) {
     // Eliminar hardcoding para pruebas
+    const spriteSheetJSON = ObjAdministrator.spriteSheetJSON[entity.type]
     
-    if (!entity.spriteJSON?.img) {
+    if (!spriteSheetJSON?.img) {
         console.warn(`Entidad ${entity.id} (coche) sin spriteJSON.img`);
         return;
     }
-    const spritesheet = entity.spriteJSON.img;
+    const spritesheet = spriteSheetJSON.img;
 
     const orientation:Orientation = entity.orientation;
     entity.spriteSelected = entity.spriteSelected === undefined ? "base" : entity.spriteSelected;
-    if (!entity.spriteSelected || !entity.spriteJSON.sprites[entity.spriteSelected]) {
+    if (!entity.spriteSelected || !spriteSheetJSON.sprites[entity.spriteSelected]) {
         console.warn(`Sprite no seleccionado o no definido para la entidad ${entity.id}: ${entity.spriteSelected}`);
         return;
     }
-    const spriteSet = entity.spriteJSON.sprites[entity.spriteSelected];
+    const spriteSet = spriteSheetJSON.sprites[entity.spriteSelected];
 
     let sourceFrameConfig: Frame | undefined;
     let needsFlip = false;
@@ -191,11 +193,4 @@ function drawPart(entity: MovingObject) {
     }
 
     isometricCtx.restore();
-
-    // // Opcional: Dibujar un punto en el ancla del objeto para depuración
-    // isometricCtx.fillStyle = "red";
-    // isometricCtx.fillRect(objectAnchorScreenX - 2, objectAnchorScreenY - 2, 4, 4);
-    // // Opcional: Dibujar un punto en la esquina superior de la loseta
-    // isometricCtx.fillStyle = "blue";
-    // isometricCtx.fillRect(tileTopX - 2, tileTopY - 2, 4, 4);
 }

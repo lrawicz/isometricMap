@@ -5,7 +5,7 @@ import { isometricToScreen,
         TILE_WIDTH_HALF as TILE_WIDTH_HALF_UNSCALED 
     } from "../../tools/isometric_calculation";
 import { isoPosition, MovingObject, Orientation } from "../types"; // Importar Frame si no está ya
-import { Frame } from "../../../jsonData/interface";
+import { Frame } from "../../../spritesheetJson/interface";
 
 export function drawStaticObject(entity:MovingObject){
     const spriteSheet = entity.spriteJSON.img;

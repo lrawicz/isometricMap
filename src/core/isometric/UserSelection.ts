@@ -1,5 +1,5 @@
 import { groundLevel, waterLevel } from "../../data/Zlevel"
-import { MovObjAdministrator } from "./MovingObjectAdministrator"
+import { ObjAdministrator } from "./objectAdministrator"
 import { setLogData } from "../menu/menu"
 import { tiles } from "./tileset"
 import { drawSelection_part2 } from "./drawObjects/Done/drawSelection"
@@ -28,7 +28,7 @@ class UserSelection{
     
     follow(){
         if(!this.movObject) return null
-            let movObj = MovObjAdministrator.getAllMovingObjects()[this.movObject]
+            let movObj = ObjAdministrator.getAllMovingObjects()[this.movObject]
             const x:number = movObj.position.x||0
             const y:number = movObj.position.y||0
             let z = movObj.floorType !=="water"?groundLevel:waterLevel

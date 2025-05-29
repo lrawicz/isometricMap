@@ -7,7 +7,7 @@ import { getScaleToFit } from "../tools/math";
 import { footprintSpan, DIR_VEC } from "./utils"; // Asegúrate que footprintSpan esté importado
 import { MovingObject, Orientation } from "./types"; // Importar Frame si no está ya
 import { tileRealSize } from "./tileSize"; // Para obtener el tamaño de una loseta real en pantalla
-import { Frame } from "../../jsonData/interface";
+import { Frame } from "../../spritesheetJson/interface";
 
 /**
  * Draws a multi-tile isometric object.

@@ -1,5 +1,5 @@
 import { LoaderSystem } from "../loader";
-import { MovObjAdministrator } from "./MovingObjectAdministrator";
+import { ObjAdministrator } from "./objectAdministrator";
 
 export function calcHypotenuse(width: number, height: number) {
   return Math.sqrt(width * width + height * height)
@@ -48,6 +48,6 @@ export async function loadTiles(): Promise<void> {
   }));
 
   LoaderSystem.update(95, 'Cargando sprite sheets...');
-  await MovObjAdministrator.loadSpriteSheets();
+  await ObjAdministrator.loadSpriteSheets();
   updateProgress();
 }
