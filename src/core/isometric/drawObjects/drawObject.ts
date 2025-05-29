@@ -3,16 +3,21 @@ import { ObjAdministrator } from "../objectAdministrator";
 import { MovingObject } from "../types";
 import { drawBoat } from "./Done/drawBoat";
 import { drawCar } from "./Done/drawCar";
+import { drawMaterial } from "./Done/drawMaterial";
 import { drawContainer } from "./Done/drawContainer";
 import { drawTile } from "./Done/drawTile";
+import { drawTruck } from "./Done/drawTruck";
+import { drawWood } from "./Done/drawWood";
 
 export function drawObject(entity:MovingObject){
-    // if(entity.floorType!==null){
-    //     entity.orientation = "SE"
-    //     entity.spriteSelected = "short3"
-    //     entity.type = "container"
-    //     entity.position = {x:39,y:39,z:getWaterLevel()+1}
-    // }
+    //  if(entity.floorType!==null){
+    //      entity.orientation = "NW"
+    //      entity.spriteSelected = "base"
+    //      entity.type = "wood"
+    //      entity.size.length = 4
+    //      entity.size.width = 1
+    //      entity.position = {x:38,y:38,z:getWaterLevel()+1}
+    //  }
     switch(entity.type){
         case "floor":
             drawTile(entity)
@@ -27,10 +32,14 @@ export function drawObject(entity:MovingObject){
             drawContainer(entity)
             break;
         case "truck":
+            drawTruck(entity)
             break;
         case "carbon":
+        case "sand":
+            drawMaterial(entity)
             break;
         case "wood":
+            drawWood(entity)
             break;
         case "montacarga":
             break;

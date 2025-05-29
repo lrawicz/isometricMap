@@ -1,11 +1,11 @@
 import { SpriteJSONData } from "./interface";
 
-export const containerSpriteJSON:SpriteJSONData = {
+export const containerSpriteSheetJSON:SpriteJSONData = {
     spriteSheetSrc:"images/objects/spritesheet/containersSpriteSheet.png",
     //img:undefined, definido a futuro
     sprites:{
         long3:{
-            SE:[{
+            NW:[{
                 startX:128*0,
                 startY:128*0,
                 width: 128,
@@ -15,7 +15,7 @@ export const containerSpriteJSON:SpriteJSONData = {
             }],
         },
         long1:{
-            SE:[{
+            NW:[{
                 startX:128*1,
                 startY:128*0,
                 width: 128,
@@ -25,7 +25,7 @@ export const containerSpriteJSON:SpriteJSONData = {
             }],
         },
         short3:{
-            SE:[{
+            NW:[{
                 startX:128*0,
                 startY:128*1,
                 width: 128,
@@ -35,7 +35,7 @@ export const containerSpriteJSON:SpriteJSONData = {
             }],
         },
         short1:{
-            SE:[{
+            NW:[{
                 startX:128*1,
                 startY:128*1,
                 width: 128,

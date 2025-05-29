@@ -1,10 +1,10 @@
 import { SpriteJSONData } from "./interface";
 
-export const floorJSON:SpriteJSONData = {
+export const floorSpriteSheetJSON:SpriteJSONData = {
     spriteSheetSrc:"images/tiles/floor.png",
     sprites:{
         lineaSurEste:{
-            SE:[{
+            NW:[{
                 startX:0,
                 startY:0,
                 width: 128,
@@ -14,7 +14,7 @@ export const floorJSON:SpriteJSONData = {
             }],
         },
         lineaNorOeste:{
-            SE:[{
+            NW:[{
                 startX:0,
                 startY:128,
                 width: 128,
@@ -24,7 +24,7 @@ export const floorJSON:SpriteJSONData = {
             }],
         },
         doblePunteado:{
-            SE:[{
+            NW:[{
                 startX:0,
                 startY:128*2,
                 width: 128,
@@ -34,7 +34,7 @@ export const floorJSON:SpriteJSONData = {
             }],
         },
         concrete:{
-            SE:[{
+            NW:[{
                 startX:0,
                 startY:128*3,
                 width: 128,
@@ -44,7 +44,7 @@ export const floorJSON:SpriteJSONData = {
             }],
         },
         water:{
-            SE:[{
+            NW:[{
                 startX:0,
                 startY:128*4,
                 width: 128,
@@ -54,7 +54,7 @@ export const floorJSON:SpriteJSONData = {
             }],
         },
         ground:{
-            SE:[{
+            NW:[{
                 startX:0,
                 startY:128*7,
                 width: 128,
@@ -64,7 +64,7 @@ export const floorJSON:SpriteJSONData = {
             }],
         },
         grass:{
-            SE:[{
+            NW:[{
                 startX:0,
                 startY:128*9,
                 width: 128,

@@ -16,7 +16,6 @@ class UserSelection{
         }else{
             this.movObject = MovingObjectId    
         }
-        0
     }
     
     public static get instance(): UserSelection {

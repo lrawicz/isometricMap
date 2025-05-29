@@ -22,7 +22,7 @@ export interface MovingObject{
     lastPosition?:isoPosition
     id:string,
     size:isoSize,
-    type:"floor"|"boat"|"car"|"montacarga"|"grua"|"carbon"|"container"|"truck"|"wood"
+    type:"sand"|"floor"|"boat"|"car"|"montacarga"|"grua"|"carbon"|"container"|"truck"|"wood"
     floorType:"ground"|"water"|null
     orientation:Orientation
     info?:Record<string,any>|null

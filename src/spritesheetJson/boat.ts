@@ -1,8 +1,6 @@
 import { SpriteJSONData } from "./interface";
 
-let a = 46
-a = 46
-export const boatJSON:SpriteJSONData = {
+export const boatSpriteSheetJSON:SpriteJSONData = {
     spriteSheetSrc:"images/objects/spritesheet/barco_total_testing.png",
     //img:undefined, definido a futuro
     sprites:{

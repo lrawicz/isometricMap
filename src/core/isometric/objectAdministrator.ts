@@ -2,11 +2,15 @@ import axios from "../../../node_modules/axios/index";
 import { groundLevel, getWaterLevel } from "../../data/Zlevel";
 import { map3D, mapAdministrator } from "./mapAdministrator";
 import {MovingObject} from "./types"
-import { carJSON } from "../../spritesheetJson/car";
+import { carSpriteSheetJSON } from "../../spritesheetJson/car";
 import { SpriteJSONData } from "../../spritesheetJson/interface";
-import { boatJSON } from "../../spritesheetJson/boat";
-import { floorJSON } from "../../spritesheetJson/floor";
-import { containerSpriteJSON } from "../../spritesheetJson/containers";
+import { boatSpriteSheetJSON } from "../../spritesheetJson/boat";
+import { floorSpriteSheetJSON } from "../../spritesheetJson/floor";
+import { containerSpriteSheetJSON } from "../../spritesheetJson/containers";
+import { sandSpriteSheetJSON } from "../../spritesheetJson/sand";
+import { carbonSpriteSheetJSON } from "../../spritesheetJson/carbon";
+import { woodSpriteSheetJSON } from "../../spritesheetJson/wood";
+import { truckSpriteSheetJSON } from "../../spritesheetJson/truck";
 
 class objectAdministrator{
     spriteSheetJSON:Record<string,SpriteJSONData> = {}
@@ -23,10 +27,14 @@ class objectAdministrator{
     }
     async loadSpriteSheets(): Promise<boolean> {
         this.spriteSheetJSON = { 
-            car: carJSON, 
-            boat: boatJSON ,
-            floor: floorJSON,
-            container: containerSpriteJSON
+            car: carSpriteSheetJSON, 
+            boat: boatSpriteSheetJSON ,
+            floor: floorSpriteSheetJSON,
+            container: containerSpriteSheetJSON,
+            sand: sandSpriteSheetJSON,
+            carbon: carbonSpriteSheetJSON,
+            wood: woodSpriteSheetJSON,
+            truck: truckSpriteSheetJSON
         };
       
         await Promise.all(
