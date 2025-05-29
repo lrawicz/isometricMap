@@ -7,9 +7,6 @@ import { scale } from "../../camera"; // Importar scale de la cámara
 import { ObjAdministrator } from "../../objectAdministrator";
 
 export function drawContainer(entity:MovingObject){
-    drawPart(entity)   
-}
-export function drawPart(entity: MovingObject) {
     // Eliminar hardcoding para pruebas
     const spriteSheetJSON = ObjAdministrator.spriteSheetJSON[entity.type]
     
