@@ -5,7 +5,7 @@ export const menuCanvas = document.getElementById("menuCanvas") as HTMLCanvasEle
 export const menuCtx = menuCanvas.getContext("2d")!;
 
 export const logCanvas = document.getElementById("logCanvas") as HTMLCanvasElement;
-export const logCtx = menuCanvas.getContext("2d")!;
+export const logCtx = logCanvas.getContext("2d")!;
 
 /** Ajusta resolución interna y tamaño visual */
 function resizeIsometricCanvas(canvas:HTMLCanvasElement, multW:number= 1,multH:number=1) {
@@ -29,6 +29,6 @@ function resizeIsometricCanvas(canvas:HTMLCanvasElement, multW:number= 1,multH:n
 
 export function resizeAllCanvas(){
     resizeIsometricCanvas(isometricCanvas)
-    resizeIsometricCanvas(menuCanvas,0.3,0.4)
-    resizeIsometricCanvas(logCanvas,0.3,0.3)
+    resizeIsometricCanvas(menuCanvas,0.1,0.1)
+    resizeIsometricCanvas(logCanvas,0.1,0.1)
   }
