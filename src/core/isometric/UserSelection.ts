@@ -1,9 +1,9 @@
 import { groundLevel, getWaterLevel } from "../../data/Zlevel"
-import { MovObjAdministrator } from "./MovingObjectAdministrator"
 import { setLogData } from "../menu/menu"
 import { tiles } from "./tileset"
 import { drawSelection_part2 } from "./drawObjects/Done/drawSelection"
 import { isoPosition } from "./types"
+import { ObjAdministrator } from "./objectAdministrator"
 
 class UserSelection{
     private static _instance:UserSelection|null = null

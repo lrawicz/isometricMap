@@ -1,6 +1,6 @@
 import { all2DMaps } from "../../data/maps/allmaps"
 import { groundLevel, maxZLevel, getWaterLevel, registerWaterLevelCallback } from "../../data/Zlevel"
-import { ObjAdministrator } from "./MovingObjectAdministrator"
+import { ObjAdministrator } from "./objectAdministrator"
 import { userSelection } from "./UserSelection"
 
 export type map2D = (null | string)[][]
