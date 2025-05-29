@@ -6,6 +6,7 @@ import { carJSON } from "../../spritesheetJson/car";
 import { SpriteJSONData } from "../../spritesheetJson/interface";
 import { boatJSON } from "../../spritesheetJson/boat";
 import { floorJSON } from "../../spritesheetJson/floor";
+import { containerSpriteJSON } from "../../spritesheetJson/containers";
 
 class objectAdministrator{
     spriteSheetJSON:Record<string,SpriteJSONData> = {}
@@ -24,7 +25,8 @@ class objectAdministrator{
         this.spriteSheetJSON = { 
             car: carJSON, 
             boat: boatJSON ,
-            floor: floorJSON
+            floor: floorJSON,
+            container: containerSpriteJSON
         };
       
         await Promise.all(
