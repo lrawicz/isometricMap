@@ -7,7 +7,6 @@ import { tileRealSize } from "../../tileSize";
 export function drawSelection_part2(
   position: { x: number; y: number; z: number },
   tile: HTMLImageElement,
-  tileSE: HTMLImageElement|null
 ) {
   if(tile === null ) return null
   let [dx, dy] = isometricToScreen(position); // <- usa proyección real

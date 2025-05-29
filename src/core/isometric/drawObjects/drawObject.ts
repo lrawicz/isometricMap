@@ -6,7 +6,6 @@ import { drawTile } from "./Done/drawTile";
 
 export function drawObject(entity:MovingObject){
     if(entity.floorType!==null){
-        //console.log( MovObjAdministrator.objectJSONData["car"])
         entity.type = "boat"
     }
     switch(entity.type){

@@ -43,7 +43,7 @@ class UserSelection{
     drawSelectionPart2(){
         if(this.selectedTile===undefined) return null
         if(!this.selectedTile) return null
-        drawSelection_part2(this.selectedTile,tiles.star,tiles.star)
+        drawSelection_part2(this.selectedTile,tiles.star)
     }
     setSelectedTile(newData:isoPosition|null){
         this.selectedTile = newData
