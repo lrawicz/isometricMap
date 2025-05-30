@@ -51,7 +51,6 @@ function sleep(time: number) {
 
 async function loop() {
   //addObjects()
-  ObjAdministrator.loadEntitiesAtActiveMap()
   resizeAllCanvas()
   // menuCtx.globalAlpha = 0.5
   // logCtx.globalAlpha = 0.5
@@ -90,6 +89,7 @@ async function loop() {
 }
 async function fetchObjects() {
   await ObjAdministrator.fetch()
+  ObjAdministrator.loadEntitiesAtActiveMap()
   await sleep(1500).then(() => {
     //console.log(mapAdministrator.getActiveMap()[waterLevel+1])
 
