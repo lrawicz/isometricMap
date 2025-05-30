@@ -10,14 +10,14 @@ import { drawTruck } from "./Done/drawTruck";
 import { drawWood } from "./Done/drawWood";
 
 export function drawObject(entity:MovingObject){
-    //  if(entity.floorType!==null){
-    //      entity.orientation = "NW"
-    //      entity.spriteSelected = "base"
-    //      entity.type = "wood"
-    //      entity.size.length = 4
-    //      entity.size.width = 1
-    //      entity.position = {x:38,y:38,z:getWaterLevel()+1}
-    //  }
+     if(entity.floorType!==null){
+         entity.orientation = "NW"
+         entity.spriteSelected = "base"
+         //entity.type = "truck"
+         entity.size.length = 4
+         entity.size.width = 4
+         entity.position = {x:38,y:38,z:getWaterLevel()+1}
+     }
     switch(entity.type){
         case "floor":
             drawTile(entity)
