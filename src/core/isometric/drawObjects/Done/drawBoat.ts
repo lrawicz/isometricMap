@@ -2,13 +2,17 @@ import { Frame } from "../../../../spritesheetJson/interface";
 import { isometricCtx } from "../../../canvas";
 import { isometricToScreen, TILE_HEIGHT_HALF, TILE_WIDTH_HALF } from "../../../tools/isometric_calculation"; // Importar constantes de tile
 import { getScaleToFit } from "../../../tools/math";
-import { MovingObject, Orientation } from "../../types";
+import { isoPosition, MovingObject, Orientation } from "../../types";
 import { scale } from "../../camera"; // Importar scale de la cámara
 import { ObjAdministrator } from "../../objectAdministrator";
 
 export function drawBoat(entity: MovingObject) {
     let length =entity.size.length
-    let savePosition = JSON.parse(JSON.stringify(entity.position))
+    let savePosition:isoPosition = {
+        x:entity.position.x,
+        y:entity.position.y,
+        z:entity.position.z
+    }
     const difPosition:Record<string,{x:number,y:number}>={
         NW:{x:-1,y:0},
         NE:{x:0,y:-1},
@@ -60,7 +64,9 @@ export function drawBoat(entity: MovingObject) {
         drawPart(entity)    
 
     }
-    entity.position = JSON.parse(JSON.stringify(savePosition))
+    entity.position.x = savePosition.x
+    entity.position.y = savePosition.y
+    entity.position.z = savePosition.z
 }
 
 function drawPart(entity: MovingObject) {

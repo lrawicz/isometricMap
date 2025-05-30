@@ -1,11 +1,15 @@
-import { MovingObject } from "../../types";
+import { isoPosition, MovingObject } from "../../types";
 import { universalDraw } from "./universalDraw";
 
 export function drawTruck(entity: MovingObject) {
     let length =entity.size.length
     // entity.orientation = "SW"
     // length = 3
-     let savePosition = JSON.parse(JSON.stringify(entity.position))
+     let savePosition:isoPosition ={
+        x:entity.position.x,
+        y:entity.position.y,
+        z:entity.position.z
+     }
     const difPosition:Record<string,{x:number,y:number}>={
         NW:{x:-1,y:0},
         NE:{x:0,y:-1},
@@ -46,5 +50,7 @@ export function drawTruck(entity: MovingObject) {
 
 
     }
-    entity.position = JSON.parse(JSON.stringify(savePosition))
+    entity.position.x = savePosition.x
+    entity.position.y = savePosition.y
+    entity.position.z = savePosition.z
 }
