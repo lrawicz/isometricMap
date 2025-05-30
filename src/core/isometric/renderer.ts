@@ -3,10 +3,7 @@ import { mapAdministrator } from "./mapAdministrator";
 import { ObjAdministrator } from "./objectAdministrator";
 
 import { userSelection } from "./UserSelection";
-import { drawMultiTileObject } from "./drawMultiTileObject";
 import { MovingObject } from "./types";
-import { drawStaticObject } from "./drawObjects/drawStaticObject";
-import { drawTile } from "./drawObjects/Done/drawTile";
 import { drawObject } from "./drawObjects/drawObject";
 
 
@@ -26,8 +23,6 @@ export function drawAll() {
         //OBJECTS
         const entity:MovingObject =ObjAdministrator.getAllMovingObjects()[objectId]
         //drawObject(movingObj)
-        //movingObj.redimension.width = 1
-        //movingObj.redimension.length = 1
         //drawMultiTileObject(movingObj)
         //drawStaticObject(movingObj)
         //drawTile(movingObj)
@@ -45,7 +40,6 @@ export function drawAll() {
             id:JSON.stringify({type:"floor",x,y,z}),
             lastPosition:{x,y,z},
             position:{x,y,z},
-            redimension:{width:1,length:1},
             orientation:"SW",
             info:null,
             spriteSelected:spriteSelected,
