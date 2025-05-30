@@ -19,6 +19,9 @@ async function start() {
     LoaderSystem.show('Iniciando Puerto Isométrico...');
     setupWaterControls();
 
+    // Configurar el tamaño inicial de los canvas y escuchar cambios
+    resizeAllCanvas(); // Llamada inicial
+    window.addEventListener('resize', resizeAllCanvas);
     LoaderSystem.update(0, 'Configurando controles...');
     setupCameraControls(isometricCanvas);
 
@@ -57,7 +60,7 @@ function sleep(time: number) {
 
 async function loop() {
   //addObjects()
-  resizeAllCanvas()
+  // resizeAllCanvas() // <-- ELIMINADO DEL LOOP PRINCIPAL
   // menuCtx.globalAlpha = 0.5
   // logCtx.globalAlpha = 0.5
 
