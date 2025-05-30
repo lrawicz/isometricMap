@@ -18,21 +18,9 @@ export function drawAll() {
     
     const objectId:string|null = mapAdministrator.getActiveMap()[z][y][x]
     if(objectId !== null){
-
-      if(objectId.match(/dynaminIObject-[0-9]*/)){
-        //OBJECTS
-        const entity:MovingObject =ObjAdministrator.getAllMovingObjects()[objectId]
-        //drawObject(movingObj)
-        //drawMultiTileObject(movingObj)
-        //drawStaticObject(movingObj)
-        //drawTile(movingObj)
-        entity.type = "boat"
-        drawObject(entity)
-        //drawTile({x:39, y:39,z},"NW",movingObj.spriteJSON.img,movingObj.spriteJSON.img)
-      }else{
+      const [type,spriteSelected] = objectId.split("-")
+      if(type==="floor"){
         //WATER OR GROUND
-        const [type,spriteSelected] = objectId.split("-")
-        if(type==="floor"){
           const entity:MovingObject ={
             floorType:null,
             type:"floor",
@@ -45,12 +33,18 @@ export function drawAll() {
             spriteSelected:spriteSelected,
           }
           drawObject(entity);
-        }
+      }else{
+        //OBJECTS
+        const entity:MovingObject =ObjAdministrator.getAllMovingObjects()[objectId]
+        //entity.type = "boat"
+        drawObject(entity)
+
+      }
           
         // const tile = tiles[objectId as keyof typeof tiles];
         // drawTile({x, y,z},"NW",tile,tile);
-      }
     }
+    
     if(userSelection.selectedTile!==null && userSelection.selectedTile.x===x&& userSelection.selectedTile.y===y && userSelection.selectedTile.z===z)
       userSelection.drawSelectionPart2()
 

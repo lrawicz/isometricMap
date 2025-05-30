@@ -19,7 +19,11 @@ export function universalDraw(entity:MovingObject,flips:boolean=false){
     const orientation:Orientation = entity.orientation;
     entity.spriteSelected = entity.spriteSelected === undefined ? "base" : entity.spriteSelected;
     if (!entity.spriteSelected || !spriteSheetJSON.sprites[entity.spriteSelected]) {
-        console.warn(`Sprite no seleccionado o no definido para la entidad ${entity.id}: ${entity.spriteSelected}`);
+        console.warn(`Sprite no seleccionado o no definido para la entidad 
+            id: ${entity.id}: 
+            type: ${entity.type}: 
+            orientation: ${orientation}
+            spriteSelected: ${entity.spriteSelected}`);
         return;
     }
     const spriteSet = spriteSheetJSON.sprites[entity.spriteSelected];
@@ -45,7 +49,11 @@ export function universalDraw(entity:MovingObject,flips:boolean=false){
         }
 
     if (!sourceFrameConfig) {
-        console.warn(`No se encontró configuración de frame para ${entity.id} con orientación ${orientation} y sprite ${entity.spriteSelected}`);
+        console.warn(`No se encontró configuración de frame 
+                entityId:${entity.id}
+                entityType:${entity.type}
+                orientación: ${orientation} y 
+                sprite ${entity.spriteSelected}`);
         return;
     }
 

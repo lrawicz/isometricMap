@@ -11,11 +11,19 @@ import { sandSpriteSheetJSON } from "../../spritesheetJson/sand";
 import { carbonSpriteSheetJSON } from "../../spritesheetJson/carbon";
 import { woodSpriteSheetJSON } from "../../spritesheetJson/wood";
 import { truckSpriteSheetJSON } from "../../spritesheetJson/truck";
+import { boats01StaticItems } from "../../data/maps/boats01/boats01StaticItems";
+import { boats02StaticItems } from "../../data/maps/boats02/boats02StaticItems";
+import { carbonStaticItems } from "../../data/maps/carbon/carbonStaticItems";
+import { casitaStaticItems } from "../../data/maps/casita/casitaStaticItems";
+import { containersStaticItems } from "../../data/maps/containers/containersStaticItems";
+import { parkingStaticItems } from "../../data/maps/parking/parkingStaticItems";
+import { woodStaticItems } from "../../data/maps/wood/woodStaticItems";
 
 class objectAdministrator{
-    spriteSheetJSON:Record<string,SpriteJSONData> = {}
-    private _totalMovObj:Record<string,MovingObject> = {}
-    private static _instance: objectAdministrator | null = null;
+  private static _instance: objectAdministrator | null = null;
+  spriteSheetJSON:Record<string,SpriteJSONData> = {}
+  totalObj:Record<string,MovingObject> = {}
+  staticObjects:Record<string,any>= {}
     public static get instance(): objectAdministrator {
         if (this._instance === null) {
           this._instance = new objectAdministrator();
@@ -23,7 +31,15 @@ class objectAdministrator{
         return this._instance;
       }
     constructor(){
-
+      this.staticObjects={
+        boats01Map:boats01StaticItems,
+        boats02Map:boats02StaticItems,
+        carbonMap:carbonStaticItems,
+        casitaMap:casitaStaticItems,
+        containersMap:containersStaticItems,
+        parkingMap:parkingStaticItems,
+        woodMap:woodStaticItems,
+      }
     }
     async loadSpriteSheets(): Promise<boolean> {
         this.spriteSheetJSON = { 
@@ -65,7 +81,7 @@ class objectAdministrator{
     async fetch():Promise<null>{
         try{
             let result:any =  await axios.get(`http://localhost:3000/map/${mapAdministrator.indexMap}`)
-            this._totalMovObj = Object
+            this.totalObj = Object
                                     .entries(result.data.boats)
                                     .map((data:[string,any])=>{
                 //const lastPosition = JSON.parse(JSON.stringify(MovObjAdministrator._totalMovObj[data[1].id].position))
@@ -80,16 +96,21 @@ class objectAdministrator{
                 prev[current.id] = current
                 return prev
             },{})
+            
+            Object.entries(this.staticObjects[mapAdministrator.indexMap]).map((data:[string,any])=>{
+              this.totalObj[data[0]] = data[1]
+            })
         }catch(e){
             console.log(e)
         }
+        //this.loadEntitiesAtActiveMap()
         return null
     }
     loadEntitiesAtActiveMap(){
         
         
         const map:map3D = mapAdministrator.getActiveMap_withoutObjects()
-        Object.entries(this._totalMovObj).map((value:[string,MovingObject],index:number)=>{
+        Object.entries(this.totalObj).map((value:[string,MovingObject],index:number)=>{
             const movObj:MovingObject = value[1]
             let z = movObj.floorType==="ground"?groundLevel:
                     movObj.floorType==="water"?getWaterLevel():
@@ -104,7 +125,7 @@ class objectAdministrator{
         mapAdministrator.setActiveMap([...map])
     }
     getAllMovingObjects(){
-        return this._totalMovObj
+        return this.totalObj
     }
 }
 export const ObjAdministrator = objectAdministrator.instance;

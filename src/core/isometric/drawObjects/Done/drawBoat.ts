@@ -68,7 +68,7 @@ function drawPart(entity: MovingObject) {
     const spriteSheetJSON = ObjAdministrator.spriteSheetJSON[entity.type]
     
     if (!spriteSheetJSON?.img) {
-        console.warn(`Entidad ${entity.id} (coche) sin spriteJSON.img`);
+        console.warn(`Entidad ${entity.id} (${entity.type}) sin spriteJSON.img`);
         return;
     }
     const spritesheet = spriteSheetJSON.img;
@@ -76,7 +76,7 @@ function drawPart(entity: MovingObject) {
     const orientation:Orientation = entity.orientation;
     entity.spriteSelected = entity.spriteSelected === undefined ? "base" : entity.spriteSelected;
     if (!entity.spriteSelected || !spriteSheetJSON.sprites[entity.spriteSelected]) {
-        console.warn(`Sprite no seleccionado o no definido para la entidad ${entity.id}: ${entity.spriteSelected}`);
+        console.warn(`Sprite no seleccionado o no definido para la entidad ${entity.id}: ${entity.spriteSelected}. type: ${entity.type}`);
         return;
     }
     const spriteSet = spriteSheetJSON.sprites[entity.spriteSelected];
@@ -102,7 +102,7 @@ function drawPart(entity: MovingObject) {
         }
 
     if (!sourceFrameConfig) {
-        console.warn(`No se encontró configuración de frame para ${entity.id} con orientación ${orientation} y sprite ${entity.spriteSelected}`);
+        console.warn(`No se encontró configuración de frame el tipo ${entity.type} para ${entity.id} con orientación ${orientation} y sprite ${entity.spriteSelected}`);
         return;
     }
 

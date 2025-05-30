@@ -1,5 +1,3 @@
-import { getWaterLevel } from "../../../data/Zlevel";
-import { ObjAdministrator } from "../objectAdministrator";
 import { MovingObject } from "../types";
 import { drawBoat } from "./Done/drawBoat";
 import { drawCar } from "./Done/drawCar";
@@ -35,16 +33,21 @@ export function drawObject(entity:MovingObject){
             drawTruck(entity)
             break;
         case "carbon":
+            drawMaterial(entity)
+            break;
         case "sand":
             drawMaterial(entity)
             break;
         case "wood":
             drawWood(entity)
             break;
-        case "montacarga":
+        case "barrera":
+            break;
+        case "casita":
             break;
         case "grua":
             break;
-
+        case "montacarga":
+            break;
     }
 }
