@@ -99,7 +99,7 @@ async function fetchAndLoadObjects() {
   try {
     await ObjAdministrator.fetch();
     ObjAdministrator.loadEntitiesAtActiveMap();
-    console.log("Objetos cargados/actualizados.");
+    //console.log("Objetos cargados/actualizados.");
   } catch (error) {
     console.error("Error al obtener o cargar objetos:", error);
   }
@@ -114,7 +114,7 @@ async function startObjectPolling() {
     await sleep(OBJECT_POLLING_INTERVAL_MS);
     if (!isPollingObjects) break; // Salir si el sondeo se detuvo durante el sleep
 
-    console.log("Sondeo: Verificando nuevos objetos...");
+    //console.log("Sondeo: Verificando nuevos objetos...");
     await fetchAndLoadObjects();
   }
   console.log("Sondeo de objetos detenido.");
