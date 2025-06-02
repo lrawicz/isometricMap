@@ -1,7 +1,10 @@
-import { isoSize, Orientation } from "./types";
+import { isoSize, Orientation } from "../isometric/types";
+
 
 // -----------------------------------------------------------
 // vector unitario de avance por loseta según el rumbo
+
+
 // -----------------------------------------------------------
 export const DIR_VEC: Record<Orientation, { dx: number; dy: number }> = {
   NE: { dx:  1, dy: -1 },

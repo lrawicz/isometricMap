@@ -1,10 +1,10 @@
 import { Frame } from "../../../../spritesheetJson/interface";
 import { isometricCtx } from "../../../canvas";
-import { isometricToScreen, TILE_HEIGHT_HALF, TILE_WIDTH_HALF } from "../../../tools/isometric_calculation"; // Importar constantes de tile
+import { isometricToScreen, TILE_HEIGHT_HALF, TILE_WIDTH_HALF } from "../../../tools/isometricTools"; // Importar constantes de tile
 import { getScaleToFit } from "../../../tools/math";
 import { MovingObject, Orientation } from "../../types";
 import { scale } from "../../camera"; // Importar scale de la cámara
-import { ObjAdministrator } from "../../objectAdministrator";
+import { ObjAdministrator } from "../../singletons/objectAdministrator";
 
 export function universalDraw(entity:MovingObject,flips:boolean=false){
     // Eliminar hardcoding para pruebas

@@ -2,7 +2,7 @@ import { camera, maxZoom, minZoom, scale, setScale, zoomSpeed } from "./camera";
 
 let lastMouse:{x:number,y:number}={x:0,y:0}
 
-import { mapAdministrator } from "./mapAdministrator";
+import { mapAdministrator } from "./singletons/mapAdministrator";
 import { getFirstZFromMap } from "../tools/firstZ";
 
 let isDragging = false

@@ -1,7 +1,7 @@
 import { isometricCtx } from "../../../canvas";
-import { isometricToScreen } from "../../../tools/isometric_calculation";
+import { isometricToScreen } from "../../../tools/isometricTools";
 import { getScaleToFit } from "../../../tools/math";
-import { ObjAdministrator } from "../../objectAdministrator";
+import { ObjAdministrator } from "../../singletons/objectAdministrator";
 import { tileRealSize } from "../../tileSize";
 import { MovingObject } from "../../types";
 

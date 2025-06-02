@@ -1,8 +1,8 @@
-import { groundLevel, getWaterLevel } from "../../data/Zlevel"
-import { setLogData } from "../menu/menu"
-import { tiles } from "./tileset"
-import { drawSelection_part2 } from "./drawObjects/Done/drawSelection"
-import { isoPosition } from "./types"
+import { groundLevel, getWaterLevel } from "../../../data/Zlevel"
+import { setLogData } from "../../menu/menu"
+import { tiles } from "../tileset"
+import { drawSelection_part2 } from "../drawObjects/Done/drawSelection"
+import { isoPosition } from "../types"
 import { ObjAdministrator } from "./objectAdministrator"
 
 class UserSelection{

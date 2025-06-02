@@ -1,12 +1,12 @@
 import { Frame } from "../../../../spritesheetJson/interface";
 import { isometricCtx } from "../../../canvas";
-import { isometricToScreen, TILE_HEIGHT_HALF, TILE_WIDTH_HALF } from "../../../tools/isometric_calculation"; // Importar constantes de tile
+import { isometricToScreen, TILE_HEIGHT_HALF, TILE_WIDTH_HALF } from "../../../tools/isometricTools"; // Importar constantes de tile
 import { getScaleToFit } from "../../../tools/math";
 // import { tileRealSize } from "../../tileSize"; // No es necesario si usamos TILE_WIDTH_HALF y TILE_HEIGHT_HALF
 import { MovingObject, Orientation } from "../../types";
 import { scale } from "../../camera"; // Importar scale de la cámara
 import { drawSquere } from "./drawSquere";
-import { ObjAdministrator } from "../../objectAdministrator";
+import { ObjAdministrator } from "../../singletons/objectAdministrator";
 
 
 export function drawCar(entity: MovingObject) {

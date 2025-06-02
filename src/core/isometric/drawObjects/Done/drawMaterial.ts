@@ -1,4 +1,4 @@
-import { isometricToScreen } from "../../../tools/isometric_calculation";
+import { isometricToScreen } from "../../../tools/isometricTools";
 import { isoPosition, MovingObject } from "../../types";
 import { drawSquere } from "./drawSquere";
 import { universalDraw } from "./universalDraw";

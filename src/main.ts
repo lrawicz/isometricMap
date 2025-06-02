@@ -1,11 +1,11 @@
 import { isometricCanvas, isometricCtx, logCanvas, logCtx, menuCanvas, menuCtx, resizeAllCanvas } from "./core/canvas";
 import { drawInfo, setLogData } from "./core/menu/menu";
 import { loadTiles } from "./core/isometric/tileset";
-import { drawAll } from "./core/isometric/renderer";
+import { rerender } from "./core/isometric/renderer";
 import { setupCameraControls } from "./core/isometric/events";
-import { mapAdministrator } from "./core/isometric/mapAdministrator";
-import { ObjAdministrator } from "./core/isometric/objectAdministrator";
-import { userSelection } from "./core/isometric/UserSelection";
+import { mapAdministrator } from "./core/isometric/singletons/mapAdministrator";
+import { ObjAdministrator } from "./core/isometric/singletons/objectAdministrator";
+import { userSelection } from "./core/isometric/singletons/UserSelection";
 import { LoaderSystem } from "./core/loader";
 import { setupWaterControls } from "./core/menu/waterControls";
 
@@ -86,7 +86,7 @@ async function loop() {
   isometricCtx.translate(0, 0);
   userSelection.follow()
   drawInfo()
-  drawAll();
+  rerender();
 
   isometricCtx.restore();
   menuCtx.restore();

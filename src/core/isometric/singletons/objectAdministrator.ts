@@ -1,23 +1,25 @@
-import axios from "../../../node_modules/axios/index";
-import { groundLevel, getWaterLevel } from "../../data/Zlevel";
+import axios from "../../../../node_modules/axios/index";
+import { groundLevel, getWaterLevel } from "../../../data/Zlevel";
 import { map3D, mapAdministrator } from "./mapAdministrator";
-import {MovingObject} from "./types"
-import { carSpriteSheetJSON } from "../../spritesheetJson/car";
-import { SpriteJSONData } from "../../spritesheetJson/interface";
-import { boatSpriteSheetJSON } from "../../spritesheetJson/boat";
-import { floorSpriteSheetJSON } from "../../spritesheetJson/floor";
-import { containerSpriteSheetJSON } from "../../spritesheetJson/containers";
-import { sandSpriteSheetJSON } from "../../spritesheetJson/sand";
-import { carbonSpriteSheetJSON } from "../../spritesheetJson/carbon";
-import { woodSpriteSheetJSON } from "../../spritesheetJson/wood";
-import { truckSpriteSheetJSON } from "../../spritesheetJson/truck";
-import { boats01StaticItems } from "../../data/maps/boats01/boats01StaticItems";
-import { boats02StaticItems } from "../../data/maps/boats02/boats02StaticItems";
-import { carbonStaticItems } from "../../data/maps/carbon/carbonStaticItems";
-import { casitaStaticItems } from "../../data/maps/casita/casitaStaticItems";
-import { containersStaticItems } from "../../data/maps/containers/containersStaticItems";
-import { parkingStaticItems } from "../../data/maps/parking/parkingStaticItems";
-import { woodStaticItems } from "../../data/maps/wood/woodStaticItems";
+import {MovingObject} from "../types"
+import { carSpriteSheetJSON } from "../../../spritesheetJson/car";
+import { SpriteJSONData } from "../../../spritesheetJson/interface";
+import { boatSpriteSheetJSON } from "../../../spritesheetJson/boat";
+import { floorSpriteSheetJSON } from "../../../spritesheetJson/floor";
+import { containerSpriteSheetJSON } from "../../../spritesheetJson/containers";
+import { sandSpriteSheetJSON } from "../../../spritesheetJson/sand";
+import { carbonSpriteSheetJSON } from "../../../spritesheetJson/carbon";
+import { woodSpriteSheetJSON } from "../../../spritesheetJson/wood";
+import { truckSpriteSheetJSON } from "../../../spritesheetJson/truck";
+import { boats01StaticItems } from "../../../data/maps/boats01/boats01StaticItems";
+import { boats02StaticItems } from "../../../data/maps/boats02/boats02StaticItems";
+import { carbonStaticItems } from "../../../data/maps/carbon/carbonStaticItems";
+import { casitaStaticItems } from "../../../data/maps/casita/casitaStaticItems";
+import { containersStaticItems } from "../../../data/maps/containers/containersStaticItems";
+import { parkingStaticItems } from "../../../data/maps/parking/parkingStaticItems";
+import { woodStaticItems } from "../../../data/maps/wood/woodStaticItems";
+import { drawObject } from "../drawObjects/drawObject";
+import { isoSort } from "../../tools/isometricTools";
 
 class objectAdministrator{
   private static _instance: objectAdministrator | null = null;
@@ -32,13 +34,13 @@ class objectAdministrator{
       }
     constructor(){
       this.staticObjects={
-        boats01Map:boats01StaticItems,
-        boats02Map:boats02StaticItems,
-        carbonMap:carbonStaticItems,
-        casitaMap:casitaStaticItems,
-        containersMap:containersStaticItems,
-        parkingMap:parkingStaticItems,
-        woodMap:woodStaticItems,
+        boats01:boats01StaticItems,
+        boats02:boats02StaticItems,
+        carbon:carbonStaticItems,
+        casita:casitaStaticItems,
+        containers:containersStaticItems,
+        parking:parkingStaticItems,
+        wood:woodStaticItems,
       }
     }
     async loadSpriteSheets(): Promise<boolean> {
@@ -82,9 +84,8 @@ class objectAdministrator{
         try{
             let result:any =  await axios.get(`http://localhost:3000/map/${mapAdministrator.indexMap}`)
             this.totalObj = Object
-                                    .entries(result.data.boats)
+                                    .entries(result.data.dynamicObjects)
                                     .map((data:[string,any])=>{
-                //const lastPosition = JSON.parse(JSON.stringify(MovObjAdministrator._totalMovObj[data[1].id].position))
                 return {...data[1],
                     //orientation:"NW",
                     position:{x:data[1].position.x+20,y:data[1].position.y},
@@ -104,6 +105,7 @@ class objectAdministrator{
             console.log(e)
         }
         //this.loadEntitiesAtActiveMap()
+        this.totalObj = isoSort(this.totalObj)
         return null
     }
     loadEntitiesAtActiveMap(){
@@ -117,15 +119,19 @@ class objectAdministrator{
                     0
             z++; // Visual layer is one above the ground/water level
             movObj.position.z = z; // Store the calculated Z in the object's position
-            if (map.length>z && map[z].length>movObj.position.y && map[z][movObj.position.y].length> movObj.position.x){
-                map[z][movObj.position.y][movObj.position.x] = movObj.id
-            }
         })
         //console.log(map[waterLevel+1])
         mapAdministrator.setActiveMap([...map])
     }
     getAllMovingObjects(){
         return this.totalObj
+    }
+    drawObjects(){
+        Object.values(this.getAllMovingObjects())
+          .map((item:MovingObject)=>{
+            drawObject(item)
+          })
+      
     }
 }
 export const ObjAdministrator = objectAdministrator.instance;

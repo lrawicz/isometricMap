@@ -6,15 +6,16 @@ import { drawContainer } from "./Done/drawContainer";
 import { drawTile } from "./Done/drawTile";
 import { drawTruck } from "./Done/drawTruck";
 import { drawWood } from "./Done/drawWood";
+import { getWaterLevel } from "../../../data/Zlevel";
 
 export function drawObject(entity:MovingObject){
      if(entity.floorType!==null){
-         //entity.orientation = "NW"
+         //entity.orientation = "SW"
          //entity.spriteSelected = "base"
          //entity.type = "truck"
-         //entity.size.length = 4
+         //entity.size.length = 3
          //entity.size.width = 4
-         //entity.position = {x:38,y:38,z:getWaterLevel()+1}
+         //entity.position = {x:37,y:37,z:getWaterLevel()+1}
      }
     switch(entity.type){
         case "floor":

@@ -1,5 +1,5 @@
 import { camera, scale } from "../isometric/camera";
-import { isoPosition } from "../isometric/types";
+import { isoPosition, MovingObject } from "../isometric/types";
 
 
 // Variables globales (ajusta según sea necesario)
@@ -14,10 +14,6 @@ export const TILE_HEIGHT_HALF: number = unidad_base * Math.sin(Math.PI / 6); // 
 export const TILE_WIDTH_HALF: number = unidad_base * Math.cos(Math.PI / 6); // L * cos(30°) ≈ L * 0.866
 
 /*
-   TILE_DEPTH_HEIGHT = 128;
-   TILE_HEIGHT_HALF = 64;    // 64 * 0.5
-   TILE_WIDTH_HALF = 110.848; // 64 * ~0.866 (aproximadamente)
-
    Nota: En el "isométrico de videojuego" común (dimétrico 2:1), si TILE_HEIGHT_HALF es 32,
    TILE_WIDTH_HALF sería 64. Esto es diferente de la proyección isométrica real.
 */
@@ -105,4 +101,24 @@ export function screenToIsometric(screenPos: ScreenPosition, maxZ: number): Isom
   return possiblePositions
   // Ordenar por Z descendente (los tiles más altos primero, ya que suelen estar visualmente encima)
   return possiblePositions.sort((a, b) => b.z - a.z);
+}
+export function isoSort(entities:Record<string,MovingObject>):Record<string,MovingObject>{
+  return Object.values(entities).sort((a:MovingObject,b:MovingObject)=>{
+    // Comparar por Z
+  if (a.position.z !== b.position.z) {
+    return a.position.z - b.position.z; // Orden ascendente de Z
+  }
+  
+  // Si Z es igual, comparar por Y
+  if (a.position.y !== b.position.y) {
+    return a.position.y - b.position.y; // Orden ascendente de Y
+  }
+  
+  // Si Y también es igual, comparar por X
+  return a.position.x - b.position.x; // Orden ascendente de X
+  }).reduce((prev:Record<string,MovingObject>,current:MovingObject)=>{
+  // convert to dict
+  prev[current.id] = current
+  return prev
+  },{})
 }
