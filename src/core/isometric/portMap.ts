@@ -29,7 +29,31 @@ class PortMap {
       id: 'region-carbon',
       mapId: 'carbonMap',
       points: '208,430 290,385 525,520 435,570',
-      title: 'Contenedores'
+      title: 'Carbón'
+    },
+    {
+      id: 'region-boats01',
+      mapId: 'boats01Map',
+      points: '625,460 395,590 545,680 785,550',
+      title: 'Botes 1'
+    },
+    {
+      id: 'region-boats02',
+      mapId: 'boats02Map',
+      points: '785,550 545,680 690,760 920,623',
+      title: 'Botes 2'
+    },
+    {
+      id: 'region-wood',
+      mapId: 'woodMap',
+      points: '800,235 900,180 1015,238 910,295',
+      title: 'Madera'
+    },
+    {
+      id: 'region-house',
+      mapId: 'casitaMap',
+      points: '860,65 920,15 980,50 920,100',
+      title: 'Casita'
     },
   ];
 
