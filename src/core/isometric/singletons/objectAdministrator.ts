@@ -85,15 +85,8 @@ class objectAdministrator{
             let result:any =  await axios.get(`http://localhost:3000/map/${mapAdministrator.indexMap}`)
             this.totalObj = Object
                                     .entries(result.data.dynamicObjects)
-                                    .map((data:[string,any])=>{
-                return {...data[1],
-                    //orientation:"NW",
-                    position:{x:data[1].position.x+20,y:data[1].position.y},
-                    spriteJSON:this.spriteSheetJSON[data[1].type],
-                    spriteSelected:"base"
-                    //lastPosition,
-                }
-            }).reduce((prev:Record<string,MovingObject>,current:MovingObject)=>{
+                                    .map((data:[string,any])=>data[1])
+                                    .reduce((prev:Record<string,MovingObject>,current:MovingObject)=>{
                 prev[current.id] = current
                 return prev
             },{})
