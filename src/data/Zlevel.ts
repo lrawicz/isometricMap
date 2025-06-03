@@ -8,7 +8,7 @@ let _waterLevel: number = 2;
 const callbacks: (() => void)[] = [];
 
 export const minWaterLevel: number = 0;
-export const maxWaterLevel: number = 5;
+export const maxWaterLevel: number = maxZLevel;
 
 export function registerWaterLevelCallback(callback: () => void): void {
     callbacks.push(callback);

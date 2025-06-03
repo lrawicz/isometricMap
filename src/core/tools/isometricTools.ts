@@ -102,8 +102,8 @@ export function screenToIsometric(screenPos: ScreenPosition, maxZ: number): Isom
   // Ordenar por Z descendente (los tiles más altos primero, ya que suelen estar visualmente encima)
   return possiblePositions.sort((a, b) => b.z - a.z);
 }
-export function isoSort(entities:Record<string,MovingObject>):Record<string,MovingObject>{
-  return Object.values(entities).sort((a:MovingObject,b:MovingObject)=>{
+export function isoSort(entities:Record<string,MovingObject>,reverse:boolean=false):Record<string,MovingObject>{
+  let result = Object.values(entities).sort((a:MovingObject,b:MovingObject)=>{
     // Comparar por Z
   if (a.position.z !== b.position.z) {
     return a.position.z - b.position.z; // Orden ascendente de Z
@@ -116,7 +116,11 @@ export function isoSort(entities:Record<string,MovingObject>):Record<string,Movi
   
   // Si Y también es igual, comparar por X
   return a.position.x - b.position.x; // Orden ascendente de X
-  }).reduce((prev:Record<string,MovingObject>,current:MovingObject)=>{
+  })
+  if(reverse) {
+    result =  result.reverse()
+  }
+  return result.reduce((prev:Record<string,MovingObject>,current:MovingObject)=>{
   // convert to dict
   prev[current.id] = current
   return prev
