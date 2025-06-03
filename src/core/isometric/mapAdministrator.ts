@@ -127,5 +127,16 @@ class MapAdministrator {
 
         this.activeMap = this.allMaps[this.indexMap];
     }
+
+    setMap(mapId: string) {
+        if (this.allMaps[mapId]) {
+            this.indexMap = mapId;
+            this.activeMap = this.allMaps[this.indexMap];
+            return this.activeMap;
+        } else {
+            console.error(`Mapa no encontrado: ${mapId}`);
+            return this.activeMap;
+        }
+    }
 }
 export const mapAdministrator = MapAdministrator.instance;

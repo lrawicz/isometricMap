@@ -8,6 +8,7 @@ import { ObjAdministrator } from "./core/isometric/objectAdministrator";
 import { userSelection } from "./core/isometric/UserSelection";
 import { LoaderSystem } from "./core/loader";
 import { setupWaterControls } from "./core/menu/waterControls";
+import PortMap from "./core/isometric/portMap";
 
 const FramesPerSecond = 24
 
@@ -35,6 +36,7 @@ async function start() {
       document.getElementById('water-controls')!.style.display = 'block';
     }, 800);
 
+    const portMap = new PortMap();
   } catch (error) {
     console.error("Error de inicialización:", error);
     LoaderSystem.update(
