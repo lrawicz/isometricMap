@@ -1,4 +1,4 @@
-import { mapAdministrator } from "./mapAdministrator";
+import { mapAdministrator } from "./singletons/mapAdministrator";
 
 interface MapRegion {
   id: string;
@@ -21,37 +21,37 @@ class PortMap {
   private regions: MapRegion[] = [
     {
       id: 'region-containers',
-      mapId: 'containersMap',
+      mapId: 'containers',
       points: '670,235 737,197 910,295 845,340',
       title: 'Contenedores'
     },
     {
       id: 'region-carbon',
-      mapId: 'carbonMap',
+      mapId: 'carbon',
       points: '208,430 290,385 525,520 435,570',
       title: 'Carbón'
     },
     {
       id: 'region-boats01',
-      mapId: 'boats01Map',
+      mapId: 'boats01',
       points: '625,460 395,590 545,680 785,550',
       title: 'Botes 1'
     },
     {
       id: 'region-boats02',
-      mapId: 'boats02Map',
+      mapId: 'boats02',
       points: '785,550 545,680 690,760 920,623',
       title: 'Botes 2'
     },
     {
       id: 'region-wood',
-      mapId: 'woodMap',
+      mapId: 'wood',
       points: '800,235 900,180 1015,238 910,295',
       title: 'Madera'
     },
     {
       id: 'region-house',
-      mapId: 'casitaMap',
+      mapId: 'casita',
       points: '860,65 920,15 980,50 920,100',
       title: 'Casita'
     },

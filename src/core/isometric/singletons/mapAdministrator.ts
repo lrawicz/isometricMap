@@ -1,6 +1,8 @@
-import { all2DMaps } from "../../data/maps/allmaps"
-import { groundLevel, maxZLevel, getWaterLevel, registerWaterLevelCallback } from "../../data/Zlevel"
+import { all2DMaps } from "../../../data/maps/allmaps"
+import { groundLevel, maxZLevel, getWaterLevel, registerWaterLevelCallback } from "../../../data/Zlevel"
+import { drawObject } from "../drawObjects/drawObject"
 import { ObjAdministrator } from "./objectAdministrator"
+import { MovingObject } from "../types"
 import { userSelection } from "./UserSelection"
 
 export type map2D = (null | string)[][]
@@ -10,7 +12,6 @@ class MapAdministrator {
     private static _instance: MapAdministrator | null = null;
 
     allMaps: Record<string, map3D> = {}
-    allMaps_withoutObjects: Record<string, map3D> = {}
     activeMap: map3D = []
     indexMap: string = ""
     public static get instance(): MapAdministrator {
@@ -30,10 +31,9 @@ class MapAdministrator {
         const all2DMapsKeys = Object.keys(all2DMaps)
 
         Object.entries(all2DMaps).forEach(([mapKey, map2D]) => {
-            this.allMaps_withoutObjects[mapKey] = this.generateMapWithZ([...map2D]);
+            this.allMaps[mapKey] = this.generateMapWithZ([...map2D]);
         });
 
-        this.allMaps = JSON.parse(JSON.stringify(this.allMaps_withoutObjects))
         this.indexMap = all2DMapsKeys[0]
         this.activeMap = this.allMaps[this.indexMap]
     }
@@ -41,7 +41,7 @@ class MapAdministrator {
         return this.allMaps[this.indexMap]
     }
     getActiveMap_withoutObjects() {
-        return JSON.parse(JSON.stringify(this.allMaps_withoutObjects[this.indexMap]))
+        return JSON.parse(JSON.stringify(this.allMaps[this.indexMap]))
     }
     changeMap() {
         const all2DMapsKeys = Object.keys(all2DMaps)
@@ -91,9 +91,9 @@ class MapAdministrator {
     public updateWaterLevels(): void {
         const currentWaterLevel = getWaterLevel();
 
-        Object.keys(this.allMaps_withoutObjects).forEach(mapKey => {
-            const baseMap = this.allMaps_withoutObjects[mapKey][0];
-            const map3D = this.allMaps_withoutObjects[mapKey];
+        Object.keys(this.allMaps).forEach(mapKey => {
+            const baseMap = this.allMaps[mapKey][0];
+            const map3D = this.allMaps[mapKey];
 
             for (let z = 0; z <= maxZLevel; z++) {
                 let waterTilesAdded = 0;
@@ -127,7 +127,34 @@ class MapAdministrator {
 
         this.activeMap = this.allMaps[this.indexMap];
     }
-
+    drawActiveMap(){
+      // Draw MAP
+      for (let z = 0; z < this.getActiveMap().length; z++) {
+      for (let y = 0; y < this.getActiveMap()[0].length; y++) {
+      for (let x = 0; x < this.getActiveMap()[0][0].length; x++) {
+        if(userSelection.selectedTile!==null && userSelection.selectedTile.x===x&& userSelection.selectedTile.y===y && userSelection.selectedTile.z===z)
+            userSelection.drawSelectionPart1()
+          const objectId:string|null = this.getActiveMap()[z][y][x]
+          if(objectId !== null){
+            const [type,spriteSelected] = objectId.split("-")
+            if(type==="floor"){
+            //WATER OR GROUND
+              const entity:MovingObject ={
+                floorType:null,
+                type:"floor",
+                size:{width:1,length:1},
+                id:JSON.stringify({type:"floor",x,y,z}),
+                lastPosition:{x,y,z},
+                position:{x,y,z},
+                orientation:"SW",
+                info:null,
+                spriteSelected:spriteSelected,
+              }
+              drawObject(entity);
+            }
+        }
+        }}}
+    }
     setMap(mapId: string) {
         if (this.allMaps[mapId]) {
             this.indexMap = mapId;

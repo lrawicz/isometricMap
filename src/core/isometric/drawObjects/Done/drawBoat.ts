@@ -1,14 +1,18 @@
 import { Frame } from "../../../../spritesheetJson/interface";
 import { isometricCtx } from "../../../canvas";
-import { isometricToScreen, TILE_HEIGHT_HALF, TILE_WIDTH_HALF } from "../../../tools/isometric_calculation"; // Importar constantes de tile
+import { isometricToScreen, TILE_HEIGHT_HALF, TILE_WIDTH_HALF } from "../../../tools/isometricTools"; // Importar constantes de tile
 import { getScaleToFit } from "../../../tools/math";
-import { MovingObject, Orientation } from "../../types";
+import { isoPosition, MovingObject, Orientation } from "../../types";
 import { scale } from "../../camera"; // Importar scale de la cámara
-import { ObjAdministrator } from "../../objectAdministrator";
+import { ObjAdministrator } from "../../singletons/objectAdministrator";
 
 export function drawBoat(entity: MovingObject) {
     let length =entity.size.length
-    let savePosition = JSON.parse(JSON.stringify(entity.position))
+    let savePosition:isoPosition = {
+        x:entity.position.x,
+        y:entity.position.y,
+        z:entity.position.z
+    }
     const difPosition:Record<string,{x:number,y:number}>={
         NW:{x:-1,y:0},
         NE:{x:0,y:-1},
@@ -60,7 +64,9 @@ export function drawBoat(entity: MovingObject) {
         drawPart(entity)    
 
     }
-    entity.position = JSON.parse(JSON.stringify(savePosition))
+    entity.position.x = savePosition.x
+    entity.position.y = savePosition.y
+    entity.position.z = savePosition.z
 }
 
 function drawPart(entity: MovingObject) {
@@ -68,7 +74,7 @@ function drawPart(entity: MovingObject) {
     const spriteSheetJSON = ObjAdministrator.spriteSheetJSON[entity.type]
     
     if (!spriteSheetJSON?.img) {
-        console.warn(`Entidad ${entity.id} (coche) sin spriteJSON.img`);
+        console.warn(`Entidad ${entity.id} (${entity.type}) sin spriteJSON.img`);
         return;
     }
     const spritesheet = spriteSheetJSON.img;
@@ -76,7 +82,7 @@ function drawPart(entity: MovingObject) {
     const orientation:Orientation = entity.orientation;
     entity.spriteSelected = entity.spriteSelected === undefined ? "base" : entity.spriteSelected;
     if (!entity.spriteSelected || !spriteSheetJSON.sprites[entity.spriteSelected]) {
-        console.warn(`Sprite no seleccionado o no definido para la entidad ${entity.id}: ${entity.spriteSelected}`);
+        console.warn(`Sprite no seleccionado o no definido para la entidad ${entity.id}: ${entity.spriteSelected}. type: ${entity.type}`);
         return;
     }
     const spriteSet = spriteSheetJSON.sprites[entity.spriteSelected];
@@ -102,7 +108,7 @@ function drawPart(entity: MovingObject) {
         }
 
     if (!sourceFrameConfig) {
-        console.warn(`No se encontró configuración de frame para ${entity.id} con orientación ${orientation} y sprite ${entity.spriteSelected}`);
+        console.warn(`No se encontró configuración de frame el tipo ${entity.type} para ${entity.id} con orientación ${orientation} y sprite ${entity.spriteSelected}`);
         return;
     }
 

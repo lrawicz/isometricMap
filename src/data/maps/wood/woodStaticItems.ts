@@ -1,14 +1,15 @@
 import { MovingObject } from "../../../core/isometric/types"
 
-export const woodStaticItems:MovingObject[]= [
+export const woodStaticItems:Record<string,MovingObject>= 
     {
-        floorType:"ground",
-        id:"asd",
-        orientation:"SW",
-        size:{length:1,width:1,height:1},
-        type:"boat",
-        position:{x:0,y:0,z:0},
-        info:{},
-        spriteSelected:"base"
+        "static-wood":{
+            floorType:"ground",
+            id:"static-wood",
+            orientation:"NW",
+            size:{length:3,width:3,height:1},
+            type:"wood",
+            position:{x:5,y:5,z:0},
+            info:{},
+            spriteSelected:"cube"
+        }
     }
-]

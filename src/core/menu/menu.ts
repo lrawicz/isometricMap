@@ -1,7 +1,7 @@
 import { getWaterLevel } from "../../data/Zlevel";
 import { camera, maxZoom, minZoom, scale } from "../isometric/camera";
 import { menuCtx, logCtx } from "../canvas";
-import { mapAdministrator } from "../isometric/mapAdministrator";
+import { mapAdministrator } from "../isometric/singletons/mapAdministrator";
 
 let messagesCamera: string[] = ["Hello World"]
 let messagesObject: string[] = ["Hello World"]

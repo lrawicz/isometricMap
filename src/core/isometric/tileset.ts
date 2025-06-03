@@ -1,5 +1,5 @@
 import { LoaderSystem } from "../loader";
-import { ObjAdministrator } from "./objectAdministrator";
+import { ObjAdministrator } from "./singletons/objectAdministrator";
 
 export function calcHypotenuse(width: number, height: number) {
   return Math.sqrt(width * width + height * height)

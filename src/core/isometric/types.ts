@@ -17,12 +17,11 @@ export interface isoSize {
 }
 
 export interface MovingObject{
-    redimension?:isoSize
     position:isoPosition
     lastPosition?:isoPosition
     id:string,
     size:isoSize,
-    type:"sand"|"floor"|"boat"|"car"|"montacarga"|"grua"|"carbon"|"container"|"truck"|"wood"
+    type:"sand"|"floor"|"boat"|"car"|"montacarga"|"grua"|"carbon"|"container"|"truck"|"wood"|"barrera"|"casita"
     floorType:"ground"|"water"|null
     orientation:Orientation
     info?:Record<string,any>|null

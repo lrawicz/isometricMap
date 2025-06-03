@@ -1,10 +1,10 @@
 import { Frame } from "../../../../spritesheetJson/interface";
 import { isometricCtx } from "../../../canvas";
-import { isometricToScreen, TILE_HEIGHT_HALF, TILE_WIDTH_HALF } from "../../../tools/isometric_calculation"; // Importar constantes de tile
+import { isometricToScreen, TILE_HEIGHT_HALF, TILE_WIDTH_HALF } from "../../../tools/isometricTools"; // Importar constantes de tile
 import { getScaleToFit } from "../../../tools/math";
 import { MovingObject, Orientation } from "../../types";
 import { scale } from "../../camera"; // Importar scale de la cámara
-import { ObjAdministrator } from "../../objectAdministrator";
+import { ObjAdministrator } from "../../singletons/objectAdministrator";
 
 export function universalDraw(entity:MovingObject,flips:boolean=false){
     // Eliminar hardcoding para pruebas
@@ -19,7 +19,11 @@ export function universalDraw(entity:MovingObject,flips:boolean=false){
     const orientation:Orientation = entity.orientation;
     entity.spriteSelected = entity.spriteSelected === undefined ? "base" : entity.spriteSelected;
     if (!entity.spriteSelected || !spriteSheetJSON.sprites[entity.spriteSelected]) {
-        console.warn(`Sprite no seleccionado o no definido para la entidad ${entity.id}: ${entity.spriteSelected}`);
+        console.warn(`Sprite no seleccionado o no definido para la entidad 
+            id: ${entity.id}: 
+            type: ${entity.type}: 
+            orientation: ${orientation}
+            spriteSelected: ${entity.spriteSelected}`);
         return;
     }
     const spriteSet = spriteSheetJSON.sprites[entity.spriteSelected];
@@ -45,7 +49,11 @@ export function universalDraw(entity:MovingObject,flips:boolean=false){
         }
 
     if (!sourceFrameConfig) {
-        console.warn(`No se encontró configuración de frame para ${entity.id} con orientación ${orientation} y sprite ${entity.spriteSelected}`);
+        console.warn(`No se encontró configuración de frame 
+                entityId:${entity.id}
+                entityType:${entity.type}
+                orientación: ${orientation} y 
+                sprite ${entity.spriteSelected}`);
         return;
     }
 

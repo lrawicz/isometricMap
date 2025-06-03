@@ -8,10 +8,10 @@ import { woodMap } from "./wood/woodMap"
 
 
 export const all2DMaps = {
-    boats01Map:boats01Map,
-    boats02Map:boats02Map,
-    carbonMap:carbonMap,
-    casitaMap:casitaMap,
-    containersMap:containersMap,
-    woodMap:woodMap,
+    boats01:boats01Map,
+    boats02:boats02Map,
+    carbon:carbonMap,
+    casita:casitaMap,
+    containers:containersMap,
+    wood:woodMap,
 }

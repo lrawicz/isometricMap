@@ -1,5 +1,3 @@
-import { getWaterLevel } from "../../../data/Zlevel";
-import { ObjAdministrator } from "../objectAdministrator";
 import { MovingObject } from "../types";
 import { drawBoat } from "./Done/drawBoat";
 import { drawCar } from "./Done/drawCar";
@@ -8,16 +6,17 @@ import { drawContainer } from "./Done/drawContainer";
 import { drawTile } from "./Done/drawTile";
 import { drawTruck } from "./Done/drawTruck";
 import { drawWood } from "./Done/drawWood";
+import { getWaterLevel } from "../../../data/Zlevel";
 
 export function drawObject(entity:MovingObject){
-    //  if(entity.floorType!==null){
-    //      entity.orientation = "NW"
-    //      entity.spriteSelected = "base"
-    //      entity.type = "wood"
-    //      entity.size.length = 4
-    //      entity.size.width = 1
-    //      entity.position = {x:38,y:38,z:getWaterLevel()+1}
-    //  }
+     if(entity.floorType!==null){
+         //entity.orientation = "SW"
+         //entity.spriteSelected = "base"
+         //entity.type = "truck"
+         //entity.size.length = 3
+         //entity.size.width = 4
+         //entity.position = {x:37,y:37,z:getWaterLevel()+1}
+     }
     switch(entity.type){
         case "floor":
             drawTile(entity)
@@ -35,16 +34,21 @@ export function drawObject(entity:MovingObject){
             drawTruck(entity)
             break;
         case "carbon":
+            drawMaterial(entity)
+            break;
         case "sand":
             drawMaterial(entity)
             break;
         case "wood":
             drawWood(entity)
             break;
-        case "montacarga":
+        case "barrera":
+            break;
+        case "casita":
             break;
         case "grua":
             break;
-
+        case "montacarga":
+            break;
     }
 }
