@@ -36,15 +36,16 @@ export function drawTruck(entity: MovingObject) {
     if(["NW","NE"].includes(entity.orientation)){
         //head 
         entity.spriteSelected="head"
-        entity.position.x = savePosition.x + difPosition[entity.orientation].x*(length-1)
-        entity.position.y = savePosition.y+ difPosition[entity.orientation].y*(length-1)
+        entity.position.x = savePosition.x
+        entity.position.y = savePosition.y
         universalDraw(entity)    
 
         //body 
         entity.spriteSelected = "bodyFull"
-        for (let index = length-1; index > 0; index--) {
-            entity.position.x = savePosition.x+ difPosition[entity.orientation].x*(index-1) 
-            entity.position.y = savePosition.y+ difPosition[entity.orientation].y*(index-1)
+        let tmp = entity.orientation.includes("E")? "SW":"SE"
+        for (let index = 1; index <length; index++) {
+            entity.position.x = savePosition.x+ difPosition[tmp].x*(index) 
+            entity.position.y = savePosition.y+ difPosition[tmp].y*(index)
             universalDraw(entity)    
         }
 
