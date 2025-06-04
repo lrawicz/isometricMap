@@ -4,7 +4,7 @@ export const floorSpriteSheetJSON:SpriteJSONData = {
     spriteSheetSrc:"images/tiles/floor.png",
     sprites:{
         lineaSurEste:{
-            NW:[{
+            SE:[{
                 startX:0,
                 startY:0,
                 width: 128,
@@ -14,7 +14,7 @@ export const floorSpriteSheetJSON:SpriteJSONData = {
             }],
         },
         lineaNorOeste:{
-            NW:[{
+            SE:[{
                 startX:0,
                 startY:128,
                 width: 128,
@@ -24,7 +24,7 @@ export const floorSpriteSheetJSON:SpriteJSONData = {
             }],
         },
         doblePunteado:{
-            NW:[{
+            SE:[{
                 startX:0,
                 startY:128*2,
                 width: 128,
@@ -34,7 +34,7 @@ export const floorSpriteSheetJSON:SpriteJSONData = {
             }],
         },
         concrete:{
-            NW:[{
+            SE:[{
                 startX:0,
                 startY:128*3,
                 width: 128,
@@ -44,7 +44,7 @@ export const floorSpriteSheetJSON:SpriteJSONData = {
             }],
         },
         water:{
-            NW:[{
+            SE:[{
                 startX:0,
                 startY:128*4,
                 width: 128,
@@ -54,7 +54,7 @@ export const floorSpriteSheetJSON:SpriteJSONData = {
             }],
         },
         ground:{
-            NW:[{
+            SE:[{
                 startX:0,
                 startY:128*7,
                 width: 128,
@@ -64,7 +64,7 @@ export const floorSpriteSheetJSON:SpriteJSONData = {
             }],
         },
         grass:{
-            NW:[{
+            SE:[{
                 startX:0,
                 startY:128*9,
                 width: 128,

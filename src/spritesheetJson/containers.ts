@@ -5,7 +5,7 @@ export const containerSpriteSheetJSON:SpriteJSONData = {
     //img:undefined, definido a futuro
     sprites:{
         long3:{
-            NW:[{
+            SE:[{
                 startX:128*0,
                 startY:128*0,
                 width: 128,
@@ -15,7 +15,7 @@ export const containerSpriteSheetJSON:SpriteJSONData = {
             }],
         },
         long1:{
-            NW:[{
+            SE:[{
                 startX:128*1,
                 startY:128*0,
                 width: 128,
@@ -25,7 +25,7 @@ export const containerSpriteSheetJSON:SpriteJSONData = {
             }],
         },
         short3:{
-            NW:[{
+            SE:[{
                 startX:128*0,
                 startY:128*1,
                 width: 128,
@@ -35,7 +35,7 @@ export const containerSpriteSheetJSON:SpriteJSONData = {
             }],
         },
         short1:{
-            NW:[{
+            SE:[{
                 startX:128*1,
                 startY:128*1,
                 width: 128,

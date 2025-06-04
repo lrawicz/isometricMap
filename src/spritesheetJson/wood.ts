@@ -4,7 +4,7 @@ export const woodSpriteSheetJSON:SpriteJSONData = {
     spriteSheetSrc:"images/objects/spritesheet/wood.png",
     sprites:{
         cube:{
-            NW:[{
+            SE:[{
                 startX:128*0,
                 startY:128*0,
                 width: 128,

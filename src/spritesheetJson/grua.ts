@@ -4,7 +4,7 @@ export const gruaSpriteSheetJSON:SpriteJSONData = {
     spriteSheetSrc:"images/objects/spritesheet/montacargas.png",
     sprites:{
         base:{
-            NW:[{
+            SE:[{
                 startX:0,
                 startY:0,
                 originalSize:{

@@ -4,7 +4,7 @@ export const carbonSpriteSheetJSON:SpriteJSONData = {
     spriteSheetSrc:"images/objects/spritesheet/carbon.png",
     sprites:{
         cube:{
-            NW:[{
+            SE:[{
                 startX:128*0,
                 startY:128*0,
                 width: 128,
@@ -14,7 +14,7 @@ export const carbonSpriteSheetJSON:SpriteJSONData = {
             }],
         },
         rampa:{
-            NW:[{
+            SE:[{
                 startX:128*0,
                 startY:128*1,
                 width: 128,
@@ -24,7 +24,7 @@ export const carbonSpriteSheetJSON:SpriteJSONData = {
             }],
         },
         esquina:{
-            NW:[{
+            SE:[{
                 startX:128*0,
                 startY:128*2,
                 width: 128,

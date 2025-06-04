@@ -21,7 +21,7 @@ export function drawTile(
   }
 
   
-  let spriteInfo = spriteSheetJSON.sprites[entity.spriteSelected].NW[0]
+  let spriteInfo = spriteSheetJSON.sprites[entity.spriteSelected].SE[0]
   const ox = spriteInfo.startX
   const oy = spriteInfo.startY
   const oW = spriteInfo.width

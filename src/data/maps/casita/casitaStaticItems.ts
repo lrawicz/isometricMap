@@ -5,7 +5,7 @@ export const casitaStaticItems:Record<string,MovingObject>=
         "static-wood":{
             floorType:"ground",
             id:"static-wood",
-            orientation:"NW",
+            orientation:"SE",
             size:{length:3,width:3,height:1},
             type:"wood",
             position:{x:5,y:5,z:0},
