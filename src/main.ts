@@ -72,31 +72,20 @@ async function loop() {
 
 
   isometricCtx.fillStyle = "#555555";
-  // menuCtx.fillStyle = "#555555";
-  // logCtx.fillStyle = "#555555";
-  
 
 
   isometricCtx.fillRect(0, 0, isometricCanvas.width * 2, isometricCanvas.height * 2);
-  // menuCtx.fillRect(0, 0, menuCanvas.width, menuCanvas.height);
-  // logCtx.fillRect(0, 0, logCanvas.width, logCanvas.height);
 
-  isometricCtx.save();
-  menuCtx.save();
-  logCtx.save();
-
-  isometricCtx.translate(0, 0);
   userSelection.follow()
   drawInfo()
   rerender();
 
-  isometricCtx.restore();
-  menuCtx.restore();
-  logCtx.restore();
   //menu
   setLogData(userSelection.selectedTile)
   //await sleep(Math.floor( 1000 / FramesPerSecond))   //<--  comentar esta linea
-  requestAnimationFrame(loop);
+  setTimeout(() => {
+    requestAnimationFrame(loop);
+  }, 1000 / FramesPerSecond);
 }
 
 // Función para obtener y cargar objetos una vez
