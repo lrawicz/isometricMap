@@ -3,12 +3,12 @@ import { MovingObject } from "../../../core/isometric/types"
 export const boats01StaticItems:Record<string,MovingObject>= 
     {
         "static-wood":{
-            floorType:"water",
+            floorType:"ground",
             id:"static-wood",
-            orientation:"NE",
-            size:{length:3,width:1,height:1},
-            type:"boat",
-            position:{x:37,y:37,z:0},
+            orientation:"SE",
+            size:{length:3,width:3,height:1},
+            type:"wood",
+            position:{x:2,y:2,z:0},
             info:{},
             spriteSelected:"cube"
         }
