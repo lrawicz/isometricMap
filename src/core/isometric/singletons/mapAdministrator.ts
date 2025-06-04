@@ -130,19 +130,19 @@ class MapAdministrator {
     }
     drawActiveMap(){
         const visibleRange = getVisibleIsometricRange()
-      // Draw MAP
-      for (let z = Math.max(visibleRange.minZ,0); z < Math.min(visibleRange.maxZ,this.getActiveMap().length-1); z++) {
-      for (let y = Math.max(visibleRange.minY,0); y < Math.min(visibleRange.maxY,this.getActiveMap()[z].length-1); y++) {
-      for (let x = Math.max(visibleRange.minX,0); x < Math.min(visibleRange.maxX,this.getActiveMap()[z][x].length-1); x++) {
+        // Draw MAP
+        for (let z = visibleRange.minZ; z < visibleRange.maxZ; z++) {
+        for (let y = visibleRange.minY; y < visibleRange.maxY; y++) {
+        for (let x = visibleRange.minX; x < visibleRange.maxX; x++) {
         if(userSelection.selectedTile!==null && userSelection.selectedTile.x===x&& userSelection.selectedTile.y===y && userSelection.selectedTile.z===z)
             userSelection.drawSelectionPart1()
-          const objectId:string|null = this.getActiveMap()[z][y][x]
-          if(!objectId)continue
-          if(objectId !== null){
+            const objectId:string|null = this.getActiveMap()[z][y][x]
+            if(!objectId)continue
+            if(objectId !== null){
             const [type,spriteSelected] = objectId.split("-")
             if(type==="floor"){
             //WATER OR GROUND
-              const entity:MovingObject ={
+                const entity:MovingObject ={
                 floorType:null,
                 type:"floor",
                 size:{width:1,length:1},
@@ -152,8 +152,8 @@ class MapAdministrator {
                 orientation:"SW",
                 info:null,
                 spriteSelected:spriteSelected,
-              }
-              drawObject(entity);
+                }
+                drawObject(entity);
             }
         }
         }}}

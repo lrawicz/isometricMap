@@ -1,6 +1,7 @@
 import { maxZLevel } from "../../data/Zlevel";
 import { isometricCanvas } from "../canvas";
 import { camera, scale } from "../isometric/camera";
+import { mapAdministrator } from "../isometric/singletons/mapAdministrator";
 import { isoPosition, MovingObject } from "../isometric/types";
 
 
@@ -179,11 +180,11 @@ export function getVisibleIsometricRange(): {
   const padding = 5; // Example padding in tiles - adjust as needed
 
   return {
-      minX: minIsoX - padding,
-      maxX: maxIsoX + padding,
-      minY: minIsoY - padding,
-      maxY: maxIsoY + padding,
+      minX: Math.max(minIsoX - padding,0),
+      maxX: Math.min(maxIsoX + padding,mapAdministrator.getActiveMap()[0][0].length-1),
+      minY: Math.max(minIsoY - padding,0),
+      maxY: Math.min(maxIsoY + padding,mapAdministrator.getActiveMap()[0].length-1),
       minZ: 0, // Visible Z range is always the full map Z range
-      maxZ: maxZLevel
+      maxZ: Math.min(maxZLevel,mapAdministrator.getActiveMap().length-1)
   };
 }
