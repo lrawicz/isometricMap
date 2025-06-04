@@ -9,7 +9,6 @@ import { isoSort, screenToIsometric } from "./isometricTools";
 
 function checkSelectionForObjects(screen:{x:number,y:number}){
     const possiblesIso:isoPosition[] = screenToIsometric(screen,maxZLevel)
-    console.log(possiblesIso[getWaterLevel()])
     let foundObjects: MovingObject[] = [];
 
     for (const entity of Object.values(ObjAdministrator.totalObj)) {
@@ -21,16 +20,16 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
 
         switch (entity.orientation) {
             case "NW": 
-                min_iso_x = entity.position.x -(entity.size.length - 1);
-                max_iso_x = entity.position.x;
-                min_iso_y = entity.position.y -( entity.size.width - 1);
-                max_iso_y = entity.position.y ;
+                min_iso_x = entity.position.x ;
+                max_iso_x = entity.position.x +(entity.size.length - 1);
+                min_iso_y = entity.position.y ;
+                max_iso_y = entity.position.y +( entity.size.width - 1);
                 break;
             case "NE": 
-                min_iso_x= entity.position.x - (entity.size.width - 1)
-                max_iso_x = entity.position.x 
-                min_iso_y = entity.position.y- (entity.size.length - 1);
-                max_iso_y = entity.position.y
+                min_iso_x= entity.position.x 
+                max_iso_x = entity.position.x+ (entity.size.width - 1) 
+                min_iso_y = entity.position.y
+                max_iso_y = entity.position.y+ (entity.size.length - 1);
                 break;
             case "SE": 
                 min_iso_x = entity.position.x ;
@@ -55,15 +54,8 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
             if (checkLevel >= obj_base_z && checkLevel <= obj_top_z) {
                 const clicked_tile_at_checkLevel = possiblesIso[checkLevel];
                 if (!clicked_tile_at_checkLevel) continue;
-                console.log(clicked_tile_at_checkLevel)
                 const click_x = clicked_tile_at_checkLevel.x;
                 const click_y = clicked_tile_at_checkLevel.y;
-
-                // Comprobar si el clic (proyectado a checkLevel) está dentro de la huella XY del objeto
-                // console.log("min_iso_x, click_x,max_iso_x")
-                // console.log(min_iso_x, click_y,max_iso_x)
-                // console.log("min_iso_y, click_y,max_iso_y")
-                // console.log(min_iso_y, click_y,max_iso_y)
                 if (
                     click_x >= min_iso_x && click_x <= max_iso_x &&
                     click_y >= min_iso_y && click_y <= max_iso_y
