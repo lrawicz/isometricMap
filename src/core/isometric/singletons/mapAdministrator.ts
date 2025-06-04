@@ -4,6 +4,7 @@ import { drawObject } from "../drawObjects/drawObject"
 import { ObjAdministrator } from "./objectAdministrator"
 import { MovingObject } from "../types"
 import { userSelection } from "./UserSelection"
+import { getVisibleIsometricRange } from "../../tools/isometricTools"
 
 export type map2D = (null | string)[][]
 export type map3D = (null | string)[][][]
@@ -128,13 +129,15 @@ class MapAdministrator {
         this.activeMap = this.allMaps[this.indexMap];
     }
     drawActiveMap(){
+        const visibleRange = getVisibleIsometricRange()
       // Draw MAP
-      for (let z = 0; z < this.getActiveMap().length; z++) {
-      for (let y = 0; y < this.getActiveMap()[0].length; y++) {
-      for (let x = 0; x < this.getActiveMap()[0][0].length; x++) {
+      for (let z = Math.max(visibleRange.minZ,0); z < Math.min(visibleRange.maxZ,this.getActiveMap().length-1); z++) {
+      for (let y = Math.max(visibleRange.minY,0); y < Math.min(visibleRange.maxY,this.getActiveMap()[z].length-1); y++) {
+      for (let x = Math.max(visibleRange.minX,0); x < Math.min(visibleRange.maxX,this.getActiveMap()[z][x].length-1); x++) {
         if(userSelection.selectedTile!==null && userSelection.selectedTile.x===x&& userSelection.selectedTile.y===y && userSelection.selectedTile.z===z)
             userSelection.drawSelectionPart1()
           const objectId:string|null = this.getActiveMap()[z][y][x]
+          if(!objectId)continue
           if(objectId !== null){
             const [type,spriteSelected] = objectId.split("-")
             if(type==="floor"){

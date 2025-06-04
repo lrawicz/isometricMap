@@ -1,3 +1,5 @@
+import { maxZLevel } from "../../data/Zlevel";
+import { isometricCanvas } from "../canvas";
 import { camera, scale } from "../isometric/camera";
 import { isoPosition, MovingObject } from "../isometric/types";
 
@@ -69,38 +71,39 @@ export function screenToIsometric(screenPos: ScreenPosition, maxZ: number): Isom
   const adjustedScreenY: number = (screenPos.y + camera.y) / scale;
 
   for (let z = 0; z <= maxZ; z++) {
-    // Considerar el desplazamiento Z para la Y de pantalla actual
-    // screenY_with_Z = (isoX + isoY) * TILE_HEIGHT_HALF - z * TILE_DEPTH_HEIGHT  (original)
-    // adjustedScreenY (que es screenY_with_Z / scale) = ((isoX + isoY) * TILE_HEIGHT_HALF - z * TILE_DEPTH_HEIGHT) / scale
-    // (adjustedScreenY * scale + z * TILE_DEPTH_HEIGHT * scale) / scale = (isoX + isoY) * TILE_HEIGHT_HALF
-    // adjustedScreenY + z * TILE_DEPTH_HEIGHT = (isoX + isoY) * TILE_HEIGHT_HALF
-    // Esta es la Y de pantalla efectiva para el plano Z=0 si el tile estuviera en la capa z actual.
-    const yForPlaneZ0: number = adjustedScreenY + z * TILE_DEPTH_HEIGHT;
-
-    // Fórmulas inversas para la proyección isométrica (despejando isoX e isoY):
-    // adjustedScreenX = (isoX - isoY) * TILE_WIDTH_HALF
-    // yForPlaneZ0   = (isoX + isoY) * TILE_HEIGHT_HALF
-
-    // isoX = ( adjustedScreenX / TILE_WIDTH_HALF + yForPlaneZ0 / TILE_HEIGHT_HALF ) / 2
-    // isoY = ( yForPlaneZ0 / TILE_HEIGHT_HALF - adjustedScreenX / TILE_WIDTH_HALF ) / 2
-
-    // Prevenir división por cero si TILE_WIDTH_HALF o TILE_HEIGHT_HALF son cero (aunque no deberían serlo)
-    if (TILE_WIDTH_HALF === 0 || TILE_HEIGHT_HALF === 0) continue;
-
-    const isoX: number =
-      (adjustedScreenX / TILE_WIDTH_HALF + yForPlaneZ0 / TILE_HEIGHT_HALF) / 2;
-    const isoY: number =
-      (yForPlaneZ0 / TILE_HEIGHT_HALF - adjustedScreenX / TILE_WIDTH_HALF) / 2;
-
-    // Redondear a las coordenadas de la grilla más cercanas
-    const roundedIsoX = Math.round(isoX-1);
-    const roundedIsoY = Math.round(isoY);
-
-    possiblePositions.push({ x: roundedIsoX, y: roundedIsoY, z: z });
+    possiblePositions.push(screenToIsometricAtZ(screenPos, z));
   }
   return possiblePositions
-  // Ordenar por Z descendente (los tiles más altos primero, ya que suelen estar visualmente encima)
-  return possiblePositions.sort((a, b) => b.z - a.z);
+}
+function screenToIsometricAtZ(screenPos: ScreenPosition, z: number): IsometricPosition {
+  const adjustedScreenX: number = (screenPos.x + camera.x) / scale;
+  const adjustedScreenY: number = (screenPos.y + camera.y) / scale;
+
+  // Considerar el desplazamiento Z para la Y de pantalla actual
+  // screenY_with_Z = (isoX + isoY) * TILE_HEIGHT_HALF - z * TILE_DEPTH_HEIGHT  (original)
+  // adjustedScreenY (que es screenY_with_Z / scale) = ((isoX + isoY) * TILE_HEIGHT_HALF - z * TILE_DEPTH_HEIGHT) / scale
+  // (adjustedScreenY * scale + z * TILE_DEPTH_HEIGHT * scale) / scale = (isoX + isoY) * TILE_HEIGHT_HALF
+  // adjustedScreenY + z * TILE_DEPTH_HEIGHT = (isoX + isoY) * TILE_HEIGHT_HALF
+  // Esta es la Y de pantalla efectiva para el plano Z=0 si el tile estuviera en la capa z actual.
+  const yForPlaneZ0: number = adjustedScreenY + z * TILE_DEPTH_HEIGHT;
+
+  // Fórmulas inversas para la proyección isométrica (despejando isoX e isoY):
+  // adjustedScreenX = (isoX - isoY) * TILE_WIDTH_HALF
+  // yForPlaneZ0   = (isoX + isoY) * TILE_HEIGHT_HALF
+
+  // isoX = ( adjustedScreenX / TILE_WIDTH_HALF + yForPlaneZ0 / TILE_HEIGHT_HALF ) / 2
+  // isoY = ( yForPlaneZ0 / TILE_HEIGHT_HALF - adjustedScreenX / TILE_WIDTH_HALF ) / 2
+
+  const isoX: number =
+    (adjustedScreenX / TILE_WIDTH_HALF + yForPlaneZ0 / TILE_HEIGHT_HALF) / 2;
+  const isoY: number =
+    (yForPlaneZ0 / TILE_HEIGHT_HALF - adjustedScreenX / TILE_WIDTH_HALF) / 2;
+
+  // Redondear a las coordenadas de la grilla más cercanas
+  const roundedIsoX = Math.round(isoX-1);
+  const roundedIsoY = Math.round(isoY);
+
+  return{ x: roundedIsoX, y: roundedIsoY, z: z };
 }
 export function isoSort(entities:Record<string,MovingObject>,reverse:boolean=false):Record<string,MovingObject>{
   let result = Object.values(entities).sort((a:MovingObject,b:MovingObject)=>{
@@ -125,4 +128,62 @@ export function isoSort(entities:Record<string,MovingObject>,reverse:boolean=fal
   prev[current.id] = current
   return prev
   },{})
+}
+
+/**
+ * Calcula el rango aproximado de coordenadas isométricas (X, Y, Z) que son visibles
+ * en la pantalla actual, considerando la cámara, el zoom y todos los niveles Z.
+ * Devuelve un rango rectangular que abarca las proyecciones de las esquinas de la pantalla
+ * en cada nivel Z, más un padding.
+ * @returns Un objeto con las coordenadas mínimas y máximas visibles en X, Y, y Z.
+ */
+export function getVisibleIsometricRange(): { 
+  minX: number, maxX: number, 
+  minY: number, maxY: number, 
+  minZ: number, maxZ: number } {
+  const canvasWidth = isometricCanvas.width;
+  const canvasHeight = isometricCanvas.height;
+
+  // Define the four corners of the canvas in screen coordinates
+  const screenCorners: ScreenPosition[] = [
+      { x: 0, y: 0 }, // Top-left
+      { x: canvasWidth, y: 0 }, // Top-right
+      { x: 0, y: canvasHeight }, // Bottom-left
+      { x: canvasWidth, y: canvasHeight } // Bottom-right
+  ];
+
+  let minIsoX = Infinity;
+  let maxIsoX = -Infinity;
+  let minIsoY = Infinity;
+  let maxIsoY = -Infinity;
+
+  // Iterate through all possible Z levels
+  for (let z = 0; z <= maxZLevel; z++) {
+      // For each Z level, convert the screen corners to isometric coordinates
+      screenCorners.forEach(corner => {
+          const isoPos = screenToIsometricAtZ(corner, z);
+
+          // Update min/max X and Y
+          if (!isNaN(isoPos.x)) { // Check for valid conversion
+              minIsoX = Math.min(minIsoX, isoPos.x);
+              maxIsoX = Math.max(maxIsoX, isoPos.x);
+          }
+          if (!isNaN(isoPos.y)) { // Check for valid conversion
+              minIsoY = Math.min(minIsoY, isoPos.y);
+              maxIsoY = Math.max(maxIsoY, isoPos.y);
+          }
+      });
+  }
+
+  // Add some padding to account for objects/tiles spanning multiple tiles or having large sprites
+  const padding = 5; // Example padding in tiles - adjust as needed
+
+  return {
+      minX: minIsoX - padding,
+      maxX: maxIsoX + padding,
+      minY: minIsoY - padding,
+      maxY: maxIsoY + padding,
+      minZ: 0, // Visible Z range is always the full map Z range
+      maxZ: maxZLevel
+  };
 }
