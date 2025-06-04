@@ -11,10 +11,10 @@ export const boatSpriteSheetJSON:SpriteJSONData = {
                 width: 256,
                 height: 256,
                 frames:null,
-                anchorOffset: { x: 40,  y: 58}  
+                anchorOffset: { x: 0,  y: 0}  
             }],
             NE:[{
-                anchorOffset: { x: 40,  y: 58}  
+                anchorOffset: { x: 0,  y: 0}  
             }],
             SE:[{
                 startX:0,
@@ -22,10 +22,10 @@ export const boatSpriteSheetJSON:SpriteJSONData = {
                 width: 256,
                 height: 256,
                 frames:null,
-                anchorOffset: { x: 30,   y: 117 }
+                anchorOffset: { x: 0,   y: 0 }
             }],
             SW:[{
-                anchorOffset: { x: -45,   y: 120 }
+                anchorOffset: { x: 0,   y: 0 }
             }]
         },
         body:{
@@ -35,7 +35,7 @@ export const boatSpriteSheetJSON:SpriteJSONData = {
                 width: 256,
                 height: 256,
                 frames:null,
-                anchorOffset: { x: 53,  y: 60 } 
+                anchorOffset: { x: 0,  y: 0 } 
             }],
             NW:[{
                 startX:256,
@@ -43,13 +43,13 @@ export const boatSpriteSheetJSON:SpriteJSONData = {
                 width: 256,
                 height: 256,
                 frames:null,
-                anchorOffset: { x: 40,   y: 44 }
+                anchorOffset: { x: 0,   y: 0 }
             }],
             NE:[{
-                anchorOffset: { x: 40,   y: 44 }
+                anchorOffset: { x: 0,   y: 0 }
             }],
             SW:[{
-                anchorOffset: { x: -54,   y: 45 }
+                anchorOffset: { x: 0,   y: 0 }
             }]
         },
         popa:{
@@ -59,7 +59,7 @@ export const boatSpriteSheetJSON:SpriteJSONData = {
                 width: 256,
                 height: 256,
                 frames:null,
-                anchorOffset: { x: 40,  y: 70 }  
+                anchorOffset: { x: 0,  y: 0 }  
             }],
             NW:[{
                 startX:256,
@@ -67,13 +67,13 @@ export const boatSpriteSheetJSON:SpriteJSONData = {
                 width: 256,
                 height: 256,
                 frames:null,
-                anchorOffset: { x: 40,   y: 70 }
+                anchorOffset: { x: 0,   y: 0 }
             }],
             NE:[{
-                anchorOffset: { x: 40,   y: 70 }
+                anchorOffset: { x: 0,   y: 0 }
             }],
             SW:[{
-                anchorOffset: { x: -40,   y: 70 }
+                anchorOffset: { x: 0,   y: 0 }
             }]
         },
 

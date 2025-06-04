@@ -5,6 +5,7 @@ import { getScaleToFit } from "../../../tools/math";
 import { isoPosition, MovingObject, Orientation } from "../../types";
 import { scale } from "../../camera"; // Importar scale de la cámara
 import { ObjAdministrator } from "../../singletons/objectAdministrator";
+import { universalDraw } from "./universalDraw";
 
 export function drawBoat(entity: MovingObject) {
     let length =entity.size.length
@@ -25,7 +26,7 @@ export function drawBoat(entity: MovingObject) {
         entity.spriteSelected =  "popa"
         entity.position.y = savePosition.y
         entity.position.x = savePosition.x 
-        drawPart(entity)    
+        universalDraw(entity)    
    
 
         //body 
@@ -33,13 +34,13 @@ export function drawBoat(entity: MovingObject) {
         for (let index = 0; index < length-2; index++) {
             entity.position.x = savePosition.x+ difPosition[entity.orientation].x*(index+1) 
             entity.position.y = savePosition.y+ difPosition[entity.orientation].y*(index+1)
-            drawPart(entity)    
+            universalDraw(entity)    
         }
         //popa
         entity.spriteSelected="proa"
         entity.position.x = savePosition.x + difPosition[entity.orientation].x*(length-1)
         entity.position.y = savePosition.y+ difPosition[entity.orientation].y*(length-1)
-        drawPart(entity) 
+        universalDraw(entity) 
 
     }
 
@@ -48,20 +49,20 @@ export function drawBoat(entity: MovingObject) {
         entity.spriteSelected="proa"
         entity.position.x = savePosition.x + difPosition[entity.orientation].x*(length-1)
         entity.position.y = savePosition.y+ difPosition[entity.orientation].y*(length-1)
-        drawPart(entity)    
+        universalDraw(entity)    
 
         //body 
         entity.spriteSelected = "body"
         for (let index = 0; index < length-2; index++) {
             entity.position.x = savePosition.x+ difPosition[entity.orientation].x*(index+1) 
             entity.position.y = savePosition.y+ difPosition[entity.orientation].y*(index+1)
-            drawPart(entity)    
+            universalDraw(entity)    
         }
         //popa
         entity.spriteSelected =  "popa"
         entity.position.y = savePosition.y
         entity.position.x = savePosition.x 
-        drawPart(entity)    
+        universalDraw(entity)    
 
     }
     entity.position.x = savePosition.x
