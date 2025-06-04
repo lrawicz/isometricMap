@@ -64,7 +64,7 @@ export const floorSpriteSheetJSON:SpriteJSONData = {
             }],
         },
         concreteLight:{
-            NW:[{
+            SE:[{
                 startX:0,
                 startY:128*8,
                 width: 128,
