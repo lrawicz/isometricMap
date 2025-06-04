@@ -1,10 +1,4 @@
-import { Frame } from "../../../../spritesheetJson/interface";
-import { isometricCtx } from "../../../canvas";
-import { isometricToScreen, TILE_HEIGHT_HALF, TILE_WIDTH_HALF } from "../../../tools/isometricTools"; // Importar constantes de tile
-import { getScaleToFit } from "../../../tools/math";
-import { isoPosition, MovingObject, Orientation } from "../../types";
-import { scale } from "../../camera"; // Importar scale de la cámara
-import { ObjAdministrator } from "../../singletons/objectAdministrator";
+import { isoPosition, MovingObject } from "../../types";
 import { universalDraw } from "./universalDraw";
 
 export function drawBoat(entity: MovingObject) {
