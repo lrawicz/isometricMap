@@ -82,7 +82,7 @@ class objectAdministrator{
       }
     async fetch():Promise<null>{
         try{
-            let result:any =  await axios.get(`http://localhost:3000/map/${mapAdministrator.indexMap}`)
+            let result:any =  await axios.get(`${import.meta.env.VITE_API_URL}/map/${mapAdministrator.indexMap}`)
             this.totalObj = Object
                                     .entries(result.data.dynamicObjects)
                                     .map((data:[string,any])=>data[1])
