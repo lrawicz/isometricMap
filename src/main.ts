@@ -92,7 +92,6 @@ async function loop() {
 async function fetchAndLoadObjects() {
   try {
     await ObjAdministrator.fetch();
-    ObjAdministrator.loadEntitiesAtActiveMap();
     //console.log("Objetos cargados/actualizados.");
   } catch (error) {
     console.error("Error al obtener o cargar objetos:", error);

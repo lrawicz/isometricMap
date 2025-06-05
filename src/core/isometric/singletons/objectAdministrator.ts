@@ -99,6 +99,7 @@ class objectAdministrator{
         }
         //this.loadEntitiesAtActiveMap()
         this.totalObj = isoSort(this.totalObj)
+        this.loadEntitiesAtActiveMap()
         return null
     }
     loadEntitiesAtActiveMap(){
