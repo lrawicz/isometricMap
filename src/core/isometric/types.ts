@@ -20,6 +20,7 @@ export interface MovingObject{
     position:isoPosition
     lastPosition?:isoPosition
     id:string,
+    hasContainer?:boolean
     size:isoSize,
     type:"sand"|"floor"|"boat"|"car"|"montacarga"|"grua"|"carbon"|"container"|"truck"|"wood"|"barrera"|"casita"
     floorType:"ground"|"water"|null
