@@ -6,7 +6,7 @@ export const floorSpriteSheetJSON:SpriteJSONData = {
         lineaSurEste:{
             SE:[{
                 startX:0,
-                startY:0,
+                startY:128*0,
                 width: 128,
                 height: 128,
                 frames:null,
@@ -16,14 +16,14 @@ export const floorSpriteSheetJSON:SpriteJSONData = {
         lineaNorOeste:{
             SE:[{
                 startX:0,
-                startY:128,
+                startY:128*1,
                 width: 128,
                 height: 128,
                 frames:null,
                 anchorOffset: { x: 0,  y: 0 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
             }],
         },
-        doblePunteado:{
+        lineaNorEste:{
             SE:[{
                 startX:0,
                 startY:128*2,
@@ -33,10 +33,30 @@ export const floorSpriteSheetJSON:SpriteJSONData = {
                 anchorOffset: { x: 0,  y: 0 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
             }],
         },
-        doblePunteado2:{
+        lineaSurOeste:{
             SE:[{
                 startX:0,
                 startY:128*3,
+                width: 128,
+                height: 128,
+                frames:null,
+                anchorOffset: { x: 0,  y: 0 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
+            }],
+        },
+        doblePunteado:{
+            SE:[{
+                startX:0,
+                startY:128*11,
+                width: 128,
+                height: 128,
+                frames:null,
+                anchorOffset: { x: 0,  y: 0 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
+            }],
+        },
+        doblePunteado2:{
+            SE:[{
+                startX:0,
+                startY:128*12,
                 width: 128,
                 height: 128,
                 frames:null,
