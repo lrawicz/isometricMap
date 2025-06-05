@@ -131,9 +131,9 @@ class MapAdministrator {
     drawActiveMap(){
         const visibleRange = getVisibleIsometricRange()
         // Draw MAP
-        for (let z = visibleRange.minZ; z < visibleRange.maxZ; z++) {
-        for (let y = visibleRange.minY; y < visibleRange.maxY; y++) {
-        for (let x = visibleRange.minX; x < visibleRange.maxX; x++) {
+        for (let z = visibleRange.minZ; z <= visibleRange.maxZ; z++) {
+        for (let y = visibleRange.minY; y <= visibleRange.maxY; y++) {
+        for (let x = visibleRange.minX; x <= visibleRange.maxX; x++) {
         if(userSelection.selectedTile!==null && userSelection.selectedTile.x===x&& userSelection.selectedTile.y===y && userSelection.selectedTile.z===z)
             userSelection.drawSelectionPart1()
             const objectId:string|null = this.getActiveMap()[z][y][x]

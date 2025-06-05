@@ -1,29 +1,105 @@
 import { map2D } from "../../../core/isometric/singletons/mapAdministrator";
 
 export const casitaMap: map2D = [
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
-  ["floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-doblePunteado", "floor-lineaSurEste", "floor-lineaNorOeste", "floor-doblePunteado", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground", "floor-ground"],
+    [
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", 
+    "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste",
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass"
+    ],
+    [
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", 
+    "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste",
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass"
+    ],
+    [
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", 
+    "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste",
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass"
+    ],
+    [
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", 
+    "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste",
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass"
+    ],
+    [
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", 
+    "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste",
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass"
+    ],
+    [
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", 
+    "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste",
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass"
+    ],
+    [
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", 
+    "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste",
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass"
+    ],
+    [
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", 
+    "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste",
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass"
+    ],
+    [
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", 
+    "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste",
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass"
+    ],
+    [
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-concrete", 
+    "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste",
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass"
+    ],
+    [
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", 
+    "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste",
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass"
+    ],
+    [
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", 
+    "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste",
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass"
+    ],
+    [
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", 
+    "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste",
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass"
+    ],
+    [
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", 
+    "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste",
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass"
+    ],
+    [
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", 
+    "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste",
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass"
+    ],
+    [
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", 
+    "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste",
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass"
+    ],
+    [
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", 
+    "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste",
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass"
+    ],
+    [
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", 
+    "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste",
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass"
+    ],
+    [
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", 
+    "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste",
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass"
+    ],
+    [
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", 
+    "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste",
+    "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass", "floor-grass"
+    ],
+  
 ];
