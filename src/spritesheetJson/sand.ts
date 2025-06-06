@@ -1,10 +1,10 @@
 import { SpriteJSONData } from "./interface";
 
 export const sandSpriteSheetJSON:SpriteJSONData = {
-    spriteSheetSrc:"images/objects/spritesheet/sand.png",
+    spriteSheetSrc:"./objects/spritesheet/sand.png",
     sprites:{
         cube:{
-            NW:[{
+            SE:[{
                 startX:128*0,
                 startY:128*0,
                 width: 128,
@@ -14,7 +14,7 @@ export const sandSpriteSheetJSON:SpriteJSONData = {
             }],
         },
         rampa:{
-            NW:[{
+            SE:[{
                 startX:128*0,
                 startY:128*1,
                 width: 128,
@@ -24,7 +24,7 @@ export const sandSpriteSheetJSON:SpriteJSONData = {
             }],
         },
         esquina:{
-            NW:[{
+            SE:[{
                 startX:128*0,
                 startY:128*2,
                 width: 128,

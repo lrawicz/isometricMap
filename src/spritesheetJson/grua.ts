@@ -1,7 +1,7 @@
 import { SpriteJSONData } from "./interface";
 
 export const gruaSpriteSheetJSON:SpriteJSONData = {
-    spriteSheetSrc:"images/objects/spritesheet/montacargas.png",
+    spriteSheetSrc:"./objects/spritesheet/montacargas.png",
     sprites:{
         base:{
             SE:[{

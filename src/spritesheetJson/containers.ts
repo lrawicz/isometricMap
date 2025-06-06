@@ -1,7 +1,7 @@
 import { SpriteJSONData } from "./interface";
 
 export const containerSpriteSheetJSON:SpriteJSONData = {
-    spriteSheetSrc:"images/objects/spritesheet/containersSpriteSheet.png",
+    spriteSheetSrc:"./objects/spritesheet/containersSpriteSheet.png",
     //img:undefined, definido a futuro
     sprites:{
         long3:{

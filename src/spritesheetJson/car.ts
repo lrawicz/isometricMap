@@ -1,7 +1,7 @@
 import { SpriteJSONData } from "./interface";
 
 export const carSpriteSheetJSON:SpriteJSONData = {
-    spriteSheetSrc:"images/objects/spritesheet/coche128-fix2.png",
+    spriteSheetSrc:"./objects/spritesheet/coche128-fix2.png",
     //img:undefined, definido a futuro
     sprites:{
         base:{

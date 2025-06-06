@@ -1,7 +1,7 @@
 import { SpriteJSONData } from "./interface";
 
 export const carbonSpriteSheetJSON:SpriteJSONData = {
-    spriteSheetSrc:"images/objects/spritesheet/carbon.png",
+    spriteSheetSrc:"./objects/spritesheet/carbon.png",
     sprites:{
         cube:{
             SE:[{

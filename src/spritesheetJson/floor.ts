@@ -1,7 +1,7 @@
 import { SpriteJSONData } from "./interface";
 
 export const floorSpriteSheetJSON:SpriteJSONData = {
-    spriteSheetSrc:"images/tiles/floor.png",
+    spriteSheetSrc:"./tiles/floor.png",
     sprites:{
         lineaSurEste:{
             SE:[{

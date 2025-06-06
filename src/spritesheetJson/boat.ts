@@ -1,7 +1,7 @@
 import { SpriteJSONData } from "./interface";
 
 export const boatSpriteSheetJSON:SpriteJSONData = {
-    spriteSheetSrc:"images/objects/spritesheet/barco_total_testing.png",
+    spriteSheetSrc:"./objects/spritesheet/barco_total_testing.png",
     //img:undefined, definido a futuro
     sprites:{
         proa:{

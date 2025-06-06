@@ -95,7 +95,7 @@ class PortMap {
 
       const mapImage = document.createElement('img');
       mapImage.id = 'port-map-image';
-      mapImage.src = '/images/puerto.jpg';
+      mapImage.src = 'puerto.jpg';
       mapImage.alt = 'Mapa del Puerto';
       mapImage.style.width = '100%';
       mapImage.style.height = '100%';
