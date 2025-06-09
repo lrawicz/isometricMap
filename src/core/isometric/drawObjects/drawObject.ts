@@ -9,14 +9,6 @@ import { drawWood } from "./Done/drawWood";
 import { getWaterLevel } from "../../../data/Zlevel";
 
 export function drawObject(entity:DynamicObject){
-     if(entity.floorType!==null){
-         //entity.orientation = "SW"
-         //entity.spriteSelected = "base"
-         //entity.type = "truck"
-         //entity.size.length = 3
-         //entity.size.width = 4
-         //entity.position = {x:37,y:37,z:getWaterLevel()+1}
-     }
     switch(entity.type){
         case "floor":
             drawTile(entity)
