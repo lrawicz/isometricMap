@@ -12,7 +12,7 @@ import PortMap from "./core/isometric/portMap";
 
 const FramesPerSecond = 24
 
-const OBJECT_POLLING_INTERVAL_MS = 3000; // Intervalo de sondeo: 3 segundos
+const OBJECT_POLLING_INTERVAL_MS = 1000; // Intervalo de sondeo: 3 segundos
 let isPollingObjects = false; // Controla si el sondeo está activo
 
 async function start() {
