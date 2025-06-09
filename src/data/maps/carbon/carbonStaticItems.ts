@@ -1,6 +1,6 @@
-import { MovingObject } from "../../../core/isometric/types"
+import { DynamicObject } from "../../../core/isometric/types"
 
-export const carbonStaticItems:Record<string,MovingObject>= 
+export const carbonStaticItems:Record<string,DynamicObject>= 
     {
         "static-carbon-11":{
             floorType:"ground",

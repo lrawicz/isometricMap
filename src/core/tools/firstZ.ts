@@ -3,13 +3,13 @@ import { mapAdministrator } from "../isometric/singletons/mapAdministrator";
 import { ObjAdministrator } from "../isometric/singletons/objectAdministrator";
 
 import { userSelection } from "../isometric/singletons/UserSelection";
-import { isoPosition, MovingObject } from "../isometric/types";
+import { isoPosition, DynamicObject } from "../isometric/types";
 import { isoSort, screenToIsometric } from "./isometricTools";
 
 
 function checkSelectionForObjects(screen:{x:number,y:number}){
     const possiblesIso:isoPosition[] = screenToIsometric(screen,maxZLevel)
-    let foundObjects: MovingObject[] = [];
+    let foundObjects: DynamicObject[] = [];
 
     for (const entity of Object.values(ObjAdministrator.totalObj)) {
         const obj_base_z = entity.position.z-1;
@@ -77,7 +77,7 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
             foundObjects.reduce((acc, obj) => {
                 acc[obj.id] = obj;
                 return acc;
-            }, {} as Record<string, MovingObject>),
+            }, {} as Record<string, DynamicObject>),
             true // true para inverso (Z más alto primero)
         ));
 

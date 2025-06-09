@@ -1,6 +1,6 @@
-import { MovingObject } from "../../../core/isometric/types"
+import { DynamicObject } from "../../../core/isometric/types"
 
-export const woodStaticItems:Record<string,MovingObject>= 
+export const woodStaticItems:Record<string,DynamicObject>= 
     {
         // primera columna
         // "static-wood-01":{

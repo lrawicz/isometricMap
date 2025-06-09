@@ -1,15 +1,15 @@
-import { isoPosition, MovingObject } from "../../types";
-import { universalDraw } from "./universalDraw";
+import { isoPosition, DynamicObject } from "../../types";
+import { universalDraw, universalDrawOptions } from "./universalDraw";
 
-export function drawTruck(entity: MovingObject) {
+export function drawTruck(entity: DynamicObject) {
     let length =entity.size.length
     // entity.orientation = "SW"
     // length = 3
-     let savePosition:isoPosition ={
-        x:entity.position.x,
-        y:entity.position.y,
-        z:entity.position.z
-     }
+    let options:universalDrawOptions={
+        position:{x:0,y:0,z:entity.position.z},
+        sprite:"base",
+        flip:false
+    }
     const difPosition:Record<string,{x:number,y:number}>={
         NW:{x:-1,y:0},
         NE:{x:0,y:-1},
@@ -19,39 +19,38 @@ export function drawTruck(entity: MovingObject) {
 
     if(["SW","SE"].includes(entity.orientation)){
         //body 
-        entity.spriteSelected = "bodyFull"
+        options.sprite = entity.hasContainer === true? "bodyFull":"bodyEmpty"
+
         for (let index = 1; index < length; index++) {
-            entity.position.x = savePosition.x+ difPosition[entity.orientation].x*(index-1) 
-            entity.position.y = savePosition.y+ difPosition[entity.orientation].y*(index-1)
-            universalDraw(entity)    
+            options.position.x = entity.position.x+ difPosition[entity.orientation].x*(index-1) 
+            options.position.y = entity.position.y+ difPosition[entity.orientation].y*(index-1)
+            universalDraw(entity,options)
         }
          //head 
-         entity.spriteSelected =  "head"
-         entity.position.y = savePosition.y + difPosition[entity.orientation].y*(length-1)
-         entity.position.x = savePosition.x  + difPosition[entity.orientation].x*(length-1)
-         universalDraw(entity)    
+         options.sprite =  "head"
+         options.position.y = entity.position.y + difPosition[entity.orientation].y*(length-1)
+         options.position.x = entity.position.x  + difPosition[entity.orientation].x*(length-1)
+         universalDraw(entity,options)
 
     }
 
     if(["NW","NE"].includes(entity.orientation)){
         //head 
-        entity.spriteSelected="head"
-        entity.position.x = savePosition.x
-        entity.position.y = savePosition.y
-        universalDraw(entity)    
+        options.sprite="head"
+        options.position.x = entity.position.x
+        options.position.y = entity.position.y
+        universalDraw(entity,options)    
 
         //body 
-        entity.spriteSelected = "bodyFull"
+        options.sprite = entity.hasContainer === true? "bodyFull":"bodyEmpty"
+
         let tmp = entity.orientation.includes("E")? "SW":"SE"
         for (let index = 1; index <length; index++) {
-            entity.position.x = savePosition.x+ difPosition[tmp].x*(index) 
-            entity.position.y = savePosition.y+ difPosition[tmp].y*(index)
-            universalDraw(entity)    
+            options.position.x = entity.position.x+ difPosition[tmp].x*(index) 
+            options.position.y = entity.position.y+ difPosition[tmp].y*(index)
+            universalDraw(entity,options)    
         }
 
 
     }
-    entity.position.x = savePosition.x
-    entity.position.y = savePosition.y
-    entity.position.z = savePosition.z
 }

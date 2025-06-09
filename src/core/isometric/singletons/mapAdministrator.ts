@@ -2,7 +2,7 @@ import { all2DMaps } from "../../../data/maps/allmaps"
 import { groundLevel, maxZLevel, getWaterLevel, registerWaterLevelCallback } from "../../../data/Zlevel"
 import { drawObject } from "../drawObjects/drawObject"
 import { ObjAdministrator } from "./objectAdministrator"
-import { MovingObject } from "../types"
+import { DynamicObject } from "../types"
 import { userSelection } from "./UserSelection"
 import { getVisibleIsometricRange } from "../../tools/isometricTools"
 
@@ -142,7 +142,7 @@ class MapAdministrator {
             const [type,spriteSelected] = objectId.split("-")
             if(type==="floor"){
             //WATER OR GROUND
-                const entity:MovingObject ={
+                const entity:DynamicObject ={
                 floorType:null,
                 type:"floor",
                 size:{width:1,length:1},

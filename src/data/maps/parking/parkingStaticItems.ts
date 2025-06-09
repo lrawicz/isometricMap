@@ -1,6 +1,6 @@
-import { MovingObject } from "../../../core/isometric/types"
+import { DynamicObject } from "../../../core/isometric/types"
 
-export const parkingStaticItems:Record<string,MovingObject>= 
+export const parkingStaticItems:Record<string,DynamicObject>= 
     {
         "static-wood":{
             floorType:"ground",

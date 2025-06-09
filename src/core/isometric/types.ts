@@ -16,7 +16,7 @@ export interface isoSize {
   height?: number;
 }
 
-export interface MovingObject{
+export interface DynamicObject{
     position:isoPosition
     lastPosition?:isoPosition
     id:string,

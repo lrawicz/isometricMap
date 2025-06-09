@@ -3,11 +3,11 @@ import { isometricToScreen } from "../../../tools/isometricTools";
 import { getScaleToFit } from "../../../tools/math";
 import { ObjAdministrator } from "../../singletons/objectAdministrator";
 import { tileRealSize } from "../../tileSize";
-import { MovingObject } from "../../types";
+import { DynamicObject } from "../../types";
 
 
 export function drawTile(
-  entity:MovingObject,
+  entity:DynamicObject,
 ) {
   const spriteSheetJSON = ObjAdministrator.spriteSheetJSON[entity.type]
   let [dx, dy] = isometricToScreen(entity.position); // <- usa proyección real

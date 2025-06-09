@@ -1,5 +1,5 @@
-import { MovingObject } from "../../types";
+import { DynamicObject } from "../../types";
 
-export function drawMontacargars(entity:MovingObject){
+export function drawMontacargars(entity:DynamicObject){
 
 }

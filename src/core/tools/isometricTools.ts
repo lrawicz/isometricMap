@@ -2,7 +2,7 @@ import { maxZLevel } from "../../data/Zlevel";
 import { isometricCanvas } from "../canvas";
 import { camera, scale } from "../isometric/camera";
 import { mapAdministrator } from "../isometric/singletons/mapAdministrator";
-import { isoPosition, MovingObject } from "../isometric/types";
+import { isoPosition, DynamicObject } from "../isometric/types";
 
 
 // Variables globales (ajusta según sea necesario)
@@ -106,8 +106,8 @@ function screenToIsometricAtZ(screenPos: ScreenPosition, z: number): IsometricPo
 
   return{ x: roundedIsoX, y: roundedIsoY, z: z };
 }
-export function isoSort(entities:Record<string,MovingObject>,reverse:boolean=false):Record<string,MovingObject>{
-  let result = Object.values(entities).sort((a:MovingObject,b:MovingObject)=>{
+export function isoSort(entities:Record<string,DynamicObject>,reverse:boolean=false):Record<string,DynamicObject>{
+  let result = Object.values(entities).sort((a:DynamicObject,b:DynamicObject)=>{
     // Comparar por Z
   if (a.position.z !== b.position.z) {
     return a.position.z - b.position.z; // Orden ascendente de Z
@@ -124,7 +124,7 @@ export function isoSort(entities:Record<string,MovingObject>,reverse:boolean=fal
   if(reverse) {
     result =  result.reverse()
   }
-  return result.reduce((prev:Record<string,MovingObject>,current:MovingObject)=>{
+  return result.reduce((prev:Record<string,DynamicObject>,current:DynamicObject)=>{
   // convert to dict
   prev[current.id] = current
   return prev

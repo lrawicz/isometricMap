@@ -1,4 +1,4 @@
-import { MovingObject } from "../types";
+import { DynamicObject } from "../types";
 import { drawBoat } from "./Done/drawBoat";
 import { drawCar } from "./Done/drawCar";
 import { drawMaterial } from "./Done/drawMaterial";
@@ -8,7 +8,7 @@ import { drawTruck } from "./Done/drawTruck";
 import { drawWood } from "./Done/drawWood";
 import { getWaterLevel } from "../../../data/Zlevel";
 
-export function drawObject(entity:MovingObject){
+export function drawObject(entity:DynamicObject){
      if(entity.floorType!==null){
          //entity.orientation = "SW"
          //entity.spriteSelected = "base"

@@ -1,6 +1,13 @@
-import { MovingObject } from "../../types";
-import { universalDraw } from "./universalDraw";
+import { DynamicObject } from "../../types";
+import { universalDraw, universalDrawOptions } from "./universalDraw";
 
-export function drawContainer(entity:MovingObject){
-   universalDraw(entity)
+export function drawContainer(entity:DynamicObject){
+   let options:universalDrawOptions={
+      position:{...entity.position},
+      sprite:entity.spriteSelected||"non-selected",
+      flip:false,
+      reEscale:false,
+   }
+
+   universalDraw(entity,options)
 }

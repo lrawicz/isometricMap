@@ -1,7 +1,7 @@
 import axios from "../../../../node_modules/axios/index";
 import { groundLevel, getWaterLevel } from "../../../data/Zlevel";
 import { map3D, mapAdministrator } from "./mapAdministrator";
-import {MovingObject} from "../types"
+import {DynamicObject} from "../types"
 import { carSpriteSheetJSON } from "../../../spritesheetJson/car";
 import { SpriteJSONData } from "../../../spritesheetJson/interface";
 import { boatSpriteSheetJSON } from "../../../spritesheetJson/boat";
@@ -24,7 +24,7 @@ import { isoSort } from "../../tools/isometricTools";
 class objectAdministrator{
   private static _instance: objectAdministrator | null = null;
   spriteSheetJSON:Record<string,SpriteJSONData> = {}
-  totalObj:Record<string,MovingObject> = {}
+  totalObj:Record<string,DynamicObject> = {}
   staticObjects:Record<string,any>= {}
     public static get instance(): objectAdministrator {
         if (this._instance === null) {
@@ -86,7 +86,7 @@ class objectAdministrator{
             this.totalObj = Object
                                     .entries(result.data.dynamicObjects)
                                     .map((data:[string,any])=>data[1])
-                                    .reduce((prev:Record<string,MovingObject>,current:MovingObject)=>{
+                                    .reduce((prev:Record<string,DynamicObject>,current:DynamicObject)=>{
                 prev[current.id] = current
                 return prev
             },{})
@@ -106,8 +106,8 @@ class objectAdministrator{
         
         
         const map:map3D = mapAdministrator.getActiveMap_withoutObjects()
-        Object.entries(this.totalObj).map((value:[string,MovingObject],index:number)=>{
-            const movObj:MovingObject = value[1]
+        Object.entries(this.totalObj).map((value:[string,DynamicObject],index:number)=>{
+            const movObj:DynamicObject = value[1]
             let z = movObj.floorType==="ground"?groundLevel:
                     movObj.floorType==="water"?getWaterLevel():
                     0

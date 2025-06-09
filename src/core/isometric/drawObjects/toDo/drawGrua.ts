@@ -1,5 +1,5 @@
-import { MovingObject } from "../../types";
+import { DynamicObject } from "../../types";
 
-export function drawGrua(entity:MovingObject){
+export function drawGrua(entity:DynamicObject){
 
 }
