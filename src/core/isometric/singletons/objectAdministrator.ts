@@ -97,15 +97,11 @@ class objectAdministrator{
         }catch(e){
             console.log(e)
         }
-        //this.loadEntitiesAtActiveMap()
         this.totalObj = isoSort(this.totalObj)
-        this.loadEntitiesAtActiveMap()
+        this.addZLevelToObjects()
         return null
     }
-    loadEntitiesAtActiveMap(){
-        
-        
-        const map:map3D = mapAdministrator.getActiveMap_withoutObjects()
+    addZLevelToObjects(){
         Object.entries(this.totalObj).map((value:[string,DynamicObject],index:number)=>{
             const movObj:DynamicObject = value[1]
             let z = movObj.floorType==="ground"?groundLevel:
@@ -114,18 +110,14 @@ class objectAdministrator{
             z++; // Visual layer is one above the ground/water level
             movObj.position.z = z; // Store the calculated Z in the object's position
         })
-        //console.log(map[waterLevel+1])
-        mapAdministrator.setActiveMap([...map])
     }
     getAllMovingObjects(){
         return this.totalObj
     }
     drawObjects(){
-        Object.values(this.getAllMovingObjects())
-          .map((item:MovingObject)=>{
-            drawObject(item)
-          })
-      
+      for (const element of Object.values(isoSort(this.getAllMovingObjects()))) {
+        drawObject(element)
+      }
     }
 }
 export const ObjAdministrator = objectAdministrator.instance;
