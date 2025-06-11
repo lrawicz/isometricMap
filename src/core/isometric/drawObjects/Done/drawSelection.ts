@@ -1,27 +1,116 @@
-import { isometricCtx } from "../../../canvas";
-import { isometricToScreen } from "../../../tools/isometricTools";
-import { getScaleToFit } from "../../../tools/math";
-import { tileRealSize } from "../../tileSize";
+import { DynamicObject } from "../../types";
+import { universalDraw, universalDrawOptions } from "./universalDraw";
+
+export function drawSelection(entity: DynamicObject) {
+    let length = entity.size.length
+    const options: universalDrawOptions = {
+        position: { x: 0, y: 0, z: entity.position.z },
+        sprite: "base",
+        flip: false,
+        reEscale: false,
+    }
+
+    if (["SE", "SW"].includes(entity.orientation)) {
+        options.sprite = "INDS"
+        options.position.x = entity.position.x
+        options.position.y = entity.position.y
+        universalDraw(entity, options)
+
+        let lastX = 0;
+        for (let index = 0; index < entity.size.length; index++) {
+
+            if (entity.orientation === "SE") {
+                options.position.x = entity.position.x + index;
+                options.position.y = entity.position.y;
+            } else if (entity.orientation === "SW") {
+                options.position.x = entity.position.x;
+                options.position.y = entity.position.y + index;
+            }
+
+            options.sprite = "lineaNE";
+            universalDraw(entity, options);
 
 
-export function drawSelection_part2(
-  position: { x: number; y: number; z: number },
-  tile: HTMLImageElement,
-) {
-  if(tile === null ) return null
-  let [dx, dy] = isometricToScreen(position); // <- usa proyección real
 
-  // En isometría real, todos los ejes tienen la misma escala, pero proyectados a 30°
-  const boxW = tileRealSize(); // usamos una constante de unidad real
-  const boxH =  tileRealSize();
+            lastX = index;
+        }
 
-  let factor = getScaleToFit(tile.width, tile.height, 
-                            boxW* Math.sqrt(3),
-                            boxH* Math.sqrt(3)
-                          );
-  
-  let dW = tile.width * factor 
-  let dH = tile.height * factor
-  isometricCtx.drawImage(tile, dx, dy, dW, dH);
+        let lastY = 0
+        for (let j = 0; j < entity.size.width; j++) {
+            options.sprite = "lineaNW"
+            options.position.x = entity.position.x
+            options.position.y = entity.position.y + j
+            universalDraw(entity, options)
+
+            options.sprite = "lineaSE";
+            if (entity.orientation === "SE") {
+                options.position.x = entity.position.x + lastX;
+                options.position.y = entity.position.y + j;
+            } else if (entity.orientation === "SW") {
+                options.position.x = entity.position.x + j;
+                options.position.y = entity.position.y + lastX;
+            }
+            universalDraw(entity, options);
+
+            lastY = j
+
+        }
+
+        for (let m = 0; m < entity.size.length; m++) {
+
+            if (entity.orientation === "SE") {
+                options.position.x = entity.position.x + m;
+                options.position.y = entity.position.y + lastY;
+            } else if (entity.orientation === "SW") {
+                options.position.x = entity.position.x + lastY;
+                options.position.y = entity.position.y + m;
+            }
+
+            options.sprite = "lineaSW";
+            universalDraw(entity, options);
+
+        }
+
+    }
+
+    if (["NE", "NW"].includes(entity.orientation)) {
+
+        options.sprite = "lineaNW"
+        options.position.x = entity.position.x
+        options.position.y = entity.position.y
+        universalDraw(entity, options)
+
+        let lastIndex = 0;
+        for (let index = 0; index < entity.size.length; index++) {
+
+            if (entity.orientation === "NW") {
+                options.position.x = entity.position.x + index;
+                options.position.y = entity.position.y;
+            } else if (entity.orientation === "NE") {
+                options.position.x = entity.position.x;
+                options.position.y = entity.position.y + index;
+            }
+
+            options.sprite = "lineaSW";
+            universalDraw(entity, options);
+
+            options.sprite = "lineaNE";
+            universalDraw(entity, options);
+
+            lastIndex = index;
+        }
+
+        options.sprite = "lineaSE";
+        if (entity.orientation === "NW") {
+            options.position.x = entity.position.x + lastIndex;
+            options.position.y = entity.position.y;
+        } else if (entity.orientation === "NE") {
+            options.position.x = entity.position.x;
+            options.position.y = entity.position.y + lastIndex;
+        }
+        universalDraw(entity, options);
+
+        options.sprite = "INDS"
+        universalDraw(entity, options)
+    }
 }
-

@@ -20,7 +20,7 @@ import { parkingStaticItems } from "../../../data/maps/parking/parkingStaticItem
 import { woodStaticItems } from "../../../data/maps/wood/woodStaticItems";
 import { drawObject } from "../drawObjects/drawObject";
 import { isoSort } from "../../tools/isometricTools";
-import { arrowSpriteSheetJSON } from "../../../spritesheetJson/arrow";
+import { selectionSpriteSheetJSON } from "../../../spritesheetJson/selection";
 
 class objectAdministrator{
   private static _instance: objectAdministrator | null = null;
@@ -54,7 +54,7 @@ class objectAdministrator{
             carbon: carbonSpriteSheetJSON,
             wood: woodSpriteSheetJSON,
             truck: truckSpriteSheetJSON,
-            selection: arrowSpriteSheetJSON,
+            selection: selectionSpriteSheetJSON,
         };
       
         await Promise.all(

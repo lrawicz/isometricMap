@@ -4,14 +4,14 @@ import { tiles } from "../tileset"
 import { drawSelection_part2 } from "../drawObjects/Done/drawSelection"
 import { DynamicObject, isoPosition } from "../types"
 import { ObjAdministrator } from "./objectAdministrator"
-import { drawArrow } from "../drawObjects/Done/drawArrow"
+import { drawSelection } from "../drawObjects/Done/drawSelection"
 
 class UserSelection {
     private static _instance: UserSelection | null = null
     //movObject:string|null = null
     movObject: DynamicObject | null = null
     selectedTile: isoPosition | null = null
-    arrow: DynamicObject | null = null
+    selection: DynamicObject | null = null
     setObject(MovingObject: DynamicObject | null) {
         if (!MovingObject) {
             this.movObject = null
@@ -19,7 +19,7 @@ class UserSelection {
         } else {
             this.movObject = MovingObject
 
-            this.arrow = {
+            this.selection = {
                 floorType: this.movObject.floorType,
                 id: 'selection',
                 orientation: this.movObject.orientation,
@@ -28,7 +28,7 @@ class UserSelection {
                 type: 'selection',
             }
 
-            ObjAdministrator.totalObj[this.arrow.id] = this.arrow
+            ObjAdministrator.totalObj[this.selection.id] = this.selection
         }
     }
 
@@ -41,6 +41,7 @@ class UserSelection {
 
     follow() {
         if (!this.movObject) return null
+        if (!this.selection) return null
         let movObj = ObjAdministrator.getAllMovingObjects()[this.movObject.id]
         if (!movObj) return null // Evita que la app se caiga cuando el objeto que está siguiendo desaparece (undefined)
         const x: number = movObj.position.x || 0
@@ -48,10 +49,10 @@ class UserSelection {
         let z = movObj.floorType !== "water" ? groundLevel : getWaterLevel()
         z++
         //console.log({x,y,z})
-        this.arrow!.position = {x: x, y: y, z: z}
-        ObjAdministrator.totalObj[this.arrow!.id] = this.arrow!
-        setLogData({ x, y, z })
-        this.setSelectedTile({ x, y, z })
+        this.selection.position = {...movObj.position,z:z}
+        ObjAdministrator.totalObj[this.selection!.id] = this.selection!
+        setLogData(this.selection.position)
+        this.setSelectedTile(this.selection.position)
     }
     drawSelectionPart1() {
 
@@ -59,7 +60,6 @@ class UserSelection {
     drawSelectionPart2() {
         if (this.selectedTile === undefined) return null
         if (!this.selectedTile) return null
-        drawSelection_part2(this.selectedTile, tiles.star)
     }
     setSelectedTile(newData: isoPosition | null) {
         this.selectedTile = newData

@@ -1,7 +1,7 @@
 import { SpriteJSONData } from "./interface";
 
-export const arrowSpriteSheetJSON: SpriteJSONData = {
-    spriteSheetSrc: "./objects/spritesheet/arrowIsometric.png",
+export const selectionSpriteSheetJSON: SpriteJSONData = {
+    spriteSheetSrc: "./objects/spritesheet/selection.png",
     sprites: {
         lineaSE: {
             SE: [{ // Obligatorio
