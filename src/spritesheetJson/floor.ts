@@ -1,4 +1,4 @@
-import { SpriteJSONData } from "./interface";
+import { SpriteJSONData } from "../core/isometric/interfaces";
 
 export const floorSpriteSheetJSON:SpriteJSONData = {
     spriteSheetSrc:"./tiles/floor.png",

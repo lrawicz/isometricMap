@@ -1,4 +1,4 @@
-import { DynamicObject } from "../../types";
+import { DynamicObject } from "../../interfaces";
 import { universalDraw, universalDrawOptions } from "./universalDraw";
 
 export function drawBoat(entity: DynamicObject) {

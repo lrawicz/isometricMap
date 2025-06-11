@@ -3,7 +3,7 @@ import { mapAdministrator } from "../isometric/singletons/mapAdministrator";
 import { ObjAdministrator } from "../isometric/singletons/objectAdministrator";
 
 import { userSelection } from "../isometric/singletons/UserSelection";
-import { isoPosition, DynamicObject } from "../isometric/types";
+import { isoPosition, DynamicObject } from "../isometric/interfaces";
 import { isoSort, screenToIsometric } from "./isometricTools";
 
 
@@ -12,6 +12,7 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
     let foundObjects: DynamicObject[] = [];
 
     for (const entity of Object.values(ObjAdministrator.totalObj)) {
+        if(entity.nonInteractive ===true) continue // filtrar las entidades no interactivas
         const obj_base_z = entity.position.z-1;
         const obj_height = entity.size.height || 1;
         const obj_top_z = obj_base_z + obj_height ;

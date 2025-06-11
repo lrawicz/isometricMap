@@ -1,4 +1,4 @@
-import { SpriteJSONData } from "./interface";
+import { SpriteJSONData } from "../core/isometric/interfaces";
 
 export const containerSpriteSheetJSON:SpriteJSONData = {
     spriteSheetSrc:"./objects/spritesheet/containersSpriteSheet.png",

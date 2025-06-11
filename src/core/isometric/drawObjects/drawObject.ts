@@ -1,4 +1,4 @@
-import { DynamicObject } from "../types";
+import { DynamicObject } from "../interfaces";
 import { drawBoat } from "./Done/drawBoat";
 import { drawCar } from "./Done/drawCar";
 import { drawMaterial } from "./Done/drawMaterial";

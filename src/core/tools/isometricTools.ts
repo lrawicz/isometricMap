@@ -2,7 +2,7 @@ import { maxZLevel } from "../../data/Zlevel";
 import { isometricCanvas } from "../canvas";
 import { camera, scale } from "../isometric/camera";
 import { mapAdministrator } from "../isometric/singletons/mapAdministrator";
-import { isoPosition, DynamicObject } from "../isometric/types";
+import { isoPosition, DynamicObject } from "../isometric/interfaces";
 
 
 // Variables globales (ajusta según sea necesario)
@@ -108,6 +108,10 @@ function screenToIsometricAtZ(screenPos: ScreenPosition, z: number): IsometricPo
 }
 export function isoSort(entities:Record<string,DynamicObject>,reverse:boolean=false):Record<string,DynamicObject>{
   let result = Object.values(entities).sort((a:DynamicObject,b:DynamicObject)=>{
+  // Comparar por Meta-Z
+  if (a.position.superZ??0 !== b.position.superZ??0) {
+    return (a.position.superZ??0) - (b.position.superZ??0); // Orden ascendente de Z
+  }
     // Comparar por Z
   if (a.position.z !== b.position.z) {
     return a.position.z - b.position.z; // Orden ascendente de Z

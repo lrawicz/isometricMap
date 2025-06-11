@@ -1,4 +1,4 @@
-import { isoSize, Orientation } from "../isometric/types";
+import { isoSize, Orientation } from "../isometric/interfaces";
 
 
 // -----------------------------------------------------------

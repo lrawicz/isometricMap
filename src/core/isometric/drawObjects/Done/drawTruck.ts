@@ -1,4 +1,4 @@
-import { isoPosition, DynamicObject } from "../../types";
+import { isoPosition, DynamicObject } from "../../interfaces";
 import { universalDraw, universalDrawOptions } from "./universalDraw";
 
 export function drawTruck(entity: DynamicObject) {
