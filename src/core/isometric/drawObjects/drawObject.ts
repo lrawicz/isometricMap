@@ -7,6 +7,7 @@ import { drawTile } from "./Done/drawTile";
 import { drawTruck } from "./Done/drawTruck";
 import { drawWood } from "./Done/drawWood";
 import { getWaterLevel } from "../../../data/Zlevel";
+import { drawSelection } from "./Done/drawSelection";
 
 export function drawObject(entity:DynamicObject){
     switch(entity.type){
@@ -41,6 +42,9 @@ export function drawObject(entity:DynamicObject){
         case "grua":
             break;
         case "montacarga":
+            break;
+        case "selection":
+            drawSelection(entity)
             break;
     }
 }

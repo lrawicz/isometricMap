@@ -11,9 +11,7 @@ export const tiles = {
 };
 
 export async function loadTiles(): Promise<void> {
-  const images = [
-    { name: 'star', src: "./icons/arrow_isometric.png" }
-  ];
+  const images: any[] = [];
 
   const totalSteps = images.length + 1;
   let completed = 0;
