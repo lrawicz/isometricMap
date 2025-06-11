@@ -1,9 +1,8 @@
 import axios from "../../../../node_modules/axios/index";
 import { groundLevel, getWaterLevel } from "../../../data/Zlevel";
 import { map3D, mapAdministrator } from "./mapAdministrator";
-import {DynamicObject} from "../types"
+import {DynamicObject, SpriteJSONData} from "../interfaces"
 import { carSpriteSheetJSON } from "../../../spritesheetJson/car";
-import { SpriteJSONData } from "../../../spritesheetJson/interface";
 import { boatSpriteSheetJSON } from "../../../spritesheetJson/boat";
 import { floorSpriteSheetJSON } from "../../../spritesheetJson/floor";
 import { containerSpriteSheetJSON } from "../../../spritesheetJson/containers";
@@ -84,7 +83,8 @@ class objectAdministrator{
       }
     async fetch():Promise<null>{
         try{
-            let result:any =  await axios.get(`${import.meta.env.VITE_API_URL}/map/${mapAdministrator.indexMap}`)
+            // @ts-ignore
+            let result:any =  await axios.get(`${import.meta.env.VITE_API_URL}/map/${mapAdministrator.indexMap}`) 
             this.totalObj = Object
                                     .entries(result.data.dynamicObjects)
                                     .map((data:[string,any])=>data[1])

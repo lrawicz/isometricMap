@@ -1,4 +1,4 @@
-import { DynamicObject } from "../../types";
+import { DynamicObject } from "../../interfaces";
 
 export function drawGrua(entity:DynamicObject){
 

@@ -3,7 +3,7 @@ import { mapAdministrator } from "../isometric/singletons/mapAdministrator";
 import { ObjAdministrator } from "../isometric/singletons/objectAdministrator";
 
 import { userSelection } from "../isometric/singletons/UserSelection";
-import { isoPosition, DynamicObject } from "../isometric/types";
+import { isoPosition, DynamicObject } from "../isometric/interfaces";
 import { isoSort, screenToIsometric } from "./isometricTools";
 
 

@@ -1,4 +1,4 @@
-import { DynamicObject } from "../../../core/isometric/types"
+import { DynamicObject } from "../../../core/isometric/interfaces"
 
 export const woodStaticItems:Record<string,DynamicObject>= 
     {
