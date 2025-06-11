@@ -3,7 +3,7 @@ import { isometricToScreen } from "../../../tools/isometricTools";
 import { getScaleToFit } from "../../../tools/math";
 import { ObjAdministrator } from "../../singletons/objectAdministrator";
 import { tileRealSize } from "../../tileSize";
-import { DynamicObject } from "../../types";
+import { DynamicObject } from "../../interfaces";
 
 
 export function drawTile(

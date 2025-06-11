@@ -46,7 +46,14 @@ class PortMap {
     {
       id: 'region-wood',
       mapId: 'wood',
-      points: '800,235 900,180 1015,238 910,295',
+      points: `
+              ${900+25},${180+28} 
+              ${990},${238} 
+              ${910+10},${295-10}
+              ${840},${235} 
+              ${840+30},${235-18} 
+              ${840+30+20},${235-2} 
+              `,
       title: 'Madera'
     },
     {
@@ -55,10 +62,19 @@ class PortMap {
       points: '860,65 920,15 980,50 920,100',
       title: 'Casita'
     },
+    {
+      id: 'region-parking',
+      mapId: 'parking',
+      points: `${960-60},${145+37} 
+              ${960+28-60}, ${145+20+37} 
+              ${960-60},${145+20*2+37} 
+              ${960-28-60},${145+20+37}`,
+      title: 'parking'
+    },
   ];
 
   constructor() {
-    this.verifyOrCreateElements();
+    this.verifyOrCreateElements(); // No entiendo la necesidad de esta funcion
     this.mapContainer = document.getElementById('port-map-container');
     this.mapWrapper = document.getElementById('port-map-wrapper');
     this.mapImage = document.getElementById('port-map-image') as HTMLImageElement;

@@ -3,6 +3,7 @@ import { boats02Map } from "./boats02/boats02Map"
 import { carbonMap } from "./carbon/carbonMap"
 import { casitaMap } from "./casita/casitaMap"
 import { containersMap } from "./containers/containersMap"
+import { parkingMap } from "./parking/parkingMap"
 import { woodMap } from "./wood/woodMap"
 
 
@@ -13,5 +14,6 @@ export const all2DMaps = {
     carbon:carbonMap,
     casita:casitaMap,
     containers:containersMap,
+    parking:parkingMap,
     wood:woodMap,
 }

@@ -1,11 +1,10 @@
-import { SpriteJSONData } from "../../spritesheetJson/interface";
-
 export type Orientation = "NW" | "NE" | "SE" | "SW";
 
 export interface isoPosition{
   x:number,
   y:number,
-  z:number
+  z:number,
+  superZ?:number
 }
 export interface isoSize {
   /** Nº de losetas desde la popa hasta la proa [LARGO]                       */
@@ -22,14 +21,35 @@ export interface DynamicObject{
     id:string,
     hasContainer?:boolean
     size:isoSize,
-    type:"sand"|"floor"|"boat"|"car"|"montacarga"|"grua"|"carbon"|"container"|"truck"|"wood"|"barrera"|"casita"|"selection"
+    type:"sand"|"floor"|"boat"|"car"|"montacargas"|"grua"|"carbon"|"container"|"truck"|"wood"|"barrera"|"casita"|"selection"
     floorType:"ground"|"water"|null
     orientation:Orientation
     info?:Record<string,any>|null
-    spriteSelected?:string
+    spriteSelected?:string,
+    nonInteractive?:boolean,
 }
 export interface staticObject{
   position:isoPosition
   spriteJSON:SpriteJSONData
 }
-// Note: dirVec was moved to utils.ts
+export interface Frame {
+  startX:number,
+  startY:number,
+  width:number,
+  height:number,
+  frames:null|number,
+  originalSize?:isoSize,
+  anchorOffset?: { x: number, y: number }; // Point in sprite (relative to its top-left) for world anchoring
+}
+
+export interface SpriteJSONData {
+  spriteSheetSrc:string,
+  img?: HTMLImageElement,
+  sprites:    Record<string, {
+      NW?:Frame[],
+      NE?:Pick<Frame,"anchorOffset">[],
+      SE:Frame[],
+      SW?:Pick<Frame,"anchorOffset">[]
+  }
+  >
+}

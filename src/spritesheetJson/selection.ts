@@ -1,6 +1,6 @@
-import { SpriteJSONData } from "./interface";
+import { SpriteJSONData } from "../core/isometric/interfaces";
 
-export const selectionSpriteSheetJSON: SpriteJSONData = {
+export const selectionSpriteSheetJSON:SpriteJSONData = {
     spriteSheetSrc: "./objects/spritesheet/selection.png",
     sprites: {
         lineaSE: {

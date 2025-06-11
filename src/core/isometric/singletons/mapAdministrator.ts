@@ -2,7 +2,7 @@ import { all2DMaps } from "../../../data/maps/allmaps"
 import { groundLevel, maxZLevel, getWaterLevel, registerWaterLevelCallback } from "../../../data/Zlevel"
 import { drawObject } from "../drawObjects/drawObject"
 import { ObjAdministrator } from "./objectAdministrator"
-import { DynamicObject } from "../types"
+import { DynamicObject } from "../interfaces"
 import { userSelection } from "./UserSelection"
 import { getVisibleIsometricRange } from "../../tools/isometricTools"
 

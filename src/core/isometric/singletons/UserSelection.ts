@@ -1,10 +1,7 @@
 import { groundLevel, getWaterLevel } from "../../../data/Zlevel"
 import { setLogData } from "../../menu/menu"
-import { tiles } from "../tileset"
-import { drawSelection_part2 } from "../drawObjects/Done/drawSelection"
-import { DynamicObject, isoPosition } from "../types"
+import { DynamicObject, isoPosition } from "../interfaces"
 import { ObjAdministrator } from "./objectAdministrator"
-import { drawSelection } from "../drawObjects/Done/drawSelection"
 
 class UserSelection {
     private static _instance: UserSelection | null = null
