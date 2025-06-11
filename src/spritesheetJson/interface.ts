@@ -18,7 +18,8 @@ export interface SpriteJSONData {
         NE?:Pick<Frame,"anchorOffset">[],
         SE:Frame[],
         SW?:Pick<Frame,"anchorOffset">[],
-
+        INDS?:Frame[]
+        INDI?:Frame[]
     }
     >
 }

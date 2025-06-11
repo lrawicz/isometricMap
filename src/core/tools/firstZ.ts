@@ -82,7 +82,7 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
         ));
 
         console.log(`Object selected: ${sortedFoundObjects[0].id}`, sortedFoundObjects[0]);
-        userSelection.setObject(sortedFoundObjects[0].id);
+        userSelection.setObject(sortedFoundObjects[0]);
         return true
     }else{
         console.log("No object selected");
