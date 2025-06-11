@@ -1,4 +1,4 @@
-import { SpriteJSONData } from "./interface";
+import { SpriteJSONData } from "../core/isometric/interfaces";
 
 export const montacargasSpriteSheetJSON:SpriteJSONData = {
     spriteSheetSrc:"./objects/spritesheet/Montacaegas no cubo corrected-testing-outside.png",
