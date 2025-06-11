@@ -126,9 +126,14 @@ export function universalDraw(
         actualScaleFactor = getScaleToFit(sW_original, sH_original, targetSpriteDisplayWidth, targetSpriteDisplayHeight);
     }
 
-    const dW_sprite = sW_original * actualScaleFactor * Math.sqrt(3);
-    const dH_sprite = sH_original * actualScaleFactor * Math.sqrt(3);
-
+    let dW_sprite = sW_original * actualScaleFactor * Math.sqrt(3);
+    let dH_sprite = sH_original * actualScaleFactor * Math.sqrt(3);
+    if(options.reEscale){
+         //dW_sprite = dW_sprite *Math.max(entity.size.length,entity.size.width)
+         //dH_sprite = dH_sprite *Math.max(entity.size.length,entity.size.width)
+         dW_sprite = dW_sprite *entity.size.width
+         dH_sprite = dH_sprite *entity.size.width
+    }
     // 4. Calcular el offset del ancla del sprite escalado
     const scaledSpriteAnchorOffsetX = spriteAnchorOffsetX_original * actualScaleFactor;
     const scaledSpriteAnchorOffsetY = spriteAnchorOffsetY_original * actualScaleFactor;

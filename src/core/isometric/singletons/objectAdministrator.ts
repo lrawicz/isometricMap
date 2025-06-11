@@ -20,6 +20,7 @@ import { parkingStaticItems } from "../../../data/maps/parking/parkingStaticItem
 import { woodStaticItems } from "../../../data/maps/wood/woodStaticItems";
 import { drawObject } from "../drawObjects/drawObject";
 import { isoSort } from "../../tools/isometricTools";
+import { montacargasSpriteSheetJSON } from "../../../spritesheetJson/montacargas";
 import { selectionSpriteSheetJSON } from "../../../spritesheetJson/selection";
 
 class objectAdministrator{
@@ -54,6 +55,7 @@ class objectAdministrator{
             carbon: carbonSpriteSheetJSON,
             wood: woodSpriteSheetJSON,
             truck: truckSpriteSheetJSON,
+            montacargas: montacargasSpriteSheetJSON,
             selection: selectionSpriteSheetJSON,
         };
       
