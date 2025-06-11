@@ -1,5 +1,5 @@
 import { groundLevel } from "../../../../data/Zlevel";
-import { DynamicObject } from "../../types";
+import { DynamicObject } from "../../interfaces";
 import { universalDraw, universalDrawOptions } from "./universalDraw";
 
 export function drawMontacargars(entity:DynamicObject){
