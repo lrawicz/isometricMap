@@ -128,16 +128,18 @@ export function universalDraw(
 
     let dW_sprite = sW_original * actualScaleFactor * Math.sqrt(3);
     let dH_sprite = sH_original * actualScaleFactor * Math.sqrt(3);
+    const escaleMultiplier = Math.max(entity.size.length,entity.size.width)
     if(options.reEscale){
-         //dW_sprite = dW_sprite *Math.max(entity.size.length,entity.size.width)
-         //dH_sprite = dH_sprite *Math.max(entity.size.length,entity.size.width)
-         dW_sprite = dW_sprite *entity.size.width
-         dH_sprite = dH_sprite *entity.size.width
+         dW_sprite = dW_sprite *escaleMultiplier
+         dH_sprite = dH_sprite *escaleMultiplier
     }
     // 4. Calcular el offset del ancla del sprite escalado
-    const scaledSpriteAnchorOffsetX = spriteAnchorOffsetX_original * actualScaleFactor;
-    const scaledSpriteAnchorOffsetY = spriteAnchorOffsetY_original * actualScaleFactor;
-
+    let scaledSpriteAnchorOffsetX = spriteAnchorOffsetX_original * actualScaleFactor;
+    let scaledSpriteAnchorOffsetY = spriteAnchorOffsetY_original * actualScaleFactor;
+    if(options.reEscale){
+        scaledSpriteAnchorOffsetX = scaledSpriteAnchorOffsetX *escaleMultiplier
+        scaledSpriteAnchorOffsetX = scaledSpriteAnchorOffsetX *escaleMultiplier
+    }
     // 5. Dibujar
     isometricCtx.save();
 

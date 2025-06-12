@@ -110,7 +110,7 @@ async function startObjectPolling() {
 // Detiene el sondeo de objetos
 function stopObjectPolling() {
   console.log("Solicitando detener el sondeo de objetos...");
-  isPollingObjects = false;
+  globalConfig.isPollingObjects = false;
 }
 
 start();

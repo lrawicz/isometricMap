@@ -26,6 +26,7 @@ export interface DynamicObject{
     orientation:Orientation
     info?:Record<string,any>|null
     spriteSelected?:string,
+    sorting?:number,
     nonInteractive?:boolean,
 }
 export interface staticObject{
