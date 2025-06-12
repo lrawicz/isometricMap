@@ -11,9 +11,16 @@ export function drawSelection(entity: DynamicObject) {
     }
 
     if (["SE", "SW"].includes(entity.orientation)) {
+        let center = getCenter(entity.size.length, entity.size.width);
+
+        if (entity.orientation === "SE") {
+            options.position.x = entity.position.x + center.row;
+            options.position.y = entity.position.y + center.col;
+        } else if (entity.orientation === "SW") {
+            options.position.x = entity.position.x + center.col;
+            options.position.y = entity.position.y + center.row;
+        }
         options.sprite = "INDS"
-        options.position.x = entity.position.x
-        options.position.y = entity.position.y
         universalDraw(entity, options)
 
         let lastX = 0;
@@ -110,7 +117,27 @@ export function drawSelection(entity: DynamicObject) {
         }
         universalDraw(entity, options);
 
-        options.sprite = "INDS"
-        universalDraw(entity, options)
+        let center = getCenter(entity.size.length, entity.size.width);
+
+        if (entity.orientation === "NW") {
+            options.position.x = entity.position.x + center.row;
+            options.position.y = entity.position.y + center.col;
+        } else if (entity.orientation === "NE") {
+            options.position.x = entity.position.x + center.col;
+            options.position.y = entity.position.y + center.row;
+        }
+        options.sprite = "INDS";
+        universalDraw(entity, options);
     }
+}
+
+function getCenter(height: number, width: number): { row: number; col: number } {
+    if (height < 1 || width < 1) {
+        return { row: 0, col: 0 };
+    }
+
+    const row = Math.floor(height / 2);
+    const col = Math.floor(width / 2);
+
+    return { row, col };
 }
