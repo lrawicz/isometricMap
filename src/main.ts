@@ -9,11 +9,8 @@ import { userSelection } from "./core/isometric/singletons/UserSelection";
 import { LoaderSystem } from "./core/loader";
 import { setupWaterControls } from "./core/menu/waterControls";
 import PortMap from "./core/isometric/portMap";
+import { globalConfig } from "./globalConfig";
 
-const FramesPerSecond = 24
-
-const OBJECT_POLLING_INTERVAL_MS = 1000; // Intervalo de sondeo: 3 segundos
-let isPollingObjects = false; // Controla si el sondeo está activo
 
 async function start() {
   try {
@@ -82,10 +79,9 @@ async function loop() {
 
   //menu
   setLogData(userSelection.selectedTile)
-  //await sleep(Math.floor( 1000 / FramesPerSecond))   //<--  comentar esta linea
   setTimeout(() => {
     requestAnimationFrame(loop);
-  }, 1000 / FramesPerSecond);
+  }, 1000 / globalConfig.FPS);
 }
 
 // Función para obtener y cargar objetos una vez
@@ -100,12 +96,10 @@ async function fetchAndLoadObjects() {
 
 // Inicia el sondeo periódico de objetos
 async function startObjectPolling() {
-  isPollingObjects = true;
-  console.log(`Iniciando sondeo de objetos cada ${OBJECT_POLLING_INTERVAL_MS / 1000} segundos.`);
-
-  while (isPollingObjects) {
-    await sleep(OBJECT_POLLING_INTERVAL_MS);
-    if (!isPollingObjects) break; // Salir si el sondeo se detuvo durante el sleep
+  console.log(`pulling: ${globalConfig.isPollingObjects}  at ${globalConfig.waitPulling / 1000} seconds.`)
+  while (globalConfig.isPollingObjects) {
+    await sleep(globalConfig.waitPulling);
+    if (!globalConfig.isPollingObjects) break; // Salir si el sondeo se detuvo durante el sleep
 
     //console.log("Sondeo: Verificando nuevos objetos...");
     await fetchAndLoadObjects();
