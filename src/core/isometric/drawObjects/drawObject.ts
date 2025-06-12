@@ -6,10 +6,14 @@ import { drawContainer } from "./Done/drawContainer";
 import { drawTile } from "./Done/drawTile";
 import { drawTruck } from "./Done/drawTruck";
 import { drawWood } from "./Done/drawWood";
-import { getWaterLevel } from "../../../data/Zlevel";
 import { drawSelection } from "./Done/drawSelection";
+import { globalConfig } from "../../../globalConfig";
 
 export function drawObject(entity:DynamicObject){
+    const diffX = Math.abs(entity.position.x-entity.positionFromServer.x)/ (globalConfig.FPS*1/2)
+    const diffY = Math.abs(entity.position.y-entity.positionFromServer.y)/ (globalConfig.FPS*1/2)
+    entity.position.x += entity.position.x>= entity.positionFromServer.x?-diffX :diffX 
+    entity.position.y += (entity.position.y>= entity.positionFromServer.y)?-diffY :diffY
     switch(entity.type){
         case "floor":
             drawTile(entity)
@@ -41,7 +45,7 @@ export function drawObject(entity:DynamicObject){
             break;
         case "grua":
             break;
-        case "montacarga":
+        case "montacargas":
             break;
         case "selection":
             drawSelection(entity)
