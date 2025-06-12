@@ -17,7 +17,7 @@ export interface isoSize {
 
 export interface DynamicObject{
     position:isoPosition
-    lastPosition?:isoPosition
+    positionFromServer:isoPosition
     id:string,
     hasContainer?:boolean
     size:isoSize,
