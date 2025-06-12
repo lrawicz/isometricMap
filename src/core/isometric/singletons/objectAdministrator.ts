@@ -21,6 +21,7 @@ import { drawObject } from "../drawObjects/drawObject";
 import { isoSort } from "../../tools/isometricTools";
 import { montacargasSpriteSheetJSON } from "../../../spritesheetJson/montacargas";
 import { selectionSpriteSheetJSON } from "../../../spritesheetJson/selection";
+import { globalConfig } from "../../../globalConfig";
 
 class objectAdministrator{
   private static _instance: objectAdministrator | null = null;
@@ -85,19 +86,22 @@ class objectAdministrator{
       }
     async fetch():Promise<null>{
         try{
-            // @ts-ignore
-            let result:any =  await axios.get(`${import.meta.env.VITE_API_URL}/map/${mapAdministrator.indexMap}`) 
-            this.totalObj = Object
-                                    .entries(result.data.dynamicObjects)
-                                    .map((data:[string,any])=>data[1])
-                                    .reduce((prev:Record<string,DynamicObject>,current:DynamicObject)=>{
-                prev[current.id] = current
-                return prev
+            let result:any =  await axios.get(`${globalConfig.apiUrl}/map/${mapAdministrator.indexMap}`) 
+            this.totalObj = Object.values(result.data.dynamicObjects).map((item:any)=>{
+                  return {
+                    ...item,
+                    position:{
+                      ...item.positionFromServer, // carga primero la posicion del server
+                      ...this.totalObj[item.id]?.position??null  // si ya tiene una posicion en el front la sobreescribe
+                    },
+                  }
+                  
+            }).reduce((prev:Record<string,DynamicObject>,current:DynamicObject)=>{
+              prev[current.id] = current
+              return prev
             },{})
             
-            Object.entries(this.staticObjects[mapAdministrator.indexMap]).map((data:[string,any])=>{
-              this.totalObj[data[0]] = data[1]
-            })
+              //
         }catch(e){
             console.log(e)
         }
