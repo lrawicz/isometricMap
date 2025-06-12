@@ -18,10 +18,10 @@ import { containersStaticItems } from "../../../data/maps/containers/containersS
 import { parkingStaticItems } from "../../../data/maps/parking/parkingStaticItems";
 import { woodStaticItems } from "../../../data/maps/wood/woodStaticItems";
 import { drawObject } from "../drawObjects/drawObject";
-import { isoSort } from "../../tools/isometricTools";
 import { montacargasSpriteSheetJSON } from "../../../spritesheetJson/montacargas";
 import { selectionSpriteSheetJSON } from "../../../spritesheetJson/selection";
 import { globalConfig } from "../../../globalConfig";
+import { isoQuickSort } from "../../tools/isometricTools";
 
 class objectAdministrator{
   private static _instance: objectAdministrator | null = null;
@@ -136,14 +136,13 @@ class objectAdministrator{
                         + (entity.position.y)         * 10
                         + (entity.position.x)         *  1
       })
-      const sorted = quickSort(Object.values(this.totalObj))
+      const sorted = isoQuickSort(Object.values(this.totalObj))
       // .reduce((prev:Record<string,DynamicObject>,current:DynamicObject)=>{
       //   prev[current.id] = current
       //   return prev
       // },{})
 
 
-      //const sortedObjects = Object.values(isoSort(this.totalObj))
       //console.log(sortedObjects)
       for (const element of sorted) {
         //console.log(element.id)
@@ -153,21 +152,3 @@ class objectAdministrator{
     }
 }
 export const ObjAdministrator = objectAdministrator.instance;
-
-const quickSort = (entities:DynamicObject[]):DynamicObject[] => {
-  if (entities.length <= 1) return entities
-
-  let pivot = entities[0];
-  let leftArr = [];
-  let rightArr = [];
-
-  for (let i = 1; i < entities.length; i++) {
-    if ((entities[i].sorting??0) < (pivot.sorting??0)) {
-    leftArr.push(entities[i]);
-    } else {
-      rightArr.push(entities[i]);
-    }
-  }
-
-  return [...quickSort(leftArr), pivot, ...quickSort(rightArr)];
-};
