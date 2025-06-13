@@ -105,6 +105,8 @@ class MapAdministrator {
         });
 
         this.activeMap = this.allMaps[this.indexMap];
+        ObjAdministrator.addZLevelToObjects()
+
     }
     drawActiveMap(){
         const visibleRange = getVisibleIsometricRange()
