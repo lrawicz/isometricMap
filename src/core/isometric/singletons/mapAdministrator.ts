@@ -98,12 +98,7 @@ class MapAdministrator {
             for (let y = 0; y < baseMap.length; y++) {
             for (let x = 0; x < baseMap[0].length; x++) {
                 if(["floor-water",null].includes(map3D[z][y][x])){
-                    if(z<=currentWaterLevel){
-                        map3D[z][y][x] = "floor-water";
-                    }else{
-                        map3D[z][y][x] = null;
-                    }
-
+                    map3D[z][y][x] = z<=currentWaterLevel ? "floor-water":null
                 }
             }}}
             this.allMaps[mapKey] = JSON.parse(JSON.stringify(map3D));
