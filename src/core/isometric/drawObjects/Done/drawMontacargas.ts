@@ -5,9 +5,6 @@ export function drawMontacargars(entity:DynamicObject){
     const sprite:string = entity.position.superZ?
                         entity.hasContainer?"baseFrontWithContainer":"baseFront"
                         :"baseBack"
-    if(entity.hasContainer ===true){
-        console.log("WTR")
-    }
     const options:universalDrawOptions ={
         position:entity.position,
         sprite,

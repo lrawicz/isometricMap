@@ -8,6 +8,7 @@ export const carbonStaticItems:Record<string,DynamicObject>=
             orientation:"SE",
             size:{length:19,width:8,height:1},
             type:"carbon",
+            positionFromServer:{x:2,y:2,z:0},
             position:{x:2,y:2,z:0},
             info:{},
             spriteSelected:"cube"
@@ -28,6 +29,7 @@ export const carbonStaticItems:Record<string,DynamicObject>=
             orientation:"SE",
             size:{length:19,width:8,height:1},
             type:"carbon",
+            positionFromServer:{x:2,y:14,z:0},
             position:{x:2,y:14,z:0},
             info:{},
             spriteSelected:"cube"

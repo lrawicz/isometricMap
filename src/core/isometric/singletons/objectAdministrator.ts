@@ -109,6 +109,13 @@ class objectAdministrator{
         }catch(e){
             console.log(e)
         }
+        Object.values(this.staticObjects[mapAdministrator.indexMap]).map((item:any)=>{
+          console.log(item.type)
+        })
+        this.totalObj = {
+          ...this.totalObj,
+          ...this.staticObjects[mapAdministrator.indexMap]
+        }
         this.addZLevelToObjects()
         return null
     }
@@ -126,8 +133,6 @@ class objectAdministrator{
         return this.totalObj
     }
     drawObjects(){
-      //recalculate position
-
       Object.values(this.totalObj).map((entity:DynamicObject)=>{
         //re set position for flow movement
         const diffX = Math.abs(entity.position.x-entity.positionFromServer.x)/ (globalConfig.FPS*1/2)
