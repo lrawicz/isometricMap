@@ -91,38 +91,21 @@ class MapAdministrator {
 
     public updateWaterLevels(): void {
         const currentWaterLevel = getWaterLevel();
-
         Object.keys(this.allMaps).forEach(mapKey => {
             const baseMap = this.allMaps[mapKey][0];
             const map3D = this.allMaps[mapKey];
-
-            for (let z = 0; z <= maxZLevel; z++) {
-                let waterTilesAdded = 0;
-                let waterTilesRemoved = 0;
-
-                for (let y = 0; y < baseMap.length; y++) {
-                    for (let x = 0; x < baseMap[0].length; x++) {
-                        const baseTile = baseMap[y][x];
-                        const currentTile = map3D[z]?.[y]?.[x];
-
-                        if (z === 0 && baseTile === null) {
-                            map3D[z][y][x] = "floor-water";
-                            waterTilesAdded++;
-                        } else if (z > 0 && z <= currentWaterLevel) {
-                            if (baseTile === null || (z > 1 && map3D[z - 1]?.[y]?.[x] === "floor-water")) {
-                                if (currentTile !== "floor-water") {
-                                    map3D[z][y][x] = "floor-water";
-                                    waterTilesAdded++;
-                                }
-                            }
-                        } else if (z > currentWaterLevel && currentTile === "floor-water") {
-                            map3D[z][y][x] = null;
-                            waterTilesRemoved++;
-                        }
+            for (let z = 0; z <= groundLevel; z++) {
+            for (let y = 0; y < baseMap.length; y++) {
+            for (let x = 0; x < baseMap[0].length; x++) {
+                if(["floor-water",null].includes(map3D[z][y][x])){
+                    if(z<=currentWaterLevel){
+                        map3D[z][y][x] = "floor-water";
+                    }else{
+                        map3D[z][y][x] = null;
                     }
-                }
-            }
 
+                }
+            }}}
             this.allMaps[mapKey] = JSON.parse(JSON.stringify(map3D));
         });
 
