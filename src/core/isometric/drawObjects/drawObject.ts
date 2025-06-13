@@ -8,12 +8,13 @@ import { drawTruck } from "./Done/drawTruck";
 import { drawWood } from "./Done/drawWood";
 import { drawSelection } from "./Done/drawSelection";
 import { globalConfig } from "../../../globalConfig";
+import { drawMontacargars } from "./Done/drawMontacargas";
 
 export function drawObject(entity:DynamicObject){
-    const diffX = Math.abs(entity.position.x-entity.positionFromServer.x)/ (globalConfig.FPS*1/2)
-    const diffY = Math.abs(entity.position.y-entity.positionFromServer.y)/ (globalConfig.FPS*1/2)
-    entity.position.x += entity.position.x>= entity.positionFromServer.x?-diffX :diffX 
-    entity.position.y += (entity.position.y>= entity.positionFromServer.y)?-diffY :diffY
+    // const diffX = Math.abs(entity.position.x-entity.positionFromServer.x)/ (globalConfig.FPS*1/2)
+    // const diffY = Math.abs(entity.position.y-entity.positionFromServer.y)/ (globalConfig.FPS*1/2)
+    // entity.position.x += entity.position.x>= entity.positionFromServer.x?-diffX :diffX 
+    // entity.position.y += (entity.position.y>= entity.positionFromServer.y)?-diffY :diffY
     switch(entity.type){
         case "floor":
             drawTile(entity)
@@ -39,13 +40,14 @@ export function drawObject(entity:DynamicObject){
         case "wood":
             drawWood(entity)
             break;
+        case "montacargas":
+            drawMontacargars(entity)
+            break;
         case "barrera":
             break;
         case "casita":
             break;
         case "grua":
-            break;
-        case "montacargas":
             break;
         case "selection":
             drawSelection(entity)

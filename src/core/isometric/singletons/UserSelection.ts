@@ -21,6 +21,7 @@ class UserSelection {
                 id: 'selection',
                 orientation: this.movObject.orientation,
                 position: this.movObject.position,
+                positionFromServer:this.movObject.position,
                 size: this.movObject.size,
                 type: 'selection',
             }

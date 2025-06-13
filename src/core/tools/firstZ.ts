@@ -4,7 +4,7 @@ import { ObjAdministrator } from "../isometric/singletons/objectAdministrator";
 
 import { userSelection } from "../isometric/singletons/UserSelection";
 import { isoPosition, DynamicObject } from "../isometric/interfaces";
-import { isoSort, screenToIsometric } from "./isometricTools";
+import { isoQuickSort, screenToIsometric } from "./isometricTools";
 
 
 function checkSelectionForObjects(screen:{x:number,y:number}){
@@ -73,15 +73,7 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
 
     if (foundObjects.length > 0) {
         // Ordenar los objetos encontrados para seleccionar el que está visualmente "más arriba" o "más cerca".
-        // isoSort(..., true) ordena por Z descendente, luego Y descendente, luego X descendente.
-        const sortedFoundObjects = Object.values(isoSort(
-            foundObjects.reduce((acc, obj) => {
-                acc[obj.id] = obj;
-                return acc;
-            }, {} as Record<string, DynamicObject>),
-            true // true para inverso (Z más alto primero)
-        ));
-
+        const sortedFoundObjects = isoQuickSort(foundObjects)
         console.log(`Object selected: ${sortedFoundObjects[0].id}`, sortedFoundObjects[0]);
         userSelection.setObject(sortedFoundObjects[0]);
         return true

@@ -106,35 +106,24 @@ function screenToIsometricAtZ(screenPos: ScreenPosition, z: number): IsometricPo
 
   return{ x: roundedIsoX, y: roundedIsoY, z: z };
 }
-export function isoSort(entities:Record<string,DynamicObject>,reverse:boolean=false):Record<string,DynamicObject>{
-  let result = Object.values(entities).sort((a:DynamicObject,b:DynamicObject)=>{
-  // Comparar por Meta-Z
-  if (a.position.superZ??0 !== b.position.superZ??0) {
-    return (a.position.superZ??0) - (b.position.superZ??0); // Orden ascendente de Z
-  }
-    // Comparar por Z
-  if (a.position.z !== b.position.z) {
-    return a.position.z - b.position.z; // Orden ascendente de Z
-  }
-  
-  // Si Z es igual, comparar por Y
-  if (a.position.y !== b.position.y) {
-    return a.position.y - b.position.y; // Orden ascendente de Y
-  }
-  
-  // Si Y también es igual, comparar por X
-  return a.position.x - b.position.x; // Orden ascendente de X
-  })
-  if(reverse) {
-    result =  result.reverse()
-  }
-  return result.reduce((prev:Record<string,DynamicObject>,current:DynamicObject)=>{
-  // convert to dict
-  prev[current.id] = current
-  return prev
-  },{})
-}
 
+export function isoQuickSort(entities:DynamicObject[]):DynamicObject[] {
+  if (entities.length <= 1) return entities
+
+  let pivot = entities[0];
+  let leftArr = [];
+  let rightArr = [];
+
+  for (let i = 1; i < entities.length; i++) {
+    if ((entities[i].sorting??0) < (pivot.sorting??0)) {
+    leftArr.push(entities[i]);
+    } else {
+      rightArr.push(entities[i]);
+    }
+  }
+
+  return [...isoQuickSort(leftArr), pivot, ...isoQuickSort(rightArr)];
+};
 /**
  * Calcula el rango aproximado de coordenadas isométricas (X, Y, Z) que son visibles
  * en la pantalla actual, considerando la cámara, el zoom y todos los niveles Z.

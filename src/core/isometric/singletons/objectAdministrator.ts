@@ -18,9 +18,10 @@ import { containersStaticItems } from "../../../data/maps/containers/containersS
 import { parkingStaticItems } from "../../../data/maps/parking/parkingStaticItems";
 import { woodStaticItems } from "../../../data/maps/wood/woodStaticItems";
 import { drawObject } from "../drawObjects/drawObject";
-import { isoSort } from "../../tools/isometricTools";
+import { montacargasSpriteSheetJSON } from "../../../spritesheetJson/montacargas";
 import { selectionSpriteSheetJSON } from "../../../spritesheetJson/selection";
 import { globalConfig } from "../../../globalConfig";
+import { isoQuickSort } from "../../tools/isometricTools";
 
 class objectAdministrator{
   private static _instance: objectAdministrator | null = null;
@@ -54,6 +55,7 @@ class objectAdministrator{
             carbon: carbonSpriteSheetJSON,
             wood: woodSpriteSheetJSON,
             truck: truckSpriteSheetJSON,
+            montacargas: montacargasSpriteSheetJSON,
             selection: selectionSpriteSheetJSON,
         };
       
@@ -103,7 +105,6 @@ class objectAdministrator{
         }catch(e){
             console.log(e)
         }
-        this.totalObj = isoSort(this.totalObj)
         this.addZLevelToObjects()
         return null
     }
@@ -121,9 +122,33 @@ class objectAdministrator{
         return this.totalObj
     }
     drawObjects(){
-      for (const element of Object.values(isoSort(this.getAllMovingObjects()))) {
+      //recalculate position
+
+      Object.values(this.totalObj).map((entity:DynamicObject)=>{
+        //re set position for flow movement
+        const diffX = Math.abs(entity.position.x-entity.positionFromServer.x)/ (globalConfig.FPS*1/2)
+        const diffY = Math.abs(entity.position.y-entity.positionFromServer.y)/ (globalConfig.FPS*1/2)
+        entity.position.x += entity.position.x>= entity.positionFromServer.x?-diffX :diffX 
+        entity.position.y += (entity.position.y>= entity.positionFromServer.y)?-diffY :diffY
+
+        entity.sorting =           entity.position.z *1000 
+                        + (entity.position.superZ??0) *100
+                        + (entity.position.y)         * 10
+                        + (entity.position.x)         *  1
+      })
+      const sorted = isoQuickSort(Object.values(this.totalObj))
+      // .reduce((prev:Record<string,DynamicObject>,current:DynamicObject)=>{
+      //   prev[current.id] = current
+      //   return prev
+      // },{})
+
+
+      //console.log(sortedObjects)
+      for (const element of sorted) {
+        //console.log(element.id)
         drawObject(element)
       }
+      //console.log("-------------")
     }
 }
 export const ObjAdministrator = objectAdministrator.instance;
