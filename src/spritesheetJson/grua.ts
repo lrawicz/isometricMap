@@ -1,7 +1,8 @@
-import { SpriteJSONData } from "./interface";
+import { SpriteJSONData } from "../core/isometric/interfaces";
+
 
 export const gruaSpriteSheetJSON:SpriteJSONData = {
-    spriteSheetSrc:"./objects/spritesheet/montacargas.png",
+    spriteSheetSrc:"./objects/spritesheet/grua512.png",
     sprites:{
         base:{
             SE:[{
@@ -12,10 +13,13 @@ export const gruaSpriteSheetJSON:SpriteJSONData = {
                     height:3,
                     length: 5
                 },
-                width: 128,
-                height: 140,
+                width: 512,
+                height: 512,
                 frames:null,
-                anchorOffset: { x: 12,  y: 70 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
+                anchorOffset: { 
+                    x: 40,
+                    y: 100*33
+                }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
             }],
         }
 }

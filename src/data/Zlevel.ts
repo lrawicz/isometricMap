@@ -4,7 +4,7 @@ export const maxZLevel: number = 5 //start at 0
 // export const waterLevel:number = 2
 export const groundLevel: number = 4 //start at 0
 
-let _waterLevel: number = 2;
+let _waterLevel: number = 3;
 const callbacks: (() => void)[] = [];
 
 export const minWaterLevel: number = 0;

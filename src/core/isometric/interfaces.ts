@@ -21,7 +21,10 @@ export interface DynamicObject{
     id:string,
     hasContainer?:boolean
     size:isoSize,
-    type:"sand"|"floor"|"boat"|"car"|"montacargas"|"grua"|"carbon"|"container"|"truck"|"wood"|"barrera"|"casita"|"selection"
+    type:"sand"|"floor"|"boat"
+        |"car"|"montacargas"|"grua"
+        |"carbon"|"container"|"truck"
+        |"wood"|"barrera"|"casita"|"selection"
     floorType:"ground"|"water"|null
     orientation:Orientation
     info?:Record<string,any>|null

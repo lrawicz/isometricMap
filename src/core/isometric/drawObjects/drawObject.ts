@@ -9,6 +9,7 @@ import { drawWood } from "./Done/drawWood";
 import { drawSelection } from "./Done/drawSelection";
 import { globalConfig } from "../../../globalConfig";
 import { drawMontacargars } from "./Done/drawMontacargas";
+import { drawGrua } from "./Done/drawGrua";
 
 export function drawObject(entity:DynamicObject){
     // const diffX = Math.abs(entity.position.x-entity.positionFromServer.x)/ (globalConfig.FPS*1/2)
@@ -48,6 +49,7 @@ export function drawObject(entity:DynamicObject){
         case "casita":
             break;
         case "grua":
+            drawGrua(entity)
             break;
         case "selection":
             drawSelection(entity)

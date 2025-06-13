@@ -19,9 +19,11 @@ import { parkingStaticItems } from "../../../data/maps/parking/parkingStaticItem
 import { woodStaticItems } from "../../../data/maps/wood/woodStaticItems";
 import { drawObject } from "../drawObjects/drawObject";
 import { montacargasSpriteSheetJSON } from "../../../spritesheetJson/montacargas";
+
 import { selectionSpriteSheetJSON } from "../../../spritesheetJson/selection";
 import { globalConfig } from "../../../globalConfig";
 import { isoQuickSort } from "../../tools/isometricTools";
+import { gruaSpriteSheetJSON } from "../../../spritesheetJson/grua";
 
 class objectAdministrator{
   private static _instance: objectAdministrator | null = null;
@@ -57,6 +59,8 @@ class objectAdministrator{
             truck: truckSpriteSheetJSON,
             montacargas: montacargasSpriteSheetJSON,
             selection: selectionSpriteSheetJSON,
+            grua:gruaSpriteSheetJSON
+
         };
       
         await Promise.all(
