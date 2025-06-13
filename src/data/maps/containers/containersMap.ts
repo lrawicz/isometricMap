@@ -167,4 +167,46 @@ export const containersMap: map2D = [
       "floor-concreteLight", "floor-concreteLight", "floor-concreteLight", "floor-concreteLight", "floor-concreteLight"  
     ,null,null,null,null,null,null
   ],
+  [ 
+    "floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete",
+    "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", 
+      "floor-concreteLight", "floor-concreteLight", "floor-concreteLight", "floor-concreteLight", "floor-concreteLight"  
+    ,null,null,null,null,null,null
+  ],
+  [ 
+    "floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete",
+    "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", 
+      "floor-concreteLight", "floor-concreteLight", "floor-concreteLight", "floor-concreteLight", "floor-concreteLight"  
+    ,null,null,null,null,null,null
+  ],
+  [ 
+    "floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete",
+    "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", 
+      "floor-concreteLight", "floor-concreteLight", "floor-concreteLight", "floor-concreteLight", "floor-concreteLight"  
+    ,null,null,null,null,null,null
+  ],
+  [ 
+    "floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete",
+    "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", 
+      "floor-concreteLight", "floor-concreteLight", "floor-concreteLight", "floor-concreteLight", "floor-concreteLight"  
+    ,null,null,null,null,null,null
+  ],
+  [ 
+    "floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete",
+    "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", 
+      "floor-concreteLight", "floor-concreteLight", "floor-concreteLight", "floor-concreteLight", "floor-concreteLight"  
+    ,null,null,null,null,null,null
+  ],
+  [ 
+    "floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete",
+    "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", 
+      "floor-concreteLight", "floor-concreteLight", "floor-concreteLight", "floor-concreteLight", "floor-concreteLight"  
+    ,null,null,null,null,null,null
+  ],
+  [ 
+    "floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete","floor-concrete",
+    "floor-concrete", "floor-lineaNorOeste", "floor-doblePunteado", "floor-lineaSurEste", "floor-concrete", 
+      "floor-concreteLight", "floor-concreteLight", "floor-concreteLight", "floor-concreteLight", "floor-concreteLight"  
+    ,null,null,null,null,null,null
+  ],
 ];
