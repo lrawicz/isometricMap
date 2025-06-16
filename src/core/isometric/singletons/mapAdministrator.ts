@@ -5,6 +5,7 @@ import { ObjAdministrator } from "./objectAdministrator"
 import { DynamicObject } from "../interfaces"
 import { userSelection } from "./UserSelection"
 import { getVisibleIsometricRange } from "../../tools/isometricTools"
+import { camera, scale, setScale } from "../camera"
 
 export type map2D = (null | string)[][]
 export type map3D = (null | string)[][][]
@@ -36,7 +37,7 @@ class MapAdministrator {
         });
 
         this.indexMap = all2DMapsKeys[0]
-        this.activeMap = this.allMaps[this.indexMap]
+        this.setMap(this.indexMap)
     }
     getActiveMap() {
         return this.allMaps[this.indexMap]
@@ -139,6 +140,7 @@ class MapAdministrator {
         }}}
     }
     setMap(mapId: string) {
+        console.log("HOLA")
         userSelection.setObject(null)
         if (this.allMaps[mapId]) {
             this.indexMap = mapId;
@@ -146,7 +148,40 @@ class MapAdministrator {
         } else {
             console.error(`Mapa no encontrado: ${mapId}`);
         }
+        switch(mapId){
+            case "casita":
+                camera.x = -765.8
+                camera.y = -80.5
+                setScale(0.34)
+            break;
+            case "boats01":
+                camera.x = -742.6
+                camera.y = -106.09
+                setScale(0.1)
+            break;
+            case "carbon":
+                camera.x = -981.6
+                camera.y = -146.7
+                setScale(0.22)
+            break;
+            case "wood":
+                camera.x = -950.4
+                camera.y = -49.8
+                setScale(0.22)
+                break;
+            case "containers":
+                camera.x = -718.4
+                camera.y = -32.8
+                setScale(0.22)
+            break;
+            case "parking":
+                camera.x = -856
+                camera.y = -101.7
+                setScale(0.34)
+            break;
+        }
         ObjAdministrator.fetch()
+
     }
 }
 export const mapAdministrator = MapAdministrator.instance;
