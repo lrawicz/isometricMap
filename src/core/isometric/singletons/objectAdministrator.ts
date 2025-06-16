@@ -24,6 +24,7 @@ import { selectionSpriteSheetJSON } from "../../../spritesheetJson/selection";
 import { globalConfig } from "../../../globalConfig";
 import { isoQuickSort } from "../../tools/isometricTools";
 import { gruaSpriteSheetJSON } from "../../../spritesheetJson/grua";
+import { barreraSpriteSheetJSON } from "../../../spritesheetJson/barrera";
 
 class objectAdministrator{
   private static _instance: objectAdministrator | null = null;
@@ -59,8 +60,8 @@ class objectAdministrator{
             truck: truckSpriteSheetJSON,
             montacargas: montacargasSpriteSheetJSON,
             selection: selectionSpriteSheetJSON,
-            grua:gruaSpriteSheetJSON
-
+            grua:gruaSpriteSheetJSON,
+            barrera:barreraSpriteSheetJSON
         };
       
         await Promise.all(
@@ -109,9 +110,6 @@ class objectAdministrator{
         }catch(e){
             console.log(e)
         }
-        Object.values(this.staticObjects[mapAdministrator.indexMap]).map((item:any)=>{
-          console.log(item.type)
-        })
         this.totalObj = {
           ...this.totalObj,
           ...this.staticObjects[mapAdministrator.indexMap]
