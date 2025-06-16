@@ -11,6 +11,7 @@ import { globalConfig } from "../../../globalConfig";
 import { drawMontacargars } from "./Done/drawMontacargas";
 import { drawGrua } from "./Done/drawGrua";
 import { drawBarrera } from "./Done/drawBarrera";
+import { drawCasita } from "./Done/drawCasita";
 
 export function drawObject(entity:DynamicObject){
     // const diffX = Math.abs(entity.position.x-entity.positionFromServer.x)/ (globalConfig.FPS*1/2)
@@ -46,6 +47,7 @@ export function drawObject(entity:DynamicObject){
             drawMontacargars(entity)
             break;
         case "casita":
+            drawCasita(entity)
             break;
         case "grua":
             drawGrua(entity)

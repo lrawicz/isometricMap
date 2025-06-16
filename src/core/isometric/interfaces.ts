@@ -26,7 +26,7 @@ export interface DynamicObject{
         |"car"|"montacargas"|"grua"
         |"carbon"|"container"|"truck"
         |"wood"|"barrera"|"casita"|"selection"
-        |"barrera"
+        |"barrera"|"casita"
     floorType:"ground"|"water"|null
     orientation:Orientation
     info?:Record<string,any>|null

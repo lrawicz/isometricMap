@@ -25,6 +25,7 @@ import { globalConfig } from "../../../globalConfig";
 import { isoQuickSort } from "../../tools/isometricTools";
 import { gruaSpriteSheetJSON } from "../../../spritesheetJson/grua";
 import { barreraSpriteSheetJSON } from "../../../spritesheetJson/barrera";
+import { casitaSpriteSheetJSON } from "../../../spritesheetJson/casita";
 
 class objectAdministrator{
   private static _instance: objectAdministrator | null = null;
@@ -61,7 +62,8 @@ class objectAdministrator{
             montacargas: montacargasSpriteSheetJSON,
             selection: selectionSpriteSheetJSON,
             grua:gruaSpriteSheetJSON,
-            barrera:barreraSpriteSheetJSON
+            barrera:barreraSpriteSheetJSON,
+            casita:casitaSpriteSheetJSON
         };
       
         await Promise.all(
