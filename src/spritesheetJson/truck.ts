@@ -39,7 +39,7 @@ export const truckSpriteSheetJSON:SpriteJSONData = {
                 anchorOffset: { x: 0,  y: 0 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
             }],
         },
-        bodyFull:{
+        bodyContainer:{
             SE:[{
                 startX:128*2,
                 startY:128*1,
@@ -50,6 +50,24 @@ export const truckSpriteSheetJSON:SpriteJSONData = {
             }],
             NW:[{
                 startX:128*2,
+                startY:128*0,
+                width: 128,
+                height: 128,
+                frames:null,
+                anchorOffset: { x: 0,  y: 0 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
+            }],
+        },
+        bodyWood:{
+            SE:[{
+                startX:128*3,
+                startY:128*1,
+                width: 128,
+                height: 128,
+                frames:null,
+                anchorOffset: { x: 0,  y: 0 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
+            }],
+            NW:[{
+                startX:128*3,
                 startY:128*0,
                 width: 128,
                 height: 128,

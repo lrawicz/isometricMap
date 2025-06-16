@@ -1,10 +1,18 @@
 import { SpriteJSONData } from "../core/isometric/interfaces";
 
 export const boatSpriteSheetJSON:SpriteJSONData = {
-    spriteSheetSrc:"./objects/spritesheet/barco_total_testing.png",
+    spriteSheetSrc:"./objects/spritesheet/barco_total_testing_v2.png",
     //img:undefined, definido a futuro
     sprites:{
         proa:{
+            SE:[{
+                startX:256*0,
+                startY:256*0,
+                width: 256,
+                height: 256,
+                frames:null,
+                anchorOffset: { x: 0,   y: 0 }
+            }],
             NW:[{
                 startX:256*1,
                 startY:256*0,
@@ -16,19 +24,11 @@ export const boatSpriteSheetJSON:SpriteJSONData = {
             NE:[{
                 anchorOffset: { x: 0,  y: 0}  
             }],
-            SE:[{
-                startX:256*0,
-                startY:256*0,
-                width: 256,
-                height: 256,
-                frames:null,
-                anchorOffset: { x: 0,   y: 0 }
-            }],
             SW:[{
                 anchorOffset: { x: 0,   y: 0 }
             }]
         },
-        bodyEmpty:{
+        body_0:{
             SE:[{
                 startX:256*0,
                 startY:256*1,
@@ -38,8 +38,8 @@ export const boatSpriteSheetJSON:SpriteJSONData = {
                 anchorOffset: { x: 0,  y: 0 } 
             }],
             NW:[{
-                startX:256*1,
-                startY:256*1,
+                startX:256*0,
+                startY:256*2,
                 width: 256,
                 height: 256,
                 frames:null,
@@ -52,18 +52,18 @@ export const boatSpriteSheetJSON:SpriteJSONData = {
                 anchorOffset: { x: 0,   y: 0 }
             }]
         },
-        bodyFull:{
+        body_6:{
             SE:[{
-                startX:256*0,
-                startY:256*3,
+                startX:256*6,
+                startY:256*1,
                 width: 256,
                 height: 256,
                 frames:null,
                 anchorOffset: { x: 0,  y: 0 } 
             }],
             NW:[{
-                startX:256*1,
-                startY:256*3,
+                startX:256*6,
+                startY:256*2,
                 width: 256,
                 height: 256,
                 frames:null,
@@ -78,16 +78,16 @@ export const boatSpriteSheetJSON:SpriteJSONData = {
         },
         popa:{
             SE:[{
-                startX:256*0,
-                startY:256*2,
+                startX:256*2,
+                startY:256*0,
                 width: 256,
                 height: 256,
                 frames:null,
                 anchorOffset: { x: 0,  y: 0 }  
             }],
             NW:[{
-                startX:256*1,
-                startY:256*2,
+                startX:256*3,
+                startY:256*0,
                 width: 256,
                 height: 256,
                 frames:null,

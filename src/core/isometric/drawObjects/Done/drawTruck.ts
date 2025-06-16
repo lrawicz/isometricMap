@@ -1,3 +1,4 @@
+import { truckSpriteSheetJSON } from "../../../../spritesheetJson/truck";
 import { isoPosition, DynamicObject } from "../../interfaces";
 import { universalDraw, universalDrawOptions } from "./universalDraw";
 
@@ -19,11 +20,16 @@ export function drawTruck(entity: DynamicObject) {
 
     if(["SW","SE"].includes(entity.orientation)){
         //body 
-        options.sprite = entity.hasContainer === true? "bodyFull":"bodyEmpty"
-
-        for (let index = 1; index < length; index++) {
-            options.position.x = entity.position.x+ difPosition[entity.orientation].x*(index-1) 
-            options.position.y = entity.position.y+ difPosition[entity.orientation].y*(index-1)
+        for (let index = 0; index < length-1; index++) {
+            options.sprite = "bodyEmpty"
+            if(((entity.size.length-1)-index)<=(entity.hasContainer||0)){
+               options.sprite = "bodyContainer"
+            }
+            if(((entity.size.length-1)-index)<=(entity.hasWood||0)){
+                options.sprite = "bodyWood"
+            }
+            options.position.x = entity.position.x+ difPosition[entity.orientation].x*(index) 
+            options.position.y = entity.position.y+ difPosition[entity.orientation].y*(index)
             universalDraw(entity,options)
         }
          //head 
@@ -42,10 +48,16 @@ export function drawTruck(entity: DynamicObject) {
         universalDraw(entity,options)    
 
         //body 
-        options.sprite = entity.hasContainer === true? "bodyFull":"bodyEmpty"
-
+        
         let tmp = entity.orientation.includes("E")? "SW":"SE"
         for (let index = 1; index <length; index++) {
+            options.sprite = "bodyEmpty"
+            if((entity.hasContainer||0)>index-1){
+                options.sprite = "bodyContainer"
+            }
+            if((entity.hasWood||0)>index-1){
+                options.sprite = "bodyWood"
+            }
             options.position.x = entity.position.x+ difPosition[tmp].x*(index) 
             options.position.y = entity.position.y+ difPosition[tmp].y*(index)
             universalDraw(entity,options)    

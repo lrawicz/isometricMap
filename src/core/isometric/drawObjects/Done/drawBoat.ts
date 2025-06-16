@@ -26,7 +26,7 @@ export function drawBoat(entity: DynamicObject) {
    
 
         //body 
-        options.sprite = entity.hasContainer === true? "bodyFull":"bodyEmpty"
+        options.sprite = (entity.hasContainer||0) >0? "body_6":"body_0"
         for (let index = 0; index < length-2; index++) {
             options.position.x = entity.position.x+ difPosition[entity.orientation].x*(index+1) 
             options.position.y = entity.position.y+ difPosition[entity.orientation].y*(index+1)
@@ -48,10 +48,9 @@ export function drawBoat(entity: DynamicObject) {
         options.position.x = entity.position.x
         options.position.y = entity.position.y
         universalDraw(entity,options)
-
-        //body 
-        options.sprite= entity.hasContainer === true? "bodyFull":"bodyEmpty"
-        let tmp = entity.orientation.includes("E")? "SW":"SE"
+        // //body 
+        options.sprite= (entity.hasContainer||0) >0? "body_6":"body_0"
+         let tmp = entity.orientation.includes("E")? "SW":"SE"
         for (let index = 1; index <length-1; index++) {
             options.position.x = entity.position.x+ difPosition[tmp].x*(index) 
             options.position.y = entity.position.y+ difPosition[tmp].y*(index)

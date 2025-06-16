@@ -19,7 +19,8 @@ export interface DynamicObject{
     position:isoPosition
     positionFromServer:isoPosition
     id:string,
-    hasContainer?:boolean
+    hasContainer?:number,
+    hasWood?:number
     size:isoSize,
     type:"sand"|"floor"|"boat"
         |"car"|"montacargas"|"grua"
