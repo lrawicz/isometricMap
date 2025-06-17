@@ -50,11 +50,11 @@
 }
 
 .object-visualizer-string {
-  color: #c41a16; /* rojo para strings */
+  color: #fff; /* blanco para strings */
 }
 
 .object-visualizer-number {
-  color: #1c00cf; /* azul para números */
+  color: #fff; /* blanco para números */
 }
 
 .object-visualizer-boolean {
