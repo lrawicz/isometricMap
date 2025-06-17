@@ -10,10 +10,7 @@ import { setupWaterControls } from "./core/menu/waterControls";
 import PortMap from "./core/isometric/portMap";
 import { globalConfig } from "./globalConfig";
 
-import { ObjectVisualizer } from "./core/tools/ojectVisualizer";
-
-const visualizerObjectInfo = new ObjectVisualizer('objectInfo');
-const visualizerWeatherInfo = new ObjectVisualizer('weatherInfo');
+import { visualizerObjectInfo, visualizerWeatherInfo } from "./core/tools/ojectVisualizer";
 
 async function start() {
   try {
@@ -45,30 +42,7 @@ async function start() {
       document.getElementById('weatherInfo')!.style.display = 'block';
       document.getElementById('objectInfo')!.style.display = 'block';
 
-      // Data de prueba para visualización
-      var obj = {
-        info: {
-          nombre: "Puerto Isométrico",
-          version: "1.0.0",
-          fecha: new Date().toLocaleDateString(),
-        },
-        items: [
-          {
-            id: 1,
-            nombre: "Contenedor 1",
-            tipo: "contenedor",
-            contenido: "Contenido del contenedor 1"
-          },
-          {
-            id: 2,
-            nombre: "Contenedor 2",
-            tipo: "contenedor",
-            contenido: "Contenido del contenedor 2"
-          }
-        ]
-      }
-
-      visualizerObjectInfo.visualize(obj, "Objeto de Ejemplo");
+      visualizerObjectInfo.visualize({}, "Data del objeto");
       visualizerWeatherInfo.visualize({
         clima: "Soleado",
         temperatura: "25°C",

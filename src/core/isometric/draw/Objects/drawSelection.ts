@@ -21,8 +21,9 @@ export function drawSelection(entity: DynamicObject) {
             options.position.y = entity.position.y + center.row;
         }
         options.sprite = "INDS"
+        options.position.superZ = 1
         universalDraw(entity, options)
-
+        options.position.superZ = 0
         let lastX = 0;
         for (let index = 0; index < entity.size.length; index++) {
 
@@ -127,6 +128,7 @@ export function drawSelection(entity: DynamicObject) {
             options.position.y = entity.position.y + center.row;
         }
         options.sprite = "INDS";
+        options.position.superZ = 1
         universalDraw(entity, options);
     }
 }

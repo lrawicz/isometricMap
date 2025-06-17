@@ -135,6 +135,7 @@ class objectAdministrator{
     drawObjects(){
       Object.values(this.totalObj).map((entity:DynamicObject)=>{
         //re set position for flow movement
+        if(entity.type ==="selection") return false
         const diffX = Math.abs(entity.position.x-entity.positionFromServer.x)/ (globalConfig.FPS*1/2)
         const diffY = Math.abs(entity.position.y-entity.positionFromServer.y)/ (globalConfig.FPS*1/2)
         entity.position.x += entity.position.x>= entity.positionFromServer.x?-diffX :diffX 

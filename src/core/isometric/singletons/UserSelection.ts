@@ -1,5 +1,6 @@
 import { groundLevel, getWaterLevel } from "../../../data/Zlevel"
 import { setLogData } from "../../menu/menu"
+import { visualizerObjectInfo } from "../../tools/ojectVisualizer"
 import { DynamicObject, isoPosition } from "../interfaces"
 import { ObjAdministrator } from "./objectAdministrator"
 
@@ -21,7 +22,7 @@ class UserSelection {
                 id: 'selection',
                 orientation: this.movObject.orientation,
                 position: this.movObject.position,
-                positionFromServer: this.movObject.positionFromServer,
+                positionFromServer: this.movObject.position,
                 size: this.movObject.size,
                 type: 'selection',
             }
@@ -51,6 +52,7 @@ class UserSelection {
         ObjAdministrator.totalObj[this.selection!.id] = this.selection!
         setLogData(this.selection.position)
         this.setSelectedTile(this.selection.position)
+        visualizerObjectInfo.visualize(this.movObject.info)
     }
     drawSelectionPart1() {
 

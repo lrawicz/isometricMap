@@ -163,3 +163,5 @@ export class ObjectVisualizer {
     return typeof value;
   }
 }
+export const visualizerObjectInfo = new ObjectVisualizer('objectInfo');
+export const visualizerWeatherInfo = new ObjectVisualizer('weatherInfo');
