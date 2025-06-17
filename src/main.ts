@@ -1,6 +1,5 @@
-import { isometricCanvas, isometricCtx, logCanvas, logCtx, menuCanvas, menuCtx, resizeAllCanvas } from "./core/canvas";
-import { drawInfo, setLogData } from "./core/menu/menu";
-import { loader } from "./core/isometric/loader";
+import { isometricCanvas, isometricCtx, menuCanvas, menuCtx, resizeAllCanvas } from "./core/canvas";
+import { crearVisualizacionJSON, drawInfo, setLogData } from "./core/menu/menu";
 import { rerender } from "./core/isometric/draw/renderer";
 import { setupCameraControls } from "./core/isometric/events";
 import { mapAdministrator } from "./core/isometric/singletons/mapAdministrator";
@@ -11,6 +10,7 @@ import { setupWaterControls } from "./core/menu/waterControls";
 import PortMap from "./core/isometric/portMap";
 import { globalConfig } from "./globalConfig";
 
+import { visualizerObjectInfo, visualizerWeatherInfo } from "./core/tools/ojectVisualizer";
 
 async function start() {
   try {
@@ -38,8 +38,17 @@ async function start() {
       LoaderSystem.hide();
       document.getElementById('content')!.style.display = 'block';
       document.getElementById('menuCanvas')!.style.display = 'block';
-      document.getElementById('logCanvas')!.style.display = 'block';
       document.getElementById('water-controls')!.style.display = 'block';
+      document.getElementById('weatherInfo')!.style.display = 'block';
+      document.getElementById('objectInfo')!.style.display = 'block';
+
+      visualizerObjectInfo.visualize({}, "Data del objeto");
+      visualizerWeatherInfo.visualize({
+        clima: "Soleado",
+        temperatura: "25°C",
+        humedad: "60%",
+        viento: "10 km/h"
+      }, "Información del Clima");
     }, 800);
 
     const portMap = new PortMap();
@@ -65,7 +74,7 @@ async function loop() {
 
   isometricCtx.clearRect(0, 0, isometricCanvas.width, isometricCanvas.height);
   menuCtx.clearRect(0, 0, menuCanvas.width, menuCanvas.height);
-  logCtx.clearRect(0, 0, logCanvas.width, logCanvas.height);
+  // logCtx.clearRect(0, 0, logCanvas.width, logCanvas.height);
 
 
   isometricCtx.fillStyle = "#555555";
@@ -78,7 +87,6 @@ async function loop() {
   rerender();
 
   //menu
-  setLogData(userSelection.selectedTile)
   setTimeout(() => {
     requestAnimationFrame(loop);
   }, 1000 / globalConfig.FPS);

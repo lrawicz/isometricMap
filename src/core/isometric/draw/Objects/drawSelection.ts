@@ -4,7 +4,7 @@ import { universalDraw, universalDrawOptions } from "./universalDraw";
 export function drawSelection(entity: DynamicObject) {
     let length = entity.size.length
     const options: universalDrawOptions = {
-        position: { x: 0, y: 0, z: entity.position.z },
+        position: { x: 0, y: 0, z: entity.position.z},
         sprite: "base",
         flip: false,
         reEscale: false,
@@ -12,7 +12,6 @@ export function drawSelection(entity: DynamicObject) {
 
     if (["SE", "SW"].includes(entity.orientation)) {
         let center = getCenter(entity.size.length, entity.size.width);
-
         if (entity.orientation === "SE") {
             options.position.x = entity.position.x + center.row;
             options.position.y = entity.position.y + center.col;
@@ -21,8 +20,9 @@ export function drawSelection(entity: DynamicObject) {
             options.position.y = entity.position.y + center.row;
         }
         options.sprite = "INDS"
+        options.position.superZ = 1
         universalDraw(entity, options)
-
+        options.position.superZ = 0
         let lastX = 0;
         for (let index = 0; index < entity.size.length; index++) {
 
@@ -127,6 +127,7 @@ export function drawSelection(entity: DynamicObject) {
             options.position.y = entity.position.y + center.row;
         }
         options.sprite = "INDS";
+        options.position.superZ = 1
         universalDraw(entity, options);
     }
 }

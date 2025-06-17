@@ -22,27 +22,27 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
         switch (entity.orientation) {
             case "NW": 
                 min_iso_x = entity.position.x ;
-                max_iso_x = entity.position.x +(entity.size.length - 1);
                 min_iso_y = entity.position.y ;
-                max_iso_y = entity.position.y +( entity.size.width - 1);
+                max_iso_x = entity.position.x +(entity.size.length );
+                max_iso_y = entity.position.y +( entity.size.width );
                 break;
             case "NE": 
-                min_iso_x= entity.position.x 
-                max_iso_x = entity.position.x+ (entity.size.width - 1) 
+                min_iso_x = entity.position.x
                 min_iso_y = entity.position.y
-                max_iso_y = entity.position.y+ (entity.size.length - 1);
+                max_iso_x= entity.position.x  + (entity.size.width )
+                max_iso_y = entity.position.y+ (entity.size.length );
                 break;
             case "SE": 
-                min_iso_x = entity.position.x ;
-                max_iso_x = entity.position.x + (entity.size.length - 1);
+                min_iso_x = entity.position.x;
                 min_iso_y = entity.position.y;
-                max_iso_y = entity.position.y + (entity.size.width - 1);
+                max_iso_x = entity.position.x + (entity.size.length );
+                max_iso_y = entity.position.y + (entity.size.width );
                 break;
             case "SW": 
                 min_iso_x = entity.position.x ;
-                max_iso_x = entity.position.x + (entity.size.width - 1);
                 min_iso_y = entity.position.y;
-                max_iso_y = entity.position.y + (entity.size.length - 1);
+                max_iso_x = entity.position.x + (entity.size.width );
+                max_iso_y = entity.position.y + (entity.size.length );
                 break;
             default:
                 console.warn(`Unknown orientation: ${entity.orientation} for entity ${entity.id}`);
@@ -57,9 +57,10 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
                 if (!clicked_tile_at_checkLevel) continue;
                 const click_x = clicked_tile_at_checkLevel.x;
                 const click_y = clicked_tile_at_checkLevel.y;
+                    
                 if (
-                    click_x >= min_iso_x && click_x <= max_iso_x &&
-                    click_y >= min_iso_y && click_y <= max_iso_y
+                    min_iso_x <= click_x  && click_x < max_iso_x &&
+                    min_iso_y <= click_y&& click_y < max_iso_y
                 ) {
                     console.log("found entitity!!!")
                     foundObjects.push(entity);
@@ -84,14 +85,11 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
     }
 }
 export function getFirstZFromMap(screen:{x:number,y:number}){
-    let a = screenToIsometric(screen,maxZLevel)
-    
     if(!checkSelectionForObjects(screen)){
-         let possiblesIso = screenToIsometric(screen,maxZLevel)
-        // console.log(possiblesIso)
-        let checkLevel = getWaterLevel()
-        //        userSelection.setSelectedTile({x:possiblesIso[checkLevel+1].x,y:possiblesIso[checkLevel+1].y,z:checkLevel+1})
+        const possiblesIso = screenToIsometric(screen,maxZLevel)
         if(possiblesIso === undefined) return null
+
+        let checkLevel:number = 0
         checkLevel = groundLevel
         if(        
             mapAdministrator.getActiveMap()[checkLevel+1]?.length>=possiblesIso[checkLevel].y &&
@@ -110,8 +108,6 @@ export function getFirstZFromMap(screen:{x:number,y:number}){
         ){
             let data = {x:possiblesIso[checkLevel].x,y:possiblesIso[checkLevel].y,z:checkLevel+1}
             userSelection.setSelectedTile({x:possiblesIso[checkLevel].x,y:possiblesIso[checkLevel].y,z:checkLevel+1})
-            //let possibleObject:string|null = mapAdministrator.getActiveMap()[checkLevel+1][possiblesIso[checkLevel].y][possiblesIso[checkLevel].x]
-            //userSelection.setObject(possibleObject)
         }
         userSelection.setObject(null)
         

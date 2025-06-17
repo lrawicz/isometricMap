@@ -11,7 +11,7 @@ import { drawSelection } from "./Objects/drawSelection";
 import { drawTile } from "./Objects/drawTile";
 import { drawTruck } from "./Objects/drawTruck";
 import { drawWood } from "./Objects/drawWood";
-
+import { globalConfig } from "../../../globalConfig"
 
 export function drawObject(entity:DynamicObject){
     switch(entity.type){
