@@ -17,7 +17,7 @@ import { casitaStaticItems } from "../../../data/maps/casita/casitaStaticItems";
 import { containersStaticItems } from "../../../data/maps/containers/containersStaticItems";
 import { parkingStaticItems } from "../../../data/maps/parking/parkingStaticItems";
 import { woodStaticItems } from "../../../data/maps/wood/woodStaticItems";
-import { drawObject } from "../drawObjects/drawObject";
+import { drawObject } from "../draw/drawObject";
 import { montacargasSpriteSheetJSON } from "../../../spritesheetJson/montacargas";
 
 import { selectionSpriteSheetJSON } from "../../../spritesheetJson/selection";

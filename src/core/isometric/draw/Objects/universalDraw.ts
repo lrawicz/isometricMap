@@ -1,8 +1,7 @@
-import { Frame } from "../../../../spritesheetJson/interface";
 import { isometricCtx } from "../../../canvas";
 import { isometricToScreen, TILE_HEIGHT_HALF, TILE_WIDTH_HALF } from "../../../tools/isometricTools"; // Importar constantes de tile
 import { getScaleToFit } from "../../../tools/math";
-import { isoPosition, DynamicObject, Orientation } from "../../interfaces";
+import { isoPosition, DynamicObject, Orientation, Frame } from "../../interfaces";
 import { scale } from "../../camera"; // Importar scale de la cámara
 import { ObjAdministrator } from "../../singletons/objectAdministrator";
 
@@ -96,7 +95,9 @@ export function universalDraw(
     if(spriteSet[orientation] && spriteSet[orientation].length >0){
         const data = spriteSet[orientation][0]
         if(data){
+            // @ts-ignore
             spriteAnchorOffsetX_original = data.anchorOffset.x
+            // @ts-ignore
             spriteAnchorOffsetY_original = data.anchorOffset.y
         }
     }

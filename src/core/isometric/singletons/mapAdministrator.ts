@@ -1,8 +1,8 @@
 import { all2DMaps } from "../../../data/maps/allmaps"
 import { groundLevel, maxZLevel, getWaterLevel, registerWaterLevelCallback } from "../../../data/Zlevel"
-import { drawObject } from "../drawObjects/drawObject"
+import { drawObject } from "../draw/drawObject"
 import { ObjAdministrator } from "./objectAdministrator"
-import { DynamicObject } from "../interfaces"
+import { DynamicObject, isoPosition } from "../interfaces"
 import { userSelection } from "./UserSelection"
 import { getVisibleIsometricRange } from "../../tools/isometricTools"
 import { camera, scale, setScale } from "../camera"
@@ -11,6 +11,14 @@ export type map2D = (null | string)[][]
 export type map3D = (null | string)[][][]
 
 class MapAdministrator {
+    initalMap:string = "casita"
+    cameraPositionPerMap: Record<string,{position:{x:number,y:number},scale:number}> = {
+        casita:{position:{x:-765.8,y:-80.5},scale:0.34},
+        boats01:{position:{x:-981.6,y:-146.7},scale:0.22},
+        wood:{position:{x:-950.4,y:-49.8},scale:0.22},
+        containers:{position:{x:-718.4,y:-32.8},scale:0.22},
+        parking:{position:{x:-856,y:-101.7},scale:0.34},
+    }
     private static _instance: MapAdministrator | null = null;
 
     allMaps: Record<string, map3D> = {}
@@ -30,13 +38,12 @@ class MapAdministrator {
     }
 
     initialize() {
-        const all2DMapsKeys = Object.keys(all2DMaps)
-
+        //const all2DMapsKeys = Object.keys(all2DMaps)
         Object.entries(all2DMaps).forEach(([mapKey, map2D]) => {
             this.allMaps[mapKey] = this.generateMapWithZ([...map2D]);
         });
 
-        this.indexMap = all2DMapsKeys[0]
+        this.indexMap = this.initalMap
         this.setMap(this.indexMap)
     }
     getActiveMap() {
@@ -140,7 +147,6 @@ class MapAdministrator {
         }}}
     }
     setMap(mapId: string) {
-        console.log("HOLA")
         userSelection.setObject(null)
         if (this.allMaps[mapId]) {
             this.indexMap = mapId;
@@ -148,38 +154,9 @@ class MapAdministrator {
         } else {
             console.error(`Mapa no encontrado: ${mapId}`);
         }
-        switch(mapId){
-            case "casita":
-                camera.x = -765.8
-                camera.y = -80.5
-                setScale(0.34)
-            break;
-            case "boats01":
-                camera.x = -742.6
-                camera.y = -106.09
-                setScale(0.1)
-            break;
-            case "carbon":
-                camera.x = -981.6
-                camera.y = -146.7
-                setScale(0.22)
-            break;
-            case "wood":
-                camera.x = -950.4
-                camera.y = -49.8
-                setScale(0.22)
-                break;
-            case "containers":
-                camera.x = -718.4
-                camera.y = -32.8
-                setScale(0.22)
-            break;
-            case "parking":
-                camera.x = -856
-                camera.y = -101.7
-                setScale(0.34)
-            break;
-        }
+        camera.x = this.cameraPositionPerMap[mapId].position.x
+        camera.y = this.cameraPositionPerMap[mapId].position.y
+        setScale(this.cameraPositionPerMap[mapId].scale)
         ObjAdministrator.fetch()
 
     }
