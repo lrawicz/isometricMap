@@ -23,26 +23,26 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
             case "NW": 
                 min_iso_x = entity.position.x ;
                 min_iso_y = entity.position.y ;
-                max_iso_x = entity.position.x +(entity.size.length - 1)+1;
-                max_iso_y = entity.position.y +( entity.size.width - 1)+1;
+                max_iso_x = entity.position.x +(entity.size.length -1);
+                max_iso_y = entity.position.y +( entity.size.width -1);
                 break;
             case "NE": 
                 min_iso_x = entity.position.x
                 min_iso_y = entity.position.y
-                max_iso_x= entity.position.x  + (entity.size.width - 1) +1
-                max_iso_y = entity.position.y+ (entity.size.length - 1)+1;
+                max_iso_x= entity.position.x  + (entity.size.width -1)
+                max_iso_y = entity.position.y+ (entity.size.length -1);
                 break;
             case "SE": 
                 min_iso_x = entity.position.x;
                 min_iso_y = entity.position.y;
-                max_iso_x = entity.position.x + (entity.size.length - 1)+1;
-                max_iso_y = entity.position.y + (entity.size.width - 1)+1;
+                max_iso_x = entity.position.x + (entity.size.length-1 );
+                max_iso_y = entity.position.y + (entity.size.width-1 );
                 break;
             case "SW": 
                 min_iso_x = entity.position.x ;
                 min_iso_y = entity.position.y;
-                max_iso_x = entity.position.x + (entity.size.width - 1)+1;
-                max_iso_y = entity.position.y + (entity.size.length - 1)+1;
+                max_iso_x = entity.position.x + (entity.size.width -1);
+                max_iso_y = entity.position.y + (entity.size.length -1);
                 break;
             default:
                 console.warn(`Unknown orientation: ${entity.orientation} for entity ${entity.id}`);

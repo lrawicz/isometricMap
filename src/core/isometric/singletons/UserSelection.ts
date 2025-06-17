@@ -25,6 +25,7 @@ class UserSelection {
                 positionFromServer: this.movObject.position,
                 size: this.movObject.size,
                 type: 'selection',
+                nonInteractive:true,
             }
 
             ObjAdministrator.totalObj[this.selection.id] = this.selection
