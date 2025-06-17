@@ -12,10 +12,6 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
     let foundObjects: DynamicObject[] = [];
 
     for (const entity of Object.values(ObjAdministrator.totalObj)) {
-        console.log("entity.position")
-        console.log(entity.position)
-        console.log("entity.size")
-        console.log(entity.size)
         if(entity.nonInteractive ===true) continue // filtrar las entidades no interactivas
         const obj_base_z = entity.position.z-1;
         const obj_height = entity.size.height || 1;
@@ -55,17 +51,12 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
 
         // Iterar a través de los niveles Z relevantes para el clic en pantalla
         for (let checkLevel = 0; checkLevel <= maxZLevel; checkLevel++) {
-            console.log(checkLevel)
             // ¿Está el objeto presente en este checkLevel?
             if (checkLevel >= obj_base_z && checkLevel <= obj_top_z) {
                 const clicked_tile_at_checkLevel = possiblesIso[checkLevel];
-                console.log(clicked_tile_at_checkLevel)
                 if (!clicked_tile_at_checkLevel) continue;
                 const click_x = clicked_tile_at_checkLevel.x;
                 const click_y = clicked_tile_at_checkLevel.y;
-                console.log("TESTING")
-                console.log(min_iso_x,click_x,max_iso_x)
-                console.log(min_iso_y,click_y,max_iso_y)
                 if (
                     min_iso_x <= click_x  && click_x <= max_iso_x &&
                     min_iso_y <= click_y&& click_y <= max_iso_y
