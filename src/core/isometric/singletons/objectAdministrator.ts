@@ -146,18 +146,10 @@ class objectAdministrator{
                         + (entity.position.x)         *  1
       })
       const sorted = isoQuickSort(Object.values(this.totalObj))
-      // .reduce((prev:Record<string,DynamicObject>,current:DynamicObject)=>{
-      //   prev[current.id] = current
-      //   return prev
-      // },{})
 
-
-      //console.log(sortedObjects)
       for (const element of sorted) {
-        //console.log(element.id)
         drawObject(element)
       }
-      //console.log("-------------")
     }
 }
 export const ObjAdministrator = objectAdministrator.instance;

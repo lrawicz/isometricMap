@@ -1,3 +1,5 @@
+import { ObjAdministrator } from "./isometric/singletons/objectAdministrator";
+
 export class LoaderSystem {
   private static loader: HTMLElement | null;
   private static progressBar: HTMLProgressElement | null;
@@ -42,6 +44,26 @@ export class LoaderSystem {
     if (message && this.messageText) this.messageText.textContent = message;
     if (details && this.detailsText) this.detailsText.textContent = details;
   }
+
+  static   async loadingAssets(): Promise<void> {
+    const images: any[] = [];
+    let completed = 0;
+    const totalSteps = images.length + 1;
+    const updateProgress = () => {
+      completed++;
+      const percent = (completed / totalSteps) * 100;
+      LoaderSystem.update(
+        percent,
+        `Cargando recursos (${completed}/${totalSteps})`,
+        `Cargando: ${images[completed - 1]?.src.split('/').pop() || 'Sprite Sheets'}`
+      );
+    };
+  
+    LoaderSystem.update(95, 'Cargando spritesheets...');
+    await ObjAdministrator.loadSpriteSheets();
+    updateProgress();
+  }
 }
+
 
 LoaderSystem.initialize();

@@ -1,7 +1,7 @@
 import { isometricCanvas, isometricCtx, logCanvas, logCtx, menuCanvas, menuCtx, resizeAllCanvas } from "./core/canvas";
 import { drawInfo, setLogData } from "./core/menu/menu";
-import { loadTiles } from "./core/isometric/tileset";
-import { rerender } from "./core/isometric/renderer";
+import { loader } from "./core/isometric/loader";
+import { rerender } from "./core/isometric/draw/renderer";
 import { setupCameraControls } from "./core/isometric/events";
 import { mapAdministrator } from "./core/isometric/singletons/mapAdministrator";
 import { ObjAdministrator } from "./core/isometric/singletons/objectAdministrator";
@@ -23,7 +23,7 @@ async function start() {
     LoaderSystem.update(0, 'Configurando controles...');
     setupCameraControls(isometricCanvas);
 
-    await loadTiles();
+    await LoaderSystem.loadingAssets()
 
     LoaderSystem.update(100, 'Inicializando mapa...');
     mapAdministrator.initialize();
