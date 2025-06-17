@@ -87,7 +87,6 @@ async function loop() {
   rerender();
 
   //menu
-  setLogData(userSelection.selectedTile)
   setTimeout(() => {
     requestAnimationFrame(loop);
   }, 1000 / globalConfig.FPS);
