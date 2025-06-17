@@ -1,5 +1,5 @@
-import { isometricCanvas, isometricCtx, logCanvas, logCtx, menuCanvas, menuCtx, resizeAllCanvas } from "./core/canvas";
-import { drawInfo, setLogData } from "./core/menu/menu";
+import { isometricCanvas, isometricCtx, menuCanvas, menuCtx, resizeAllCanvas } from "./core/canvas";
+import { crearVisualizacionJSON, drawInfo, setLogData } from "./core/menu/menu";
 import { loadTiles } from "./core/isometric/tileset";
 import { rerender } from "./core/isometric/renderer";
 import { setupCameraControls } from "./core/isometric/events";
@@ -10,7 +10,10 @@ import { LoaderSystem } from "./core/loader";
 import { setupWaterControls } from "./core/menu/waterControls";
 import PortMap from "./core/isometric/portMap";
 import { globalConfig } from "./globalConfig";
+import { ObjectVisualizer } from "./core/tools/ojectVisualizer";
 
+const visualizerObjectInfo = new ObjectVisualizer('objectInfo');
+const visualizerWeatherInfo = new ObjectVisualizer('weatherInfo');
 
 async function start() {
   try {
@@ -38,8 +41,40 @@ async function start() {
       LoaderSystem.hide();
       document.getElementById('content')!.style.display = 'block';
       document.getElementById('menuCanvas')!.style.display = 'block';
-      document.getElementById('logCanvas')!.style.display = 'block';
       document.getElementById('water-controls')!.style.display = 'block';
+      document.getElementById('weatherInfo')!.style.display = 'block';
+      document.getElementById('objectInfo')!.style.display = 'block';
+
+      // Data de prueba para visualización
+      var obj = {
+        info: {
+          nombre: "Puerto Isométrico",
+          version: "1.0.0",
+          fecha: new Date().toLocaleDateString(),
+        },
+        items: [
+          {
+            id: 1,
+            nombre: "Contenedor 1",
+            tipo: "contenedor",
+            contenido: "Contenido del contenedor 1"
+          },
+          {
+            id: 2,
+            nombre: "Contenedor 2",
+            tipo: "contenedor",
+            contenido: "Contenido del contenedor 2"
+          }
+        ]
+      }
+
+      visualizerObjectInfo.visualize(obj, "Objeto de Ejemplo");
+      visualizerWeatherInfo.visualize({
+        clima: "Soleado",
+        temperatura: "25°C",
+        humedad: "60%",
+        viento: "10 km/h"
+      }, "Información del Clima");
     }, 800);
 
     const portMap = new PortMap();
@@ -65,7 +100,7 @@ async function loop() {
 
   isometricCtx.clearRect(0, 0, isometricCanvas.width, isometricCanvas.height);
   menuCtx.clearRect(0, 0, menuCanvas.width, menuCanvas.height);
-  logCtx.clearRect(0, 0, logCanvas.width, logCanvas.height);
+  // logCtx.clearRect(0, 0, logCanvas.width, logCanvas.height);
 
 
   isometricCtx.fillStyle = "#555555";

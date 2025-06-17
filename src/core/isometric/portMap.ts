@@ -16,6 +16,7 @@ class PortMap {
   private expanded: boolean = false;
   private closeButton: HTMLElement;
   private debugEnabled: boolean = false;
+  private mapOver: HTMLElement | null;
 
   // Polígonos reales. Se puede mejorar para obtener de un JSON o similar.
   private regions: MapRegion[] = [
@@ -79,6 +80,7 @@ class PortMap {
     this.mapWrapper = document.getElementById('port-map-wrapper');
     this.mapImage = document.getElementById('port-map-image') as HTMLImageElement;
     this.svgOverlay = document.getElementById('port-map-svg') as unknown as SVGSVGElement;
+    this.mapOver = document.getElementById('port-map-over');
 
     this.mapOverlay = document.createElement('div');
     this.mapOverlay.className = 'map-overlay';
@@ -166,7 +168,10 @@ class PortMap {
   }
 
   private setupEventListeners(): void {
-    this.mapWrapper?.addEventListener('click', (e) => {
+    // this.mapWrapper?.addEventListener('click', (e) => {
+    //   if (!this.expanded) this.expandMap();
+    // });
+    this.mapOver?.addEventListener('click', (e) => {
       if (!this.expanded) this.expandMap();
     });
     this.closeButton.addEventListener('click', (e) => {
@@ -183,6 +188,7 @@ class PortMap {
     this.mapWrapper?.classList.add('expanded');
     this.mapOverlay.classList.add('active');
     document.body.style.overflow = 'hidden';
+    this.mapOver!.style.display = 'none';
   }
 
   private collapseMap(): void {
@@ -190,6 +196,7 @@ class PortMap {
     this.mapWrapper?.classList.remove('expanded');
     this.mapOverlay.classList.remove('active');
     document.body.style.overflow = '';
+    this.mapOver!.style.display = 'block';
   }
 
   private selectRegion(mapId: string): void {
