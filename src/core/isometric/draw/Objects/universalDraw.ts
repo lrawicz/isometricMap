@@ -1,15 +1,33 @@
-import { Frame } from "../../../../spritesheetJson/interface";
 import { isometricCtx } from "../../../canvas";
 import { isometricToScreen, TILE_HEIGHT_HALF, TILE_WIDTH_HALF } from "../../../tools/isometricTools"; // Importar constantes de tile
 import { getScaleToFit } from "../../../tools/math";
-// import { tileRealSize } from "../../tileSize"; // No es necesario si usamos TILE_WIDTH_HALF y TILE_HEIGHT_HALF
-import { DynamicObject, Orientation } from "../../interfaces";
+import { isoPosition, DynamicObject, Orientation, Frame } from "../../interfaces";
 import { scale } from "../../camera"; // Importar scale de la cámara
-import { drawSquere } from "./drawSquere";
 import { ObjAdministrator } from "../../singletons/objectAdministrator";
 
-
-export function drawCar(entity: DynamicObject) {
+export interface universalDrawOptions {
+        sprite:string,
+        position:isoPosition
+        reEscale?:boolean,
+        flip?:boolean
+}
+export function universalDraw(
+    entity:DynamicObject,
+    options:{
+        sprite:string,
+        position:isoPosition
+        reEscale?:boolean,
+        flip?:boolean
+    }
+){
+    const defaultOptions:universalDrawOptions = {
+        sprite:"base",
+        position:{x:0,y:0,z:0},
+        reEscale:false,
+        flip:false
+    }
+    const optionsToUse = {...defaultOptions,...options}
+    
     // Eliminar hardcoding para pruebas
     const spriteSheetJSON = ObjAdministrator.spriteSheetJSON[entity.type]
     
@@ -20,14 +38,17 @@ export function drawCar(entity: DynamicObject) {
     const spritesheet = spriteSheetJSON.img;
 
     const orientation:Orientation = entity.orientation;
-    entity.spriteSelected = entity.spriteSelected === undefined ? "base" : entity.spriteSelected;
-    if (!entity.spriteSelected || !spriteSheetJSON.sprites[entity.spriteSelected]) {
-        console.warn(`Sprite no seleccionado o no definido para la entidad ${entity.id}: ${entity.spriteSelected}`);
+    if (!spriteSheetJSON.sprites[optionsToUse.sprite]) {
+        console.warn(`El sprite no existe para el objeto ${entity.type}
+            id: ${entity.id}: 
+            type: ${entity.type}: 
+            orientation: ${orientation}
+            spriteSelected: ${optionsToUse.sprite}`);
         return;
     }
-    const spriteSet = spriteSheetJSON.sprites[entity.spriteSelected];
+    const spriteSet = spriteSheetJSON.sprites[optionsToUse.sprite];
 
-    let sourceFrameConfig: Frame | undefined;
+    let sourceFrameConfig:Frame | undefined;
     let needsFlip = false;
     
     switch (orientation) {
@@ -48,7 +69,11 @@ export function drawCar(entity: DynamicObject) {
         }
 
     if (!sourceFrameConfig) {
-        console.warn(`No se encontró configuración de frame para ${entity.id} con orientación ${orientation} y sprite ${entity.spriteSelected}`);
+        console.warn(`No se encontró configuración de frame 
+                entityId:${entity.id}
+                entityType:${entity.type}
+                orientación: ${orientation} y 
+                sprite ${entity.spriteSelected}`);
         return;
     }
 
@@ -70,7 +95,9 @@ export function drawCar(entity: DynamicObject) {
     if(spriteSet[orientation] && spriteSet[orientation].length >0){
         const data = spriteSet[orientation][0]
         if(data){
+            // @ts-ignore
             spriteAnchorOffsetX_original = data.anchorOffset.x
+            // @ts-ignore
             spriteAnchorOffsetY_original = data.anchorOffset.y
         }
     }
@@ -78,7 +105,7 @@ export function drawCar(entity: DynamicObject) {
     // 1. Calcular el punto de anclaje del objeto en pantalla.
     //    Este punto es la superficie superior de la loseta donde se apoya el coche.
     //    entity.position ya debería tener el Z correcto para la capa de objetos.
-    let [tileTopX, tileTopY] = isometricToScreen(entity.position);
+    let [tileTopX, tileTopY] = isometricToScreen(options.position);
     //drawSquere(tileTopX, tileTopY)
     // objectAnchorScreenX es la coordenada X en pantalla de la "punta" de la loseta (x,y,z).
     const objectAnchorScreenX = tileTopX; // La punta X de la loseta
@@ -99,18 +126,25 @@ export function drawCar(entity: DynamicObject) {
     } else {
         actualScaleFactor = getScaleToFit(sW_original, sH_original, targetSpriteDisplayWidth, targetSpriteDisplayHeight);
     }
-    
-    const dW_sprite = sW_original * actualScaleFactor;
-    const dH_sprite = sH_original * actualScaleFactor;
 
+    let dW_sprite = sW_original * actualScaleFactor * Math.sqrt(3);
+    let dH_sprite = sH_original * actualScaleFactor * Math.sqrt(3);
+    const escaleMultiplier = Math.max(entity.size.length,entity.size.width)
+    if(options.reEscale){
+         dW_sprite = dW_sprite *escaleMultiplier
+         dH_sprite = dH_sprite *escaleMultiplier
+    }
     // 4. Calcular el offset del ancla del sprite escalado
-    const scaledSpriteAnchorOffsetX = spriteAnchorOffsetX_original * actualScaleFactor;
-    const scaledSpriteAnchorOffsetY = spriteAnchorOffsetY_original * actualScaleFactor;
-
+    let scaledSpriteAnchorOffsetX = spriteAnchorOffsetX_original * actualScaleFactor;
+    let scaledSpriteAnchorOffsetY = spriteAnchorOffsetY_original * actualScaleFactor;
+    if(options.reEscale){
+        scaledSpriteAnchorOffsetX = scaledSpriteAnchorOffsetX *escaleMultiplier
+        scaledSpriteAnchorOffsetX = scaledSpriteAnchorOffsetX *escaleMultiplier
+    }
     // 5. Dibujar
     isometricCtx.save();
 
-    if (needsFlip) {
+    if (needsFlip || optionsToUse.flip) {
         // Mover el origen del canvas al punto de anclaje del objeto
         isometricCtx.translate(objectAnchorScreenX, objectAnchorScreenY);
         // Escalar para espejar horizontalmente
@@ -139,6 +173,4 @@ export function drawCar(entity: DynamicObject) {
     }
 
     isometricCtx.restore();
-
-  
 }

@@ -1,60 +1,95 @@
 import { camera, maxZoom, minZoom, scale, setScale, zoomSpeed } from "./camera";
-
-let lastMouse:{x:number,y:number}={x:0,y:0}
-
 import { mapAdministrator } from "./singletons/mapAdministrator";
 import { getFirstZFromMap } from "../tools/firstZ";
 
-let isDragging = false
-// Para distinguir clic de arrastre
-let dragStartMouse = { x: 0, y: 0 };
+// --- Estado para interacciones (mouse y táctil) ---
+let isPointerDown = false; // Verdadero si el mouse está presionado o hay un toque activo
+let activePointerType: 'mouse' | 'touch' | null = null;
+
+let isPanning = false;      // Verdadero si se está haciendo paneo (mouse o un dedo)
+let isPinching = false;     // Verdadero si se está haciendo zoom con dos dedos
+
+let lastPanPosition = { x: 0, y: 0 }; // Última posición para paneo (clienteX/Y)
+let pointerDragStart = { x: 0, y: 0 }; // Posición inicial del puntero para detectar tap/click (clienteX/Y)
+let pointerMovedSignificantly = false; // Si el puntero se movió más allá del umbral después de presionar
+
 const DRAG_THRESHOLD = 5; // Píxeles antes de que se considere un arrastre en lugar de un clic
-let wasDragging = false; // Para evitar el clic después de un arrastre
+
+// Estado específico para pinch-zoom
+let initialPinchDistance = 0;
+let baseScaleAtPinchStart = 1.0;
+let pinchStartFocusWorld = { x: 0, y: 0 }; // Punto del mundo en el foco del pinch (coordenadas del mundo proyectado)
+
+// --- Funciones auxiliares para gestos táctiles ---
+function calculateDistance(touch1: Touch, touch2: Touch): number {
+    const dx = touch1.clientX - touch2.clientX;
+    const dy = touch1.clientY - touch2.clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+}
+
+function calculateMidpoint(pos1: { x: number, y: number }, pos2: { x: number, y: number }): { x: number, y: number } {
+    return {
+        x: (pos1.x + pos2.x) / 2,
+        y: (pos1.y + pos2.y) / 2,
+    };
+}
 
 export function setupCameraControls(canvas: HTMLCanvasElement) {
+    // --- Eventos de Mouse ---
     canvas.addEventListener("mousedown", (e) => {
-        isDragging = true;
-        wasDragging = false; // Resetear al inicio del mousedown
-        lastMouse.x = e.clientX;
-        lastMouse.y = e.clientY;
-        dragStartMouse.x = e.clientX;
-        dragStartMouse.y = e.clientY;
-      });
+        if (e.button !== 0) return; // Solo botón izquierdo
+        isPointerDown = true;
+        activePointerType = 'mouse';
+        isPanning = true;
+        isPinching = false;
+
+        lastPanPosition = { x: e.clientX, y: e.clientY };
+        pointerDragStart = { x: e.clientX, y: e.clientY };
+        pointerMovedSignificantly = false;
+    });
 
     canvas.addEventListener("mouseup", (e) => {
-        if (isDragging && !wasDragging) { // Si el mouse se presionó y no se arrastró significativamente
+        if (!isPointerDown || activePointerType !== 'mouse') return;
+
+        if (isPanning && !pointerMovedSignificantly) {
             const rect = canvas.getBoundingClientRect();
             const mouseX = e.clientX - rect.left;
             const mouseY = e.clientY - rect.top;
             getFirstZFromMap({ x: mouseX, y: mouseY });
         }
-        isDragging = false;
+        isPointerDown = false;
+        activePointerType = null;
+        isPanning = false;
     });
 
     canvas.addEventListener("mousemove", (e) => {
-    if (isDragging) {
-        const deltaX = e.clientX - lastMouse.x;
-        const deltaY = e.clientY - lastMouse.y;
+        if (!isPointerDown || activePointerType !== 'mouse' || !isPanning) return;
 
-        if (Math.abs(e.clientX - dragStartMouse.x) > DRAG_THRESHOLD || Math.abs(e.clientY - dragStartMouse.y) > DRAG_THRESHOLD) {
-            wasDragging = true; // Se considera un arrastre
+        const currentMousePosition = { x: e.clientX, y: e.clientY };
+        const deltaX = currentMousePosition.x - lastPanPosition.x;
+        const deltaY = currentMousePosition.y - lastPanPosition.y;
+
+        if (!pointerMovedSignificantly) {
+            const dx = Math.abs(currentMousePosition.x - pointerDragStart.x);
+            const dy = Math.abs(currentMousePosition.y - pointerDragStart.y);
+            if (dx > DRAG_THRESHOLD || dy > DRAG_THRESHOLD) {
+                pointerMovedSignificantly = true;
+            }
         }
 
-        // El movimiento de la cámara es 1:1 con el movimiento del mouse en píxeles de pantalla
         camera.x -= deltaX;
         camera.y -= deltaY;
 
-        lastMouse.x = e.clientX;
-        lastMouse.y = e.clientY;
-    }
+        lastPanPosition = currentMousePosition;
     });
 
     canvas.addEventListener("mouseleave", (e) => {
-        isDragging = false; // Detener el arrastre si el mouse sale del canvas
+        if (activePointerType === 'mouse') {
+            isPointerDown = false;
+            isPanning = false;
+            activePointerType = null;
+        }
     });
-
-    // El listener de 'click' original ya no es necesario si se maneja en 'mouseup'
-    // canvas.addEventListener("click", (e) => { ... });
 
     canvas.addEventListener("wheel", (e) => {
         e.preventDefault(); // Prevenir el scroll de la página
@@ -86,6 +121,111 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
         }
     },{ passive: false }); // passive: false es necesario para preventDefault
 
+    // --- Eventos Táctiles ---
+    canvas.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        isPointerDown = true;
+        activePointerType = 'touch';
+
+        if (e.touches.length === 1) {
+            isPanning = true;
+            isPinching = false;
+            const touch = e.touches[0];
+            lastPanPosition = { x: touch.clientX, y: touch.clientY };
+            pointerDragStart = { x: touch.clientX, y: touch.clientY };
+            pointerMovedSignificantly = false;
+        } else if (e.touches.length >= 2) {
+            isPanning = false;
+            isPinching = true;
+            pointerMovedSignificantly = true; // Pinching siempre es un movimiento significativo
+
+            initialPinchDistance = calculateDistance(e.touches[0], e.touches[1]);
+            baseScaleAtPinchStart = scale;
+
+            const rect = canvas.getBoundingClientRect();
+            const t0Screen = { x: e.touches[0].clientX - rect.left, y: e.touches[0].clientY - rect.top };
+            const t1Screen = { x: e.touches[1].clientX - rect.left, y: e.touches[1].clientY - rect.top };
+            const midScreen = calculateMidpoint(t0Screen, t1Screen);
+
+            pinchStartFocusWorld = {
+                x: (midScreen.x + camera.x) / scale,
+                y: (midScreen.y + camera.y) / scale,
+            };
+        }
+    }, { passive: false });
+
+    canvas.addEventListener("touchmove", (e) => {
+        e.preventDefault();
+        if (!isPointerDown || activePointerType !== 'touch') return;
+
+        if (isPanning && e.touches.length === 1) {
+            const touch = e.touches[0];
+            const currentTouchPosition = { x: touch.clientX, y: touch.clientY };
+            const deltaX = currentTouchPosition.x - lastPanPosition.x;
+            const deltaY = currentTouchPosition.y - lastPanPosition.y;
+
+            if (!pointerMovedSignificantly) {
+                const dx = Math.abs(currentTouchPosition.x - pointerDragStart.x);
+                const dy = Math.abs(currentTouchPosition.y - pointerDragStart.y);
+                if (dx > DRAG_THRESHOLD || dy > DRAG_THRESHOLD) {
+                    pointerMovedSignificantly = true;
+                }
+            }
+            camera.x -= deltaX;
+            camera.y -= deltaY;
+            lastPanPosition = currentTouchPosition;
+
+        } else if (isPinching && e.touches.length >= 2) {
+            const currentPinchDist = calculateDistance(e.touches[0], e.touches[1]);
+            if (initialPinchDistance > 0) {
+                const scaleMultiplier = currentPinchDist / initialPinchDistance;
+                let newGlobalScale = baseScaleAtPinchStart * scaleMultiplier;
+                newGlobalScale = Math.min(Math.max(newGlobalScale, minZoom), maxZoom);
+
+                if (newGlobalScale !== scale) {
+                    const rect = canvas.getBoundingClientRect();
+                    const t0Screen = { x: e.touches[0].clientX - rect.left, y: e.touches[0].clientY - rect.top };
+                    const t1Screen = { x: e.touches[1].clientX - rect.left, y: e.touches[1].clientY - rect.top };
+                    const currentMidScreen = calculateMidpoint(t0Screen, t1Screen);
+
+                    camera.x = pinchStartFocusWorld.x * newGlobalScale - currentMidScreen.x;
+                    camera.y = pinchStartFocusWorld.y * newGlobalScale - currentMidScreen.y;
+                    setScale(newGlobalScale);
+                }
+            }
+        }
+    }, { passive: false });
+
+    const handleTouchEndOrCancel = (e: TouchEvent) => {
+        e.preventDefault();
+        if (!isPointerDown || activePointerType !== 'touch') return;
+
+        if (e.touches.length === 0) { // Último dedo levantado
+            if (isPanning && !pointerMovedSignificantly && e.changedTouches.length > 0) { // Era un tap de un solo dedo
+                const rect = canvas.getBoundingClientRect();
+                const touch = e.changedTouches[0];
+                const tapX = touch.clientX - rect.left;
+                const tapY = touch.clientY - rect.top;
+                getFirstZFromMap({ x: tapX, y: tapY });
+            }
+            isPointerDown = false;
+            activePointerType = null;
+            isPanning = false;
+            isPinching = false;
+        } else if (e.touches.length === 1) { // Un dedo queda (transición de pinch a pan)
+            isPinching = false; // Ya no es pinch
+            isPanning = true;   // Ahora es pan
+            const touch = e.touches[0];
+            lastPanPosition = { x: touch.clientX, y: touch.clientY };
+            pointerDragStart = { x: touch.clientX, y: touch.clientY }; // Reset para el nuevo gesto
+            pointerMovedSignificantly = false; // Reset para el nuevo gesto
+        }
+    };
+
+    canvas.addEventListener("touchend", handleTouchEndOrCancel, { passive: false });
+    canvas.addEventListener("touchcancel", handleTouchEndOrCancel, { passive: false });
+
+    // --- Eventos de Teclado (sin cambios) ---
     window.addEventListener("keydown", (e) => {
       // change MAP
       if (e.key === "m" || e.key === "M")  mapAdministrator.changeMap()
@@ -95,7 +235,7 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
           rotateMapClockwise()
         }
       });
-      
+
       function rotateMapClockwise() {
         let map: any[][] = mapAdministrator.getActiveMap()
         const rows = map.length;

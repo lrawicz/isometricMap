@@ -35,15 +35,19 @@ class PortMap {
     {
       id: 'region-boats01',
       mapId: 'boats01',
-      points: '625,460 395,590 545,680 785,550',
+      points: `${625},${470} 
+                ${935},${625}
+                ${690},${770} 
+                ${400},${610} 
+               `,
       title: 'Botes 1'
     },
-    {
-      id: 'region-boats02',
-      mapId: 'boats02',
-      points: '785,550 545,680 690,760 920,623',
-      title: 'Botes 2'
-    },
+    // {
+    //   id: 'region-boats02',
+    //   mapId: 'boats02',
+    //   points: '785,550 545,680 690,760 920,623',
+    //   title: 'Botes 2'
+    // },
     {
       id: 'region-wood',
       mapId: 'wood',

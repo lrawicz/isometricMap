@@ -1,19 +1,19 @@
 import { DynamicObject } from "../interfaces";
-import { drawBoat } from "./Done/drawBoat";
-import { drawCar } from "./Done/drawCar";
-import { drawMaterial } from "./Done/drawMaterial";
-import { drawContainer } from "./Done/drawContainer";
-import { drawTile } from "./Done/drawTile";
-import { drawTruck } from "./Done/drawTruck";
-import { drawWood } from "./Done/drawWood";
-import { drawSelection } from "./Done/drawSelection";
-import { globalConfig } from "../../../globalConfig";
+import { drawBarrera } from "./Objects/drawBarrera";
+import { drawBoat } from "./Objects/drawBoat";
+import { drawCar } from "./Objects/drawCar";
+import { drawCasita } from "./Objects/drawCasita";
+import { drawContainer } from "./Objects/drawContainer";
+import { drawGrua } from "./Objects/drawGrua";
+import { drawMaterial } from "./Objects/drawMaterial";
+import { drawMontacargars } from "./Objects/drawMontacargas";
+import { drawSelection } from "./Objects/drawSelection";
+import { drawTile } from "./Objects/drawTile";
+import { drawTruck } from "./Objects/drawTruck";
+import { drawWood } from "./Objects/drawWood";
+import { globalConfig } from "../../../globalConfig"
 
 export function drawObject(entity:DynamicObject){
-    const diffX = Math.abs(entity.position.x-entity.positionFromServer.x)/ (globalConfig.FPS*1/2)
-    const diffY = Math.abs(entity.position.y-entity.positionFromServer.y)/ (globalConfig.FPS*1/2)
-    entity.position.x += entity.position.x>= entity.positionFromServer.x?-diffX :diffX 
-    entity.position.y += (entity.position.y>= entity.positionFromServer.y)?-diffY :diffY
     switch(entity.type){
         case "floor":
             drawTile(entity)
@@ -39,16 +39,20 @@ export function drawObject(entity:DynamicObject){
         case "wood":
             drawWood(entity)
             break;
-        case "barrera":
+        case "montacargas":
+            drawMontacargars(entity)
             break;
         case "casita":
+            drawCasita(entity)
             break;
         case "grua":
-            break;
-        case "montacargas":
+            drawGrua(entity)
             break;
         case "selection":
             drawSelection(entity)
+            break;
+        case "barrera":
+            drawBarrera(entity)
             break;
     }
 }

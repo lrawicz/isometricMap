@@ -1,7 +1,7 @@
-import { isometricCanvas, isometricCtx, menuCanvas, menuCtx, resizeAllCanvas } from "./core/canvas";
+import { isometricCanvas, isometricCtx, logCanvas, logCtx, menuCanvas, menuCtx, resizeAllCanvas } from "./core/canvas";
 import { crearVisualizacionJSON, drawInfo, setLogData } from "./core/menu/menu";
-import { loadTiles } from "./core/isometric/tileset";
-import { rerender } from "./core/isometric/renderer";
+import { loader } from "./core/isometric/loader";
+import { rerender } from "./core/isometric/draw/renderer";
 import { setupCameraControls } from "./core/isometric/events";
 import { mapAdministrator } from "./core/isometric/singletons/mapAdministrator";
 import { ObjAdministrator } from "./core/isometric/singletons/objectAdministrator";
@@ -10,6 +10,7 @@ import { LoaderSystem } from "./core/loader";
 import { setupWaterControls } from "./core/menu/waterControls";
 import PortMap from "./core/isometric/portMap";
 import { globalConfig } from "./globalConfig";
+
 import { ObjectVisualizer } from "./core/tools/ojectVisualizer";
 
 const visualizerObjectInfo = new ObjectVisualizer('objectInfo');
@@ -26,7 +27,7 @@ async function start() {
     LoaderSystem.update(0, 'Configurando controles...');
     setupCameraControls(isometricCanvas);
 
-    await loadTiles();
+    await LoaderSystem.loadingAssets()
 
     LoaderSystem.update(100, 'Inicializando mapa...');
     mapAdministrator.initialize();
@@ -145,7 +146,7 @@ async function startObjectPolling() {
 // Detiene el sondeo de objetos
 function stopObjectPolling() {
   console.log("Solicitando detener el sondeo de objetos...");
-  isPollingObjects = false;
+  globalConfig.isPollingObjects = false;
 }
 
 start();

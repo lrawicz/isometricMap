@@ -1,15 +1,24 @@
 import { all2DMaps } from "../../../data/maps/allmaps"
 import { groundLevel, maxZLevel, getWaterLevel, registerWaterLevelCallback } from "../../../data/Zlevel"
-import { drawObject } from "../drawObjects/drawObject"
+import { drawObject } from "../draw/drawObject"
 import { ObjAdministrator } from "./objectAdministrator"
-import { DynamicObject } from "../interfaces"
+import { DynamicObject, isoPosition } from "../interfaces"
 import { userSelection } from "./UserSelection"
 import { getVisibleIsometricRange } from "../../tools/isometricTools"
+import { camera, scale, setScale } from "../camera"
 
 export type map2D = (null | string)[][]
 export type map3D = (null | string)[][][]
 
 class MapAdministrator {
+    initalMap:string = "casita"
+    cameraPositionPerMap: Record<string,{position:{x:number,y:number},scale:number}> = {
+        casita:{position:{x:-765.8,y:-80.5},scale:0.34},
+        boats01:{position:{x:-981.6,y:-146.7},scale:0.22},
+        wood:{position:{x:-950.4,y:-49.8},scale:0.22},
+        containers:{position:{x:-718.4,y:-32.8},scale:0.22},
+        parking:{position:{x:-856,y:-101.7},scale:0.34},
+    }
     private static _instance: MapAdministrator | null = null;
 
     allMaps: Record<string, map3D> = {}
@@ -29,14 +38,13 @@ class MapAdministrator {
     }
 
     initialize() {
-        const all2DMapsKeys = Object.keys(all2DMaps)
-
+        //const all2DMapsKeys = Object.keys(all2DMaps)
         Object.entries(all2DMaps).forEach(([mapKey, map2D]) => {
             this.allMaps[mapKey] = this.generateMapWithZ([...map2D]);
         });
 
-        this.indexMap = all2DMapsKeys[0]
-        this.activeMap = this.allMaps[this.indexMap]
+        this.indexMap = this.initalMap
+        this.setMap(this.indexMap)
     }
     getActiveMap() {
         return this.allMaps[this.indexMap]
@@ -91,42 +99,22 @@ class MapAdministrator {
 
     public updateWaterLevels(): void {
         const currentWaterLevel = getWaterLevel();
-
         Object.keys(this.allMaps).forEach(mapKey => {
             const baseMap = this.allMaps[mapKey][0];
             const map3D = this.allMaps[mapKey];
-
-            for (let z = 0; z <= maxZLevel; z++) {
-                let waterTilesAdded = 0;
-                let waterTilesRemoved = 0;
-
-                for (let y = 0; y < baseMap.length; y++) {
-                    for (let x = 0; x < baseMap[0].length; x++) {
-                        const baseTile = baseMap[y][x];
-                        const currentTile = map3D[z]?.[y]?.[x];
-
-                        if (z === 0 && baseTile === null) {
-                            map3D[z][y][x] = "floor-water";
-                            waterTilesAdded++;
-                        } else if (z > 0 && z <= currentWaterLevel) {
-                            if (baseTile === null || (z > 1 && map3D[z - 1]?.[y]?.[x] === "floor-water")) {
-                                if (currentTile !== "floor-water") {
-                                    map3D[z][y][x] = "floor-water";
-                                    waterTilesAdded++;
-                                }
-                            }
-                        } else if (z > currentWaterLevel && currentTile === "floor-water") {
-                            map3D[z][y][x] = null;
-                            waterTilesRemoved++;
-                        }
-                    }
+            for (let z = 0; z <= groundLevel; z++) {
+            for (let y = 0; y < baseMap.length; y++) {
+            for (let x = 0; x < baseMap[0].length; x++) {
+                if(["floor-water",null].includes(map3D[z][y][x])){
+                    map3D[z][y][x] = z<=currentWaterLevel ? "floor-water":null
                 }
-            }
-
+            }}}
             this.allMaps[mapKey] = JSON.parse(JSON.stringify(map3D));
         });
 
         this.activeMap = this.allMaps[this.indexMap];
+        ObjAdministrator.addZLevelToObjects()
+
     }
     drawActiveMap(){
         const visibleRange = getVisibleIsometricRange()
@@ -166,7 +154,11 @@ class MapAdministrator {
         } else {
             console.error(`Mapa no encontrado: ${mapId}`);
         }
+        camera.x = this.cameraPositionPerMap[mapId].position.x
+        camera.y = this.cameraPositionPerMap[mapId].position.y
+        setScale(this.cameraPositionPerMap[mapId].scale)
         ObjAdministrator.fetch()
+
     }
 }
 export const mapAdministrator = MapAdministrator.instance;

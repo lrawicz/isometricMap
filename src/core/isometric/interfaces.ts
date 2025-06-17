@@ -19,13 +19,19 @@ export interface DynamicObject{
     position:isoPosition
     positionFromServer:isoPosition
     id:string,
-    hasContainer?:boolean
+    hasContainer?:number,
+    hasWood?:number
     size:isoSize,
-    type:"sand"|"floor"|"boat"|"car"|"montacargas"|"grua"|"carbon"|"container"|"truck"|"wood"|"barrera"|"casita"|"selection"
+    type:"sand"|"floor"|"boat"
+        |"car"|"montacargas"|"grua"
+        |"carbon"|"container"|"truck"
+        |"wood"|"barrera"|"casita"|"selection"
+        |"barrera"|"casita"
     floorType:"ground"|"water"|null
     orientation:Orientation
     info?:Record<string,any>|null
     spriteSelected?:string,
+    sorting?:number,
     nonInteractive?:boolean,
 }
 export interface staticObject{

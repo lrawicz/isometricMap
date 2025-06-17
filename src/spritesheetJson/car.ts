@@ -1,31 +1,55 @@
 import { SpriteJSONData } from "../core/isometric/interfaces";
 
 export const carSpriteSheetJSON:SpriteJSONData = {
-    spriteSheetSrc:"./objects/spritesheet/coche128-fix2.png",
-    //img:undefined, definido a futuro
+    spriteSheetSrc:"./objects/spritesheet/car.png",
     sprites:{
-        base:{
+        middle:{
             SE:[{
-                startX:0,
-                startY:0,
+                startX:128*0,
+                startY:128*1,
                 width: 128,
                 height: 128,
                 frames:null,
-                anchorOffset: { x: -128/2+15,  y: -128/2-15 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
+                anchorOffset: { x: 0,  y: 0 }  
             }],
             SW:[{
-                anchorOffset:{x:-(-128/2+15),y:+(-128/2-15)}
+                anchorOffset:{x:0,y:0}
             }],
             NE:[{
-                anchorOffset:{x:+128/2-15,y:-128/2-15}
+                anchorOffset:{x:0,y:0}
             }],
             NW:[{
-                startX:0,
-                startY:0,
+                startX:128*0,
+                startY:128*0,
                 width: 128,
                 height: 128,
                 frames:null,
-                anchorOffset: { x: -128/2+15,   y: -128/2-15 }// Ejemplo: Popa en la parte inf-der del sprite
+                anchorOffset: { x: 0,   y: 0 }
+            }]
+
+        },
+        duo:{
+            SE:[{
+                startX:128*1,
+                startY:128*1,
+                width: 128,
+                height: 128,
+                frames:null,
+                anchorOffset: { x: 0,  y: 0 }  
+            }],
+            SW:[{
+                anchorOffset:{x:0,y:0}
+            }],
+            NE:[{
+                anchorOffset:{x:0,y:0}
+            }],
+            NW:[{
+                startX:128*1,
+                startY:128*0,
+                width: 128,
+                height: 128,
+                frames:null,
+                anchorOffset: { x: 0,   y: 0 }
             }]
 
         }
