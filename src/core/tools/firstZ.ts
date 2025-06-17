@@ -12,6 +12,10 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
     let foundObjects: DynamicObject[] = [];
 
     for (const entity of Object.values(ObjAdministrator.totalObj)) {
+        console.log("entity.position")
+        console.log(entity.position)
+        console.log("entity.size")
+        console.log(entity.size)
         if(entity.nonInteractive ===true) continue // filtrar las entidades no interactivas
         const obj_base_z = entity.position.z-1;
         const obj_height = entity.size.height || 1;
@@ -22,27 +26,27 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
         switch (entity.orientation) {
             case "NW": 
                 min_iso_x = entity.position.x ;
-                max_iso_x = entity.position.x +(entity.size.length - 1);
                 min_iso_y = entity.position.y ;
-                max_iso_y = entity.position.y +( entity.size.width - 1);
+                max_iso_x = entity.position.x +(entity.size.length - 1)+1;
+                max_iso_y = entity.position.y +( entity.size.width - 1)+1;
                 break;
             case "NE": 
-                min_iso_x= entity.position.x 
-                max_iso_x = entity.position.x+ (entity.size.width - 1) 
+                min_iso_x = entity.position.x
                 min_iso_y = entity.position.y
-                max_iso_y = entity.position.y+ (entity.size.length - 1);
+                max_iso_x= entity.position.x  + (entity.size.width - 1) +1
+                max_iso_y = entity.position.y+ (entity.size.length - 1)+1;
                 break;
             case "SE": 
-                min_iso_x = entity.position.x ;
-                max_iso_x = entity.position.x + (entity.size.length - 1);
+                min_iso_x = entity.position.x;
                 min_iso_y = entity.position.y;
-                max_iso_y = entity.position.y + (entity.size.width - 1);
+                max_iso_x = entity.position.x + (entity.size.length - 1)+1;
+                max_iso_y = entity.position.y + (entity.size.width - 1)+1;
                 break;
             case "SW": 
                 min_iso_x = entity.position.x ;
-                max_iso_x = entity.position.x + (entity.size.width - 1);
                 min_iso_y = entity.position.y;
-                max_iso_y = entity.position.y + (entity.size.length - 1);
+                max_iso_x = entity.position.x + (entity.size.width - 1)+1;
+                max_iso_y = entity.position.y + (entity.size.length - 1)+1;
                 break;
             default:
                 console.warn(`Unknown orientation: ${entity.orientation} for entity ${entity.id}`);
@@ -51,15 +55,20 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
 
         // Iterar a través de los niveles Z relevantes para el clic en pantalla
         for (let checkLevel = 0; checkLevel <= maxZLevel; checkLevel++) {
+            console.log(checkLevel)
             // ¿Está el objeto presente en este checkLevel?
             if (checkLevel >= obj_base_z && checkLevel <= obj_top_z) {
                 const clicked_tile_at_checkLevel = possiblesIso[checkLevel];
+                console.log(clicked_tile_at_checkLevel)
                 if (!clicked_tile_at_checkLevel) continue;
                 const click_x = clicked_tile_at_checkLevel.x;
                 const click_y = clicked_tile_at_checkLevel.y;
+                console.log("TESTING")
+                console.log(min_iso_x,click_x,max_iso_x)
+                console.log(min_iso_y,click_y,max_iso_y)
                 if (
-                    click_x >= min_iso_x && click_x <= max_iso_x &&
-                    click_y >= min_iso_y && click_y <= max_iso_y
+                    min_iso_x <= click_x  && click_x <= max_iso_x &&
+                    min_iso_y <= click_y&& click_y <= max_iso_y
                 ) {
                     console.log("found entitity!!!")
                     foundObjects.push(entity);
@@ -85,7 +94,6 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
 }
 export function getFirstZFromMap(screen:{x:number,y:number}){
     let a = screenToIsometric(screen,maxZLevel)
-    
     if(!checkSelectionForObjects(screen)){
          let possiblesIso = screenToIsometric(screen,maxZLevel)
         // console.log(possiblesIso)

@@ -52,7 +52,7 @@ class UserSelection {
         ObjAdministrator.totalObj[this.selection!.id] = this.selection!
         setLogData(this.selection.position)
         this.setSelectedTile(this.selection.position)
-        visualizerObjectInfo.visualize(this.movObject.info)
+        visualizerObjectInfo.visualize({...this.movObject.info})
     }
     drawSelectionPart1() {
 

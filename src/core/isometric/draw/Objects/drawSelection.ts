@@ -12,7 +12,6 @@ export function drawSelection(entity: DynamicObject) {
 
     if (["SE", "SW"].includes(entity.orientation)) {
         let center = getCenter(entity.size.length, entity.size.width);
-
         if (entity.orientation === "SE") {
             options.position.x = entity.position.x + center.row;
             options.position.y = entity.position.y + center.col;

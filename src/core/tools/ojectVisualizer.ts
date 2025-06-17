@@ -38,7 +38,6 @@ export class ObjectVisualizer {
       } else {
         this.renderObject(obj, rootNode);
       }
-      
       this.container.appendChild(rootNode);
     } else {
       const valueNode = this.createPrimitiveNode(obj, 'Valor');
