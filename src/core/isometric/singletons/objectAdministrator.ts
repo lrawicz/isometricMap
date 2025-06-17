@@ -135,11 +135,12 @@ class objectAdministrator{
     drawObjects(){
       Object.values(this.totalObj).map((entity:DynamicObject)=>{
         //re set position for flow movement
-        if(entity.type ==="selection") return false
-        const diffX = Math.abs(entity.position.x-entity.positionFromServer.x)/ (globalConfig.FPS*1/2)
-        const diffY = Math.abs(entity.position.y-entity.positionFromServer.y)/ (globalConfig.FPS*1/2)
-        entity.position.x += entity.position.x>= entity.positionFromServer.x?-diffX :diffX 
-        entity.position.y += (entity.position.y>= entity.positionFromServer.y)?-diffY :diffY
+        if(entity.type !=="selection") {
+          const diffX = Math.abs(entity.position.x-entity.positionFromServer.x)/ (globalConfig.FPS*1/2)
+          const diffY = Math.abs(entity.position.y-entity.positionFromServer.y)/ (globalConfig.FPS*1/2)
+          entity.position.x += entity.position.x>= entity.positionFromServer.x?-diffX :diffX 
+          entity.position.y += (entity.position.y>= entity.positionFromServer.y)?-diffY :diffY
+        }
 
         entity.sorting =           entity.position.z *1000 
                         + (entity.position.superZ??0) *100
@@ -147,7 +148,6 @@ class objectAdministrator{
                         + (entity.position.x)         *  1
       })
       const sorted = isoQuickSort(Object.values(this.totalObj))
-
       for (const element of sorted) {
         drawObject(element)
       }

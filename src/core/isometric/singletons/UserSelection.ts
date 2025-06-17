@@ -25,7 +25,7 @@ class UserSelection {
                 id: 'selection',
                 orientation: this.movObject.orientation,
                 position: this.movObject.position,
-                positionFromServer: this.movObject.position,
+                positionFromServer: this.movObject.positionFromServer,
                 size: this.movObject.size,
                 type: 'selection',
                 nonInteractive:true,
@@ -45,6 +45,7 @@ class UserSelection {
         if (this.selectionType === null){
             delete ObjAdministrator.totalObj['selection']
             this.selection = null
+            visualizerObjectInfo.visualize({},"Seleccione un objeto")
             return null
         }
         if(this.selectionType === "tile" && this.tile){
@@ -63,6 +64,11 @@ class UserSelection {
         if(this.selectionType === "object" && this.movObject){
             if(!this.selection) return null
             let movObj = ObjAdministrator.getAllMovingObjects()[this.movObject.id]
+            if(!movObj) {
+                this.selectionType =null
+                this.movObject = null
+                return null
+            }
             if (!movObj) return null // Evita que la app se caiga cuando el objeto que está siguiendo desaparece (undefined)
             let z = movObj.floorType !== "water" ? groundLevel : getWaterLevel()
             z++

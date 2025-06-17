@@ -1,4 +1,5 @@
 @import url('./src/styles/objectVisualizer.css');
+@import url('./src/styles/logos.css');
 
 html,
 body {
@@ -277,20 +278,3 @@ body {
   transition: opacity 0.4s;
 }
 .map-overlay.active { display: block; opacity: 1;}
-
-
-#objectInfo{
-  display: none; 
-  bottom: 1vw; 
-  right: 0.5vw; 
-  width: 20vw; 
-  height: 8vw;
-}
-
-#weatherInfo{
-  display: none; 
-  bottom: 1vw; 
-  right: 22vw; 
-  width: 10vw; 
-  height: 8vw;
-}

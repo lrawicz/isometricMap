@@ -20,7 +20,6 @@ export class ObjectVisualizer {
    */
   public visualize(obj: any, title?: string): void {
     this.container.innerHTML = '';
-    this.container.className = 'object-visualizer';
     
     if (title) {
       const titleElement = document.createElement('h3');
