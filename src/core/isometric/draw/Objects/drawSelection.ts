@@ -4,7 +4,7 @@ import { universalDraw, universalDrawOptions } from "./universalDraw";
 export function drawSelection(entity: DynamicObject) {
     let length = entity.size.length
     const options: universalDrawOptions = {
-        position: { x: 0, y: 0, z: entity.position.z },
+        position: { x: 0, y: 0, z: entity.position.z},
         sprite: "base",
         flip: false,
         reEscale: false,

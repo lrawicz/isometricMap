@@ -8,7 +8,6 @@ class UserSelection {
     private static _instance: UserSelection | null = null
     //movObject:string|null = null
     movObject: DynamicObject | null = null
-    selectedTile: isoPosition | null = null
     selection: DynamicObject | null = null
     setObject(MovingObject: DynamicObject | null) {
         if (!MovingObject) {
@@ -40,30 +39,37 @@ class UserSelection {
     }
 
     follow() {
-        if (!this.movObject) return null
         if (!this.selection) return null
-        let movObj = ObjAdministrator.getAllMovingObjects()[this.movObject.id]
-        if (!movObj) return null // Evita que la app se caiga cuando el objeto que está siguiendo desaparece (undefined)
-        const x: number = movObj.position.x || 0
-        const y: number = movObj.position.y || 0
-        let z = movObj.floorType !== "water" ? groundLevel : getWaterLevel()
-        z++
-        //console.log({x,y,z})
-        this.selection.position = {...movObj.position,z:z}
-        ObjAdministrator.totalObj[this.selection!.id] = this.selection!
+        if (this.movObject){
+            let movObj = ObjAdministrator.getAllMovingObjects()[this.movObject.id]
+            if (!movObj) return null // Evita que la app se caiga cuando el objeto que está siguiendo desaparece (undefined)
+            let z = movObj.floorType !== "water" ? groundLevel : getWaterLevel()
+            z++
+            this.selection.position = {...movObj.position,z:z}
+        }
         setLogData(this.selection.position)
-        this.setSelectedTile(this.selection.position)
-        visualizerObjectInfo.visualize({...this.movObject.info})
-    }
-    drawSelectionPart1() {
+        ObjAdministrator.totalObj[this.selection!.id] = this.selection!
+        visualizerObjectInfo.visualize({...this.movObject?.info})
 
     }
-    drawSelectionPart2() {
-        if (this.selectedTile === undefined) return null
-        if (!this.selectedTile) return null
-    }
-    setSelectedTile(newData: isoPosition | null) {
-        this.selectedTile = newData
+
+    setSelectedTile(newData: isoPosition | null,floorType:"ground"|"water"="ground") {
+        this.movObject =null
+        if (!newData) return null
+        
+        this.selection = {
+            floorType,
+            id: 'selection',
+            orientation: "SE",
+            position: newData,
+            positionFromServer: newData,
+            size: { length: 1, width: 1 },
+            type: 'selection',
+            nonInteractive:true,
+        }
+        ObjAdministrator.totalObj[this.selection.id] = this.selection
+        setLogData(this.selection.position)
+
     }
 }
 export const userSelection = UserSelection.instance

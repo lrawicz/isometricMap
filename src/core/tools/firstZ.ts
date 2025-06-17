@@ -85,13 +85,11 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
     }
 }
 export function getFirstZFromMap(screen:{x:number,y:number}){
-    let a = screenToIsometric(screen,maxZLevel)
     if(!checkSelectionForObjects(screen)){
-         let possiblesIso = screenToIsometric(screen,maxZLevel)
-        // console.log(possiblesIso)
-        let checkLevel = getWaterLevel()
-        //        userSelection.setSelectedTile({x:possiblesIso[checkLevel+1].x,y:possiblesIso[checkLevel+1].y,z:checkLevel+1})
+        const possiblesIso = screenToIsometric(screen,maxZLevel)
         if(possiblesIso === undefined) return null
+
+        let checkLevel:number = 0
         checkLevel = groundLevel
         if(        
             mapAdministrator.getActiveMap()[checkLevel+1]?.length>=possiblesIso[checkLevel].y &&
@@ -110,8 +108,6 @@ export function getFirstZFromMap(screen:{x:number,y:number}){
         ){
             let data = {x:possiblesIso[checkLevel].x,y:possiblesIso[checkLevel].y,z:checkLevel+1}
             userSelection.setSelectedTile({x:possiblesIso[checkLevel].x,y:possiblesIso[checkLevel].y,z:checkLevel+1})
-            //let possibleObject:string|null = mapAdministrator.getActiveMap()[checkLevel+1][possiblesIso[checkLevel].y][possiblesIso[checkLevel].x]
-            //userSelection.setObject(possibleObject)
         }
         userSelection.setObject(null)
         

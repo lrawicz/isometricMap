@@ -11,7 +11,7 @@ export type map2D = (null | string)[][]
 export type map3D = (null | string)[][][]
 
 class MapAdministrator {
-    initalMap:string = "boats01"
+    initalMap:string = "containers"
     cameraPositionPerMap: Record<string,{position:{x:number,y:number},scale:number}> = {
         casita:{position:{x:-765.8,y:-80.5},scale:0.34},
         boats01:{position:{x:-981.6,y:-146.7},scale:0.22},
@@ -122,8 +122,6 @@ class MapAdministrator {
         for (let z = visibleRange.minZ; z <= visibleRange.maxZ; z++) {
         for (let y = visibleRange.minY; y <= visibleRange.maxY; y++) {
         for (let x = visibleRange.minX; x <= visibleRange.maxX; x++) {
-        if(userSelection.selectedTile!==null && userSelection.selectedTile.x===x&& userSelection.selectedTile.y===y && userSelection.selectedTile.z===z)
-            userSelection.drawSelectionPart1()
             const objectId:string|null = this.getActiveMap()[z][y][x]
             if(!objectId)continue
             if(objectId !== null){
