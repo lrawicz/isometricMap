@@ -23,26 +23,26 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
             case "NW": 
                 min_iso_x = entity.position.x ;
                 min_iso_y = entity.position.y ;
-                max_iso_x = entity.position.x +(entity.size.length -1);
-                max_iso_y = entity.position.y +( entity.size.width -1);
+                max_iso_x = entity.position.x +(entity.size.length );
+                max_iso_y = entity.position.y +( entity.size.width );
                 break;
             case "NE": 
                 min_iso_x = entity.position.x
                 min_iso_y = entity.position.y
-                max_iso_x= entity.position.x  + (entity.size.width -1)
-                max_iso_y = entity.position.y+ (entity.size.length -1);
+                max_iso_x= entity.position.x  + (entity.size.width )
+                max_iso_y = entity.position.y+ (entity.size.length );
                 break;
             case "SE": 
                 min_iso_x = entity.position.x;
                 min_iso_y = entity.position.y;
-                max_iso_x = entity.position.x + (entity.size.length-1 );
-                max_iso_y = entity.position.y + (entity.size.width-1 );
+                max_iso_x = entity.position.x + (entity.size.length );
+                max_iso_y = entity.position.y + (entity.size.width );
                 break;
             case "SW": 
                 min_iso_x = entity.position.x ;
                 min_iso_y = entity.position.y;
-                max_iso_x = entity.position.x + (entity.size.width -1);
-                max_iso_y = entity.position.y + (entity.size.length -1);
+                max_iso_x = entity.position.x + (entity.size.width );
+                max_iso_y = entity.position.y + (entity.size.length );
                 break;
             default:
                 console.warn(`Unknown orientation: ${entity.orientation} for entity ${entity.id}`);
@@ -57,9 +57,17 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
                 if (!clicked_tile_at_checkLevel) continue;
                 const click_x = clicked_tile_at_checkLevel.x;
                 const click_y = clicked_tile_at_checkLevel.y;
+                if(checkLevel=== groundLevel && entity.id ==="container-f4e313e5-d1c8-4792-bcb3-8c0a78580294"){
+
+                    console.log("x",min_iso_x, click_x  , max_iso_x)
+                    console.log("y", min_iso_y, click_y  , max_iso_y)
+                    console.log(entity.size)
+                    console.log(entity.position)
+                }
+                    
                 if (
-                    min_iso_x <= click_x  && click_x <= max_iso_x &&
-                    min_iso_y <= click_y&& click_y <= max_iso_y
+                    min_iso_x <= click_x  && click_x < max_iso_x &&
+                    min_iso_y <= click_y&& click_y < max_iso_y
                 ) {
                     console.log("found entitity!!!")
                     foundObjects.push(entity);
