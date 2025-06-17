@@ -57,13 +57,6 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
                 if (!clicked_tile_at_checkLevel) continue;
                 const click_x = clicked_tile_at_checkLevel.x;
                 const click_y = clicked_tile_at_checkLevel.y;
-                if(checkLevel=== groundLevel && entity.id ==="container-f4e313e5-d1c8-4792-bcb3-8c0a78580294"){
-
-                    console.log("x",min_iso_x, click_x  , max_iso_x)
-                    console.log("y", min_iso_y, click_y  , max_iso_y)
-                    console.log(entity.size)
-                    console.log(entity.position)
-                }
                     
                 if (
                     min_iso_x <= click_x  && click_x < max_iso_x &&
