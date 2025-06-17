@@ -46,7 +46,7 @@ class MapAdministrator {
         this.indexMap = this.initalMap
         this.setMap(this.indexMap)
     }
-    getActiveMap() {
+    getActiveMap():map3D {
         return this.allMaps[this.indexMap]
     }
     getActiveMap_withoutObjects() {
@@ -64,7 +64,6 @@ class MapAdministrator {
         this.activeMap = this.allMaps[this.indexMap]
         return this.activeMap
         // this.indexMap = (this.indexMap+1===this.allMaps.length)? 0:this.indexMap+1
-        // userSelection.setSelectedTile(null)
         // userSelection.setObject(null)
         // MovObjAdministrator.fetch()
         // return [...this.allMaps[this.indexMap]]
