@@ -2,10 +2,10 @@ import { all2DMaps } from "../../../data/maps/allmaps"
 import { groundLevel, maxZLevel, getWaterLevel, registerWaterLevelCallback } from "../../../data/Zlevel"
 import { drawObject } from "../draw/drawObject"
 import { ObjAdministrator } from "./objectAdministrator"
-import { DynamicObject, isoPosition } from "../interfaces"
+import { DynamicObject } from "../interfaces"
 import { userSelection } from "./UserSelection"
 import { getVisibleIsometricRange } from "../../tools/isometricTools"
-import { camera, scale, setScale } from "../camera"
+import { camera, setScale } from "../camera"
 
 export type map2D = (null | string)[][]
 export type map3D = (null | string)[][][]
@@ -38,7 +38,6 @@ class MapAdministrator {
     }
 
     initialize() {
-        //const all2DMapsKeys = Object.keys(all2DMaps)
         Object.entries(all2DMaps).forEach(([mapKey, map2D]) => {
             this.allMaps[mapKey] = this.generateMapWithZ([...map2D]);
         });
@@ -64,10 +63,6 @@ class MapAdministrator {
         this.activeMap = this.allMaps[this.indexMap]
         userSelection.selectionType =null
         return this.activeMap
-        // this.indexMap = (this.indexMap+1===this.allMaps.length)? 0:this.indexMap+1
-        // userSelection.setObject(null)
-        // MovObjAdministrator.fetch()
-        // return [...this.allMaps[this.indexMap]]
     }
 
     generateMapWithZ(map: map2D): map3D {

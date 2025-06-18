@@ -1,5 +1,4 @@
 import { groundLevel, getWaterLevel } from "../../../data/Zlevel"
-import { setLogData } from "../../menu/menu"
 import { visualizerObjectInfo } from "../../tools/ojectVisualizer"
 import { DynamicObject, isoPosition } from "../interfaces"
 import { mapAdministrator } from "./mapAdministrator"
@@ -73,7 +72,6 @@ class UserSelection {
             let z = movObj.floorType !== "water" ? groundLevel : getWaterLevel()
             z++
             this.selection.position = {...movObj.position,z:z}
-            setLogData(this.selection.position)
 
             // requiero acceder a totalObj para que se actualice la informacion. Si voy directo con movObject solo tengo info "vieja"
             visualizerObjectInfo.visualize({...ObjAdministrator.totalObj[this.movObject.id].info},"Objeto seleccionado")

@@ -1,5 +1,5 @@
 import { isometricCanvas, isometricCtx, menuCanvas, menuCtx, resizeAllCanvas } from "./core/canvas";
-import { crearVisualizacionJSON, drawInfo, setLogData } from "./core/menu/menu";
+import { crearVisualizacionJSON, drawInfo } from "./core/menu/menu";
 import { rerender } from "./core/isometric/draw/renderer";
 import { setupCameraControls } from "./core/isometric/events";
 import { mapAdministrator } from "./core/isometric/singletons/mapAdministrator";

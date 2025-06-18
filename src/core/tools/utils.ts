@@ -1,18 +1,6 @@
 import { isoSize, Orientation } from "../isometric/interfaces";
 
 
-// -----------------------------------------------------------
-// vector unitario de avance por loseta según el rumbo
-
-
-// -----------------------------------------------------------
-export const DIR_VEC: Record<Orientation, { dx: number; dy: number }> = {
-  NE: { dx:  1, dy: -1 },
-  SE: { dx:  1, dy:  1 },
-  SW: { dx: -1, dy:  1 },
-  NW: { dx: -1, dy: -1 },
-};
-
 /**
  * Given the real hull size (length × beam) and direction,
  * returns how many tiles the sprite spans on the screen:
