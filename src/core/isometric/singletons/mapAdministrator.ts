@@ -62,6 +62,7 @@ class MapAdministrator {
             }
         }
         this.activeMap = this.allMaps[this.indexMap]
+        userSelection.selectionType =null
         return this.activeMap
         // this.indexMap = (this.indexMap+1===this.allMaps.length)? 0:this.indexMap+1
         // userSelection.setObject(null)
