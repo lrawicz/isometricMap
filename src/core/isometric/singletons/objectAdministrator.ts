@@ -1,6 +1,6 @@
 import axios from "../../../../node_modules/axios/index";
 import { groundLevel, getWaterLevel } from "../../../data/Zlevel";
-import { map3D, mapAdministrator } from "./mapAdministrator";
+import { mapAdministrator } from "./mapAdministrator";
 import {DynamicObject, SpriteJSONData} from "../interfaces"
 import { carSpriteSheetJSON } from "../../../spritesheetJson/car";
 import { boatSpriteSheetJSON } from "../../../spritesheetJson/boat";
@@ -22,7 +22,7 @@ import { montacargasSpriteSheetJSON } from "../../../spritesheetJson/montacargas
 
 import { selectionSpriteSheetJSON } from "../../../spritesheetJson/selection";
 import { globalConfig } from "../../../globalConfig";
-import { isoQuickSort } from "../../tools/isometricTools";
+import { getVisibleIsometricRange, isoQuickSort } from "../../tools/isometricTools";
 import { gruaSpriteSheetJSON } from "../../../spritesheetJson/grua";
 import { barreraSpriteSheetJSON } from "../../../spritesheetJson/barrera";
 import { casitaSpriteSheetJSON } from "../../../spritesheetJson/casita";
@@ -148,7 +148,13 @@ class objectAdministrator{
                         + (entity.position.x)         *  1
       })
       const sorted = isoQuickSort(Object.values(this.totalObj))
+      const visibleRange = getVisibleIsometricRange(8)
+
       for (const element of sorted) {
+        if  ( (element.position.z<visibleRange.minZ || element.position.z>visibleRange.maxZ) ||
+              (element.position.y<visibleRange.minY || element.position.y>visibleRange.maxY) ||
+              (element.position.x<visibleRange.minX || element.position.x>visibleRange.maxX)
+            ) continue // no dibujar si el objeto se encuentra fuera del campo de vision
         drawObject(element)
       }
     }

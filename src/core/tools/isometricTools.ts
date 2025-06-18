@@ -129,9 +129,11 @@ export function isoQuickSort(entities:DynamicObject[]):DynamicObject[] {
  * en la pantalla actual, considerando la cámara, el zoom y todos los niveles Z.
  * Devuelve un rango rectangular que abarca las proyecciones de las esquinas de la pantalla
  * en cada nivel Z, más un padding.
+ * @param casillaDeExceso En caso de que el campo de vision sea mayor o igual a algun limite del mapa,
+ *                        le agrega algunas casillas extras para dibujar los objetos que se van del mapa
  * @returns Un objeto con las coordenadas mínimas y máximas visibles en X, Y, y Z.
  */
-export function getVisibleIsometricRange(): { 
+export function getVisibleIsometricRange(casillaDeExceso:number= 0): { 
   minX: number, maxX: number, 
   minY: number, maxY: number, 
   minZ: number, maxZ: number } {
@@ -173,10 +175,10 @@ export function getVisibleIsometricRange(): {
   const padding = 5; // Example padding in tiles - adjust as needed
 
   return {
-      minX: Math.max(minIsoX - padding,0),
-      maxX: Math.min(maxIsoX + padding,mapAdministrator.getActiveMap()[0][0].length-1),
-      minY: Math.max(minIsoY - padding,0),
-      maxY: Math.min(maxIsoY + padding,mapAdministrator.getActiveMap()[0].length-1),
+      minX: Math.max(minIsoX - padding,-casillaDeExceso),
+      maxX: Math.min(maxIsoX + padding,mapAdministrator.getActiveMap()[0][0].length-1+casillaDeExceso),
+      minY: Math.max(minIsoY - padding,-casillaDeExceso),
+      maxY: Math.min(maxIsoY + padding,mapAdministrator.getActiveMap()[0].length-1+casillaDeExceso),
       minZ: 0, // Visible Z range is always the full map Z range
       maxZ: Math.min(maxZLevel,mapAdministrator.getActiveMap().length-1)
   };
