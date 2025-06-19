@@ -6,17 +6,16 @@ import { mapAdministrator } from "./core/isometric/singletons/mapAdministrator";
 import { ObjAdministrator } from "./core/isometric/singletons/objectAdministrator";
 import { userSelection } from "./core/isometric/singletons/UserSelection";
 import { LoaderSystem } from "./core/loader";
-import { setupWaterControls } from "./core/menu/waterControls";
+import { setupWaterControls } from "./ui/waterControl/waterControler";
 import PortMap from "./core/isometric/portMap";
 import { globalConfig } from "./globalConfig";
 
 import { visualizerObjectInfo, visualizerWeatherInfo } from "./core/tools/ojectVisualizer";
+import { setupUI } from "./ui/uiSetup";
 
 async function start() {
   try {
     LoaderSystem.show('Iniciando Puerto Isométrico...');
-    setupWaterControls();
-
     // Configurar el tamaño inicial de los canvas y escuchar cambios
     resizeAllCanvas(); // Llamada inicial
     window.addEventListener('resize', resizeAllCanvas);
@@ -26,6 +25,9 @@ async function start() {
     await LoaderSystem.loadingAssets()
 
     LoaderSystem.update(100, 'Inicializando mapa...');
+
+    setupUI()
+
     mapAdministrator.initialize();
 
     // Carga inicial de objetos

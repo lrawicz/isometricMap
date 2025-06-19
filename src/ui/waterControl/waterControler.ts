@@ -1,3 +1,4 @@
+import "./waterControler.css";
 import { getWaterLevel, setWaterLevel, minWaterLevel, maxWaterLevel } from "../../data/Zlevel";
 
 export function setupWaterControls() {
