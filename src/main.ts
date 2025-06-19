@@ -44,7 +44,6 @@ async function start() {
       document.getElementById('weatherInfo')!.style.display = 'block';
       document.getElementById('objectInfo')!.style.display = 'block';
 
-      visualizerObjectInfo.visualize({}, "Data del objeto");
       visualizerWeatherInfo.visualize({
         clima: "Soleado",
         temperatura: "25°C",

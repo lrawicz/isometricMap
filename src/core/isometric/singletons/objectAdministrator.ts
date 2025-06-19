@@ -26,6 +26,7 @@ import { getVisibleIsometricRange, isoQuickSort } from "../../tools/isometricToo
 import { gruaSpriteSheetJSON } from "../../../spritesheetJson/grua";
 import { barreraSpriteSheetJSON } from "../../../spritesheetJson/barrera";
 import { casitaSpriteSheetJSON } from "../../../spritesheetJson/casita";
+import { visualizerObjectInfo, visualizerWeatherInfo } from "../../tools/ojectVisualizer";
 
 class objectAdministrator{
   private static _instance: objectAdministrator | null = null;
@@ -93,6 +94,7 @@ class objectAdministrator{
       }
     async fetch():Promise<null>{
         try{
+            await this.fetchClima()
             let result:any =  await axios.get(`${globalConfig.apiUrl}/map/${mapAdministrator.indexMap}`) 
             this.totalObj = Object.values(result.data.dynamicObjects).map((item:any)=>{
                   return {
@@ -118,6 +120,15 @@ class objectAdministrator{
         }
         this.addZLevelToObjects()
         return null
+    }
+    async fetchClima():Promise<null>{
+      try{
+        const result:any =  await axios.get(`${globalConfig.apiUrl}/clima`) 
+        visualizerWeatherInfo.visualize(result.data);  
+      }catch(e){
+        console.log(e)
+      }
+      return null
     }
     addZLevelToObjects(){
         Object.entries(this.totalObj).map((value:[string,DynamicObject],index:number)=>{
