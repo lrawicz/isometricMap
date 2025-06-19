@@ -124,7 +124,7 @@ class objectAdministrator{
     async fetchClima():Promise<null>{
       try{
         const result:any =  await axios.get(`${globalConfig.apiUrl}/clima`) 
-        visualizerWeatherInfo.visualize(result.data);  
+        visualizerWeatherInfo.visualize(result.data,"Información del Clima");  
       }catch(e){
         console.log(e)
       }

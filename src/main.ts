@@ -44,12 +44,7 @@ async function start() {
       document.getElementById('weatherInfo')!.style.display = 'block';
       document.getElementById('objectInfo')!.style.display = 'block';
 
-      visualizerWeatherInfo.visualize({
-        clima: "Soleado",
-        temperatura: "25°C",
-        humedad: "60%",
-        viento: "10 km/h"
-      }, "Información del Clima");
+      visualizerWeatherInfo.visualize({}, "Información del Clima");
     }, 800);
 
     const portMap = new PortMap();
