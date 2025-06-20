@@ -9,13 +9,19 @@
   height: 15vw;
   opacity: 1;
   pointer-events: none;
-
+  
+  /* Añadido para permitir el centrado horizontal de los hijos */
+  display: flex;
+  flex-direction: column; /* Apila los logos verticalmente */
 }
 
 #logo01_img{
   width: 100%;
+  align-self: center;
+
 } 
 #logo02_img{
-  width: 100%;
-  
+  width: 40%;
+  padding-top: 2vh;
+  align-self: center;
 }
