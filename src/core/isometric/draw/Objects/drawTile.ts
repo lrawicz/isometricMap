@@ -1,4 +1,4 @@
-import { isometricCtx } from "../../../canvas";
+import { mapBufferCtx } from "../../../canvas"; // Cambiado a mapBufferCtx
 import { isometricToScreen } from "../../../tools/isometricTools";
 import { getScaleToFit } from "../../../tools/math";
 import { ObjAdministrator } from "../../singletons/objectAdministrator";
@@ -35,7 +35,7 @@ export function drawTile(
 
   const factor = getScaleToFit(oW, oH, boxW, boxH);
   
-  isometricCtx.drawImage(tile, 
+  mapBufferCtx.drawImage(tile, 
     ox, oy, oW, oH,
     dx, dy, oW * factor, oH * factor);
 }

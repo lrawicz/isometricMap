@@ -1,4 +1,4 @@
-import { camera, maxZoom, minZoom, scale, setScale, zoomSpeed } from "./camera";
+import { camera, maxZoom, minZoom, scale, setScale, zoomSpeed, setCameraDirty } from "./camera";
 import { mapAdministrator } from "./singletons/mapAdministrator";
 import { getFirstZFromMap } from "../tools/firstZ";
 
@@ -79,6 +79,7 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
 
         camera.x -= deltaX;
         camera.y -= deltaY;
+        setCameraDirty();
 
         lastPanPosition = currentMousePosition;
     });
@@ -119,6 +120,7 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
             // 5. Actualizar scale
             setScale(newGlobalScale);
         }
+        setCameraDirty();
     },{ passive: false }); // passive: false es necesario para preventDefault
 
     // --- Eventos Táctiles ---
@@ -173,6 +175,7 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
             }
             camera.x -= deltaX;
             camera.y -= deltaY;
+            setCameraDirty();
             lastPanPosition = currentTouchPosition;
 
         } else if (isPinching && e.touches.length >= 2) {
@@ -191,6 +194,7 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
                     camera.x = pinchStartFocusWorld.x * newGlobalScale - currentMidScreen.x;
                     camera.y = pinchStartFocusWorld.y * newGlobalScale - currentMidScreen.y;
                     setScale(newGlobalScale);
+                    setCameraDirty();
                 }
             }
         }

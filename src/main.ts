@@ -1,6 +1,6 @@
-import { isometricCanvas, isometricCtx, menuCanvas, menuCtx, resizeAllCanvas } from "./core/canvas";
+import { isometricCanvas, isometricCtx, menuCanvas, menuCtx, resizeAllCanvas, mapBufferCanvas, mapBufferCtx } from "./core/canvas";
 import { crearVisualizacionJSON, drawInfo } from "./core/menu/menu";
-import { rerender } from "./core/isometric/draw/renderer";
+import { getIsCameraDirty, clearCameraDirty } from "./core/isometric/camera";
 import { setupCameraControls } from "./core/isometric/events";
 import { mapAdministrator } from "./core/isometric/singletons/mapAdministrator";
 import { ObjAdministrator } from "./core/isometric/singletons/objectAdministrator";
@@ -63,24 +63,26 @@ function sleep(time: number) {
 }
 
 async function loop() {
-  //addObjects()
-  // resizeAllCanvas() // <-- ELIMINADO DEL LOOP PRINCIPAL
-  // menuCtx.globalAlpha = 0.5
-  // logCtx.globalAlpha = 0.5
-
-  isometricCtx.clearRect(0, 0, isometricCanvas.width, isometricCanvas.height);
+  // Limpiar canvas de menú
   menuCtx.clearRect(0, 0, menuCanvas.width, menuCanvas.height);
-  // logCtx.clearRect(0, 0, logCanvas.width, logCanvas.height);
+  drawInfo();
 
+  // 1. Si la cámara ha cambiado, redibujar el mapa de tiles en el buffer
+  if (getIsCameraDirty()) {
+    mapBufferCtx.clearRect(0, 0, mapBufferCanvas.width, mapBufferCanvas.height);
+    mapBufferCtx.fillStyle = "#555555"; // Fondo
+    mapBufferCtx.fillRect(0, 0, mapBufferCanvas.width, mapBufferCanvas.height);
+    mapAdministrator.drawActiveMap();
+    clearCameraDirty(); // Marcar como "limpio"
+  }
 
-  isometricCtx.fillStyle = "#555555";
+  // 2. Limpiar el canvas principal y dibujar el buffer en él
+  isometricCtx.clearRect(0, 0, isometricCanvas.width, isometricCanvas.height);
+  isometricCtx.drawImage(mapBufferCanvas, 0, 0);
 
-
-  isometricCtx.fillRect(0, 0, isometricCanvas.width * 2, isometricCanvas.height * 2);
-
+  // 3. Dibujar todos los objetos dinámicos encima
   userSelection.follow()
-  drawInfo()
-  rerender();
+  ObjAdministrator.drawObjects();
 
   //menu
   setTimeout(() => {

@@ -5,16 +5,16 @@ import { ObjAdministrator } from "./objectAdministrator"
 import { DynamicObject } from "../interfaces"
 import { userSelection } from "./UserSelection"
 import { getVisibleIsometricRange } from "../../tools/isometricTools"
-import { camera, setScale } from "../camera"
+import { camera, setCameraDirty, setScale } from "../camera"
 
 export type map2D = (null | string)[][]
 export type map3D = (null | string)[][][]
 
 class MapAdministrator {
-    initalMap:string = "wood"
+    initalMap:string = "boats01"
     cameraPositionPerMap: Record<string,{position:{x:number,y:number},scale:number}> = {
         casita:{position:{x:-765.8,y:-80.5},scale:0.34},
-        boats01:{position:{x:-981.6,y:-146.7},scale:0.22},
+        boats01:{position:{x:-270.7,y:-262},scale:1.06},
         wood:{position:{x:-950.4,y:-49.8},scale:0.22},
         containers:{position:{x:-718.4,y:-32.8},scale:0.22},
         parking:{position:{x:-856,y:-101.7},scale:0.34},
@@ -61,6 +61,7 @@ class MapAdministrator {
             }
         }
         this.activeMap = this.allMaps[this.indexMap]
+        setCameraDirty();
         userSelection.selectionType =null
         return this.activeMap
     }
@@ -109,6 +110,7 @@ class MapAdministrator {
 
         this.activeMap = this.allMaps[this.indexMap];
         ObjAdministrator.addZLevelToObjects()
+        setCameraDirty();
 
     }
     drawActiveMap(){
@@ -150,6 +152,7 @@ class MapAdministrator {
         camera.x = this.cameraPositionPerMap[mapId].position.x
         camera.y = this.cameraPositionPerMap[mapId].position.y
         setScale(this.cameraPositionPerMap[mapId].scale)
+        setCameraDirty();
         ObjAdministrator.fetch()
 
     }
