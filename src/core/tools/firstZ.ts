@@ -21,28 +21,28 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
 
         switch (entity.orientation) {
             case "NW": 
-                min_iso_x = entity.position.x ;
-                min_iso_y = entity.position.y ;
-                max_iso_x = entity.position.x +(entity.size.length );
-                max_iso_y = entity.position.y +( entity.size.width );
+                min_iso_x = entity.position.x - (entity.size.length/2 );;
+                max_iso_x = entity.position.x + (entity.size.length/2 );
+                min_iso_y = entity.position.y - ( entity.size.width/2 );;
+                max_iso_y = entity.position.y + ( entity.size.width/2 );
                 break;
             case "NE": 
-                min_iso_x = entity.position.x
-                min_iso_y = entity.position.y
-                max_iso_x= entity.position.x  + (entity.size.width )
-                max_iso_y = entity.position.y+ (entity.size.length );
+                min_iso_x = entity.position.x - (entity.size.width/2 )
+                max_iso_x = entity.position.x + (entity.size.width/2 )
+                min_iso_y = entity.position.y - (entity.size.length/2 );
+                max_iso_y = entity.position.y + (entity.size.length/2 );
                 break;
             case "SE": 
-                min_iso_x = entity.position.x;
-                min_iso_y = entity.position.y;
-                max_iso_x = entity.position.x + (entity.size.length );
-                max_iso_y = entity.position.y + (entity.size.width );
+                min_iso_x = entity.position.x - (entity.size.length/2 );;
+                max_iso_x = entity.position.x + (entity.size.length/2 );
+                min_iso_y = entity.position.y - (entity.size.width/2 );;
+                max_iso_y = entity.position.y + (entity.size.width/2 );
                 break;
             case "SW": 
-                min_iso_x = entity.position.x ;
-                min_iso_y = entity.position.y;
-                max_iso_x = entity.position.x + (entity.size.width );
-                max_iso_y = entity.position.y + (entity.size.length );
+                min_iso_x = entity.position.x - (entity.size.width/2 );
+                max_iso_x = entity.position.x + (entity.size.width/2 );
+                min_iso_y = entity.position.y - (entity.size.length/2 );
+                max_iso_y = entity.position.y + (entity.size.length/2 );
                 break;
             default:
                 console.warn(`Unknown orientation: ${entity.orientation} for entity ${entity.id}`);
@@ -98,7 +98,10 @@ export function getFirstZFromMap(screen:{x:number,y:number}){
             mapAdministrator.getActiveMap()[checkLevel][possiblesIso[checkLevel].y][possiblesIso[checkLevel].x]?.split("-")[0] ==="floor" && 
             mapAdministrator.getActiveMap()[checkLevel][possiblesIso[checkLevel].y][possiblesIso[checkLevel].x]?.split("-")[0] !=="floor-water"
         ){
-            userSelection.setSelectedTile({x:possiblesIso[checkLevel].x,y:possiblesIso[checkLevel].y,z:checkLevel+1})
+            userSelection.setSelectedTile({
+                x:possiblesIso[checkLevel].x+0.5,
+                y:possiblesIso[checkLevel].y+0.5,
+                z:checkLevel+1})
         }
         checkLevel = getWaterLevel()
         if(
@@ -107,7 +110,9 @@ export function getFirstZFromMap(screen:{x:number,y:number}){
             mapAdministrator.getActiveMap()[checkLevel][possiblesIso[checkLevel].y][possiblesIso[checkLevel].x] === "floor-water"
         ){
             let data = {x:possiblesIso[checkLevel].x,y:possiblesIso[checkLevel].y,z:checkLevel+1}
-            userSelection.setSelectedTile({x:possiblesIso[checkLevel].x,y:possiblesIso[checkLevel].y,z:checkLevel+1})
+            userSelection.setSelectedTile({
+                x:possiblesIso[checkLevel].x,y:possiblesIso[checkLevel].y,z:checkLevel+1}
+            )
         }
         userSelection.setObject(null)
         
