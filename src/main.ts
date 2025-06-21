@@ -13,9 +13,27 @@ import { globalConfig } from "./globalConfig";
 import { visualizerObjectInfo, visualizerWeatherInfo } from "./core/tools/ojectVisualizer";
 import { setupUI } from "./ui/uiSetup";
 
+/**
+ * Intenta bloquear la orientación de la pantalla a horizontal.
+ * Funciona mejor en navegadores que soportan la Screen Orientation API.
+ * El CSS en orientation.css actúa como fallback.
+ */
+async function lockOrientation() {
+  try {
+    if (screen.orientation && typeof screen.orientation.lock === 'function') {
+      await screen.orientation.lock('landscape');
+      console.log('Orientación bloqueada a horizontal.');
+    }
+  } catch (error) {
+    console.error('No se pudo bloquear la orientación:', error);
+  }
+}
+
 async function start() {
   try {
     LoaderSystem.show('Iniciando Puerto Isométrico...');
+    // Intentar bloquear la orientación a horizontal
+    await lockOrientation();
     // Configurar el tamaño inicial de los canvas y escuchar cambios
     resizeAllCanvas(); // Llamada inicial
     window.addEventListener('resize', resizeAllCanvas);
