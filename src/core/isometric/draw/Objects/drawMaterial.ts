@@ -1,5 +1,5 @@
 import { isoPosition, DynamicObject } from "../../interfaces";
-import { universalDraw, universalDrawOptions } from "./universalDraw";
+import { universalDraw_new,universalDrawOptions } from "./universalDraw_new";
 
 export function drawMaterial(entity:DynamicObject){
     let options:universalDrawOptions ={
@@ -10,7 +10,7 @@ export function drawMaterial(entity:DynamicObject){
     }
     if(entity.size.length === 1 && entity.size.width ===1){
         options.sprite ="cube"
-        universalDraw(entity,options)
+        universalDraw_new(entity,options)
         return true
     }
     let originalPosition:isoPosition ={
@@ -24,16 +24,16 @@ export function drawMaterial(entity:DynamicObject){
         options.position.y =entity.position.y +y
         if (x===entity.size.length-1 && y ===entity.size.width-1) {
             options.sprite= "esquina"
-            universalDraw(entity,options)
+            universalDraw_new(entity,options)
         }else if (y===entity.size.width-1 ) {
             options.sprite= "rampa"
-            universalDraw(entity,{...options,flip:true})
+            universalDraw_new(entity,{...options,flip:true})
         }else if (x===entity.size.length-1 ) {
             options.sprite= "rampa"
-            universalDraw(entity,options)
+            universalDraw_new(entity,options)
         }else {
             options.sprite= "cube"
-            universalDraw(entity,options)
+            universalDraw_new(entity,options)
         }
         entity.position.x = originalPosition.x
         entity.position.y = originalPosition.y

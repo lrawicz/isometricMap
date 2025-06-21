@@ -1,7 +1,7 @@
 import { truckSpriteSheetJSON } from "../../../../spritesheetJson/truck";
 import { isoPosition, DynamicObject } from "../../interfaces";
-import { universalDraw, universalDrawOptions } from "./universalDraw";
-
+import { universalDraw_new, universalDrawOptions } from "./universalDraw_new";
+//import { universalDraw as universalDraw2, universalDrawOptions } from "./universalDraw";
 export function drawTruck(entity: DynamicObject) {
     let length =entity.size.length
     // entity.orientation = "SW"
@@ -30,13 +30,13 @@ export function drawTruck(entity: DynamicObject) {
             }
             options.position.x = entity.position.x+ difPosition[entity.orientation].x*(index) 
             options.position.y = entity.position.y+ difPosition[entity.orientation].y*(index)
-            universalDraw(entity,options)
+            universalDraw_new(entity,options)
         }
          //head 
          options.sprite =  "head"
          options.position.y = entity.position.y + difPosition[entity.orientation].y*(length-1)
          options.position.x = entity.position.x  + difPosition[entity.orientation].x*(length-1)
-         universalDraw(entity,options)
+         universalDraw_new(entity,options)
 
     }
 
@@ -45,7 +45,7 @@ export function drawTruck(entity: DynamicObject) {
         options.sprite="head"
         options.position.x = entity.position.x
         options.position.y = entity.position.y
-        universalDraw(entity,options)    
+        universalDraw_new(entity,options)    
 
         //body 
         
@@ -60,7 +60,7 @@ export function drawTruck(entity: DynamicObject) {
             }
             options.position.x = entity.position.x+ difPosition[tmp].x*(index) 
             options.position.y = entity.position.y+ difPosition[tmp].y*(index)
-            universalDraw(entity,options)    
+            universalDraw_new(entity,options)    
         }
 
 

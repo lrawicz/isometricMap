@@ -1,5 +1,7 @@
 import {  DynamicObject } from "../../interfaces";
 import { universalDraw, universalDrawOptions } from "./universalDraw";
+import { universalDraw_new } from "./universalDraw_new";
+
 
 export function drawWood(entity:DynamicObject){
     const options:universalDrawOptions ={
@@ -17,7 +19,7 @@ export function drawWood(entity:DynamicObject){
             y:entity.position.y +y,
             z:entity.position.z + z
         }
-        universalDraw(entity,options)
+        universalDraw_new(entity,options)
     }
     }
     }
