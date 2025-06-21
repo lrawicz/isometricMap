@@ -2,6 +2,17 @@ import { DynamicObject } from "../../../core/isometric/interfaces"
 
 export const woodStaticItems:Record<string,DynamicObject>= 
     {
+        "static-wood-01":{
+            floorType:"ground",
+            id:"static-wood-01",
+            orientation:"SE",
+            size:{length:3,width:2,height:1},
+            positionFromServer:{x:31.5,y:31.5,z:0},
+            type:"wood",
+            position:{x:31.5,y:31.5,z:0},
+            info:{},
+            spriteSelected:"cube"
+        },
         // primera columna
         // "static-wood-01":{
         //     floorType:"ground",

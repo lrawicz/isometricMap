@@ -140,8 +140,8 @@ export function universalDraw_new(
     // 4. Calcular el offset del ancla del sprite escalado.
     //    Para centrar el dibujo, el punto de anclaje del sprite debe ser su propio centro.
     //    Ignoramos los anchorOffset del JSON si queremos centrar el dibujo.
-    let scaledSpriteAnchorOffsetX = dW_sprite / 2;
-    let scaledSpriteAnchorOffsetY = dH_sprite / 2;
+    let scaledSpriteAnchorOffsetX = 0//dW_sprite / 2;
+    let scaledSpriteAnchorOffsetY = dH_sprite / 4;
 
     if(options.reEscale){
         scaledSpriteAnchorOffsetX = scaledSpriteAnchorOffsetX * escaleMultiplier;
