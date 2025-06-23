@@ -14,8 +14,9 @@ class MapAdministrator {
     initalMap:string = "boats01"
     cameraPositionPerMap: Record<string,{position:{x:number,y:number},scale:number}> = {
         casita:{position:{x:-765.8,y:-80.5},scale:0.34},
-        boats01:{position:{x:-270.7,y:-262},scale:1.06},
+        boats01:{position:{x:-1317.64,y:-45.20},scale:0.04},
         wood:{position:{x:-950.4,y:-49.8},scale:0.22},
+        carbon:{position:{x:-782.16,y:-199.6},scale:0.22},
         containers:{position:{x:-718.4,y:-32.8},scale:0.22},
         parking:{position:{x:-856,y:-101.7},scale:0.34},
     }

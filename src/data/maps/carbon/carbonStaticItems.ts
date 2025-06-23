@@ -6,7 +6,7 @@ export const carbonStaticItems:Record<string,DynamicObject>=
             floorType:"ground",
             id:"static-carbon-11",
             orientation:"SE",
-            size:{length:19,width:8,height:1},
+            size:{length:19,width:9,height:1},
             type:"carbon",
             positionFromServer:{x:2,y:2,z:0},
             position:{x:2,y:2,z:0},
