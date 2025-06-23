@@ -72,7 +72,9 @@ class UserSelection {
             let z = movObj.floorType !== "water" ? groundLevel : getWaterLevel()
             z++
             this.selection.position = {...movObj.position,z:z}
-
+            this.selection.orientation = movObj.orientation
+            this.selection.positionFromServer = movObj.positionFromServer
+            this.selection.size = movObj.size
             // requiero acceder a totalObj para que se actualice la informacion. Si voy directo con movObject solo tengo info "vieja"
             visualizerObjectInfo.visualize({...ObjAdministrator.totalObj[this.movObject.id].info},"Objeto seleccionado")
         }
