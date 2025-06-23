@@ -81,22 +81,27 @@ function sleep(time: number) {
 }
 
 async function loop() {
+  const dpr = window.devicePixelRatio || 1;
   // Limpiar canvas de menú
-  menuCtx.clearRect(0, 0, menuCanvas.width, menuCanvas.height);
+  menuCtx.clearRect(0, 0, menuCanvas.width / dpr, menuCanvas.height / dpr);
   drawInfo();
 
   // 1. Si la cámara ha cambiado, redibujar el mapa de tiles en el buffer
   if (getIsCameraDirty()) {
-    mapBufferCtx.clearRect(0, 0, mapBufferCanvas.width, mapBufferCanvas.height);
+    const bufferLogicalWidth = mapBufferCanvas.width / dpr;
+    const bufferLogicalHeight = mapBufferCanvas.height / dpr;
+    mapBufferCtx.clearRect(0, 0, bufferLogicalWidth, bufferLogicalHeight);
     mapBufferCtx.fillStyle = "#555555"; // Fondo
-    mapBufferCtx.fillRect(0, 0, mapBufferCanvas.width, mapBufferCanvas.height);
+    mapBufferCtx.fillRect(0, 0, bufferLogicalWidth, bufferLogicalHeight);
     mapAdministrator.drawActiveMap();
     clearCameraDirty(); // Marcar como "limpio"
   }
 
   // 2. Limpiar el canvas principal y dibujar el buffer en él
-  isometricCtx.clearRect(0, 0, isometricCanvas.width, isometricCanvas.height);
-  isometricCtx.drawImage(mapBufferCanvas, 0, 0);
+  const logicalWidth = isometricCanvas.width / dpr;
+  const logicalHeight = isometricCanvas.height / dpr;
+  isometricCtx.clearRect(0, 0, logicalWidth, logicalHeight);
+  isometricCtx.drawImage(mapBufferCanvas, 0, 0, logicalWidth, logicalHeight);
 
   // 3. Dibujar todos los objetos dinámicos encima
   userSelection.follow()
