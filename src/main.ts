@@ -58,7 +58,7 @@ async function start() {
       LoaderSystem.hide();
       document.getElementById('content')!.style.display = 'block';
       document.getElementById('menuCanvas')!.style.display = 'block';
-      document.getElementById('water-controls')!.style.display = 'block';
+      // document.getElementById('water-controls')!.style.display = 'block'; remove waterDisplay
       document.getElementById('weatherInfo')!.style.display = 'block';
       document.getElementById('objectInfo')!.style.display = 'block';
 
