@@ -1,8 +1,7 @@
 import { DynamicObject } from "../../interfaces";
-import { universalDraw, universalDrawOptions } from "./universalDraw";
+import { universalDraw_new, universalDrawOptions } from "./universalDraw_new";
 
 export function drawBoat(entity: DynamicObject) {
-    let length =entity.size.length
     const options:universalDrawOptions={
         position:{x:0,y:0,z:entity.position.z},
         sprite:"base",
@@ -16,51 +15,61 @@ export function drawBoat(entity: DynamicObject) {
         SE:{x:+1,y:0},
         SW:{x:0,y:+1},
     }
+    const minZ:number= 0
+    const maxZ:number= 0
 
-    if(["SW","SE"].includes(entity.orientation)){
-        //popa
-        options.sprite = "popa"
-        options.position.x = entity.position.x
-        options.position.y = entity.position.y 
-        universalDraw(entity,options)
-   
 
-        //body 
-        options.sprite = (entity.hasContainer||0) >0? "body_6":"body_0"
-        for (let index = 0; index < length-2; index++) {
-            options.position.x = entity.position.x+ difPosition[entity.orientation].x*(index+1) 
-            options.position.y = entity.position.y+ difPosition[entity.orientation].y*(index+1)
-            universalDraw(entity,options)
+    const exWidth = ["NW","SE"].includes(entity.orientation)?entity.size.width:entity.size.length
+    const exLength = ["NW","SE"].includes(entity.orientation)?entity.size.length:entity.size.width
+    const minY:number= (0.5 -(exWidth/2))
+    const minX:number= (0.5 -(exLength/2))
+    const maxY:number= (0.5 +(exWidth/2))-1
+    const maxX:number= (0.5 +(exLength/2))-1
+
+    for (let z = minZ; z <=maxZ; z++) {
+    for (let y = minY; y <=maxY; y++ ){
+    for (let x = minX; x <=maxX; x++ ){
+        options.position = {
+            x:entity.position.x +x,
+            y:entity.position.y +y,
+            z:entity.position.z + z
         }
-        //proa
-        options.sprite="proa"
-        options.position.x = entity.position.x + difPosition[entity.orientation].x*(length-1)
-        options.position.y = entity.position.y+ difPosition[entity.orientation].y*(length-1)
-        universalDraw(entity,options) 
-
-    }
-
-    if(["NW","NE"].includes(entity.orientation)){
-
-
-         //proa 
-         options.sprite="proa"
-        options.position.x = entity.position.x
-        options.position.y = entity.position.y
-        universalDraw(entity,options)
-        // //body 
-        options.sprite= (entity.hasContainer||0) >0? "body_6":"body_0"
-         let tmp = entity.orientation.includes("E")? "SW":"SE"
-        for (let index = 1; index <length-1; index++) {
-            options.position.x = entity.position.x+ difPosition[tmp].x*(index) 
-            options.position.y = entity.position.y+ difPosition[tmp].y*(index)
-            universalDraw(entity,options)
+        options.sprite= entity.hasContainer? "body_6":"body_0"
+        switch(entity.orientation){
+            case "NW":
+                if(x===minX){
+                    options.sprite = "proa"
+                }
+                if(x===maxX){
+                    options.sprite = "popa"
+                }
+            break;
+            case "NE":
+                if(y===minY){
+                    options.sprite = "proa"
+                }
+                if(y===maxY){
+                    options.sprite = "popa"
+                }
+            break;
+            case "SW":
+                if(y===minY){
+                    options.sprite = "popa"
+                }
+                if(y===maxY){
+                    options.sprite = "proa"
+                }
+            break;
+            case "SE":
+                if(x===minX){
+                    options.sprite = "popa"
+                }
+                if(x===maxX){
+                    options.sprite = "proa"
+                }
+            break;
         }
-        //popa
-         options.sprite =  "popa"
-         options.position.x = entity.position.x + difPosition[tmp].x*(length-1) 
-         options.position.y = entity.position.y + difPosition[tmp].y*(length-1)
-         universalDraw(entity,options)
+        universalDraw_new(entity,options)
 
-    }
+    }}}
 }
