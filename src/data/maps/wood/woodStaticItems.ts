@@ -6,9 +6,9 @@ export const woodStaticItems:Record<string,DynamicObject>=
             floorType:"ground",
             id:"static-wood-01",
             orientation:"SE",
-            size:{length:3,width:2,height:1},
+            size:{length:3,width:1,height:1},
             positionFromServer:{x:31.5,y:31.5,z:0},
-            type:"wood",
+            type:"truck",
             position:{x:31.5,y:31.5,z:0},
             info:{},
             spriteSelected:"cube"

@@ -8,14 +8,15 @@ import { drawGrua } from "./Objects/drawGrua";
 import { drawMaterial } from "./Objects/drawMaterial";
 import { drawMontacargars } from "./Objects/drawMontacargas";
 import { drawSelection } from "./Objects/drawSelection";
-import { drawTile } from "./Objects/drawTile";
 import { drawTruck } from "./Objects/drawTruck";
 import { drawWood } from "./Objects/drawWood";
 import { globalConfig } from "../../../globalConfig"
+import { drawTile } from "./Objects/drawTile2";
 
 export function drawObject(entity:DynamicObject){
     switch(entity.type){
         case "floor":
+            //drawTile(entity)
             drawTile(entity)
             break;
         case "boat":

@@ -11,7 +11,7 @@ export type map2D = (null | string)[][]
 export type map3D = (null | string)[][][]
 
 class MapAdministrator {
-    initalMap:string = "boats01"
+    initalMap:string = "carbon"
     cameraPositionPerMap: Record<string,{position:{x:number,y:number},scale:number}> = {
         casita:{position:{x:-765.8,y:-80.5},scale:0.34},
         boats01:{position:{x:-1317.64,y:-45.20},scale:0.04},
@@ -133,7 +133,7 @@ class MapAdministrator {
                 id:JSON.stringify({type:"floor",x,y,z}),
                 position:{x,y,z},
                 positionFromServer:{x,y,z},
-                orientation:"SW",
+                orientation:"SE",
                 info:null,
                 spriteSelected:spriteSelected,
                 }

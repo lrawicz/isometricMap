@@ -54,7 +54,7 @@ class UserSelection {
 
             visualizerObjectInfo.visualize({
                 ...this.tile,
-                cubo:mapAdministrator.getActiveMap()[this.tile.z-1][this.tile.y][this.tile?.x]
+                cubo:mapAdministrator.getActiveMap()[this.tile.z-1][this.tile.y-0.5][this.tile?.x-0.5]
             },
             "Tile seleccionada")
             if(!this.selection) return null
@@ -85,15 +85,17 @@ class UserSelection {
 
     setSelectedTile(newData: isoPosition | null,floorType:"ground"|"water"="ground") {
         this.movObject =null
+        
         if (!newData) return null
         this.selectionType = "tile"
         this.tile = newData
+        const position = {x:this.tile.x,y:this.tile.y,z:this.tile.z}
         this.selection = {
             floorType,
             id: 'selection',
             orientation: "SE",
-            position: this.tile,
-            positionFromServer: this.tile,
+            position: position,
+            positionFromServer: position,
             size: { length: 1, width: 1 },
             type: 'selection',
             nonInteractive:true,

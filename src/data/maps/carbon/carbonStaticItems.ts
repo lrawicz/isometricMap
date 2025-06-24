@@ -2,6 +2,17 @@ import { DynamicObject } from "../../../core/isometric/interfaces"
 
 export const carbonStaticItems:Record<string,DynamicObject>= 
     {
+        "static-carbon-1":{
+            floorType:"ground",
+            id:"static-carbon-1",
+            orientation:"SE",
+            size:{length:1,width:1,height:1},
+            type:"carbon",
+            positionFromServer:{x:0.5,y:0.5,z:0},
+            position:{x:0.5,y:0.5,z:0},
+            info:{},
+            spriteSelected:"cube"
+        },
         "static-carbon-11":{
             floorType:"ground",
             id:"static-carbon-11",
