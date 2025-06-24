@@ -13,30 +13,29 @@ export function drawMaterial(entity:DynamicObject){
         universalDraw_new(entity,options)
         return true
     }
-    let originalPosition:isoPosition ={
-        x:entity.position.x,
-        y:entity.position.y,
-        z:entity.position.z
-    }
-    for (let x = 0; x <entity.size.length; x++) {
-    for (let y = 0; y <entity.size.width; y++) {
+    for (let y = 0.5 -(entity.size.width/2); y <entity.size.width/2; y++ ){
+    for (let x = 0.5 -(entity.size.length/2); x <entity.size.length/2; x++ ){
         options.position.x =entity.position.x +x
         options.position.y =entity.position.y +y
-        if (x===entity.size.length-1 && y ===entity.size.width-1) {
+        if(x+1>=(entity.size.length/2) && y+1>=(entity.size.width/2)){
             options.sprite= "esquina"
             universalDraw_new(entity,options)
-        }else if (y===entity.size.width-1 ) {
+            continue
+        }
+    
+        if(x+1>=(entity.size.length/2)){
+            options.sprite= "rampa"
+            universalDraw_new(entity,{...options})
+            continue
+        }
+        if(y+1>=(entity.size.width/2)){
             options.sprite= "rampa"
             universalDraw_new(entity,{...options,flip:true})
-        }else if (x===entity.size.length-1 ) {
-            options.sprite= "rampa"
-            universalDraw_new(entity,options)
-        }else {
-            options.sprite= "cube"
-            universalDraw_new(entity,options)
+            continue
         }
-        entity.position.x = originalPosition.x
-        entity.position.y = originalPosition.y
-        entity.position.z = originalPosition.z
+        options.sprite= "cube"
+
+        universalDraw_new(entity,options)
+        continue
     }}
 }
