@@ -155,8 +155,8 @@ class objectAdministrator{
 
         entity.sorting =           entity.position.z *1000 
                         + (entity.position.superZ??0) *100
-                        + (entity.position.y)         * 10
-                        + (entity.position.x)         *  1
+                        + (entity.position.x)         * 10
+                        + (entity.position.y)         *  1
       })
       const sorted = isoQuickSort(Object.values(this.totalObj))
       const visibleRange = getVisibleIsometricRange(8)
