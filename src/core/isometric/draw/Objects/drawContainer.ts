@@ -1,5 +1,5 @@
 import { DynamicObject } from "../../interfaces";
-import { universalDraw, universalDrawOptions } from "./universalDraw";
+import { universalDraw_new, universalDrawOptions } from "./universalDraw_new";
 
 export function drawContainer(entity:DynamicObject){
    let options:universalDrawOptions={
@@ -8,6 +8,5 @@ export function drawContainer(entity:DynamicObject){
       flip:false,
       reEscale:false,
    }
-
-   universalDraw(entity,options)
+   universalDraw_new(entity,options)
 }
