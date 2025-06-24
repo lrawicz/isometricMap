@@ -9,12 +9,6 @@ export function drawBoat(entity: DynamicObject) {
         reEscale:false,
     }
 
-    const difPosition:Record<string,{x:number,y:number}>={
-        NW:{x:-1,y:0},
-        NE:{x:0,y:-1},
-        SE:{x:+1,y:0},
-        SW:{x:0,y:+1},
-    }
     const minZ:number= 0
     const maxZ:number= 0
 
@@ -37,37 +31,21 @@ export function drawBoat(entity: DynamicObject) {
         options.sprite= entity.hasContainer? "body_6":"body_0"
         switch(entity.orientation){
             case "NW":
-                if(x===minX){
-                    options.sprite = "proa"
-                }
-                if(x===maxX){
-                    options.sprite = "popa"
-                }
-            break;
+                if(x===minX) options.sprite = "proa"
+                if(x===maxX) options.sprite = "popa"
+                break;
             case "NE":
-                if(y===minY){
-                    options.sprite = "proa"
-                }
-                if(y===maxY){
-                    options.sprite = "popa"
-                }
-            break;
+                if(y===minY) options.sprite = "proa"
+                if(y===maxY) options.sprite = "popa"
+                break;
             case "SW":
-                if(y===minY){
-                    options.sprite = "popa"
-                }
-                if(y===maxY){
-                    options.sprite = "proa"
-                }
-            break;
+                if(y===minY) options.sprite = "popa"
+                if(y===maxY) options.sprite = "proa"
+                break;
             case "SE":
-                if(x===minX){
-                    options.sprite = "popa"
-                }
-                if(x===maxX){
-                    options.sprite = "proa"
-                }
-            break;
+                if(x===minX) options.sprite = "popa"
+                if(x===maxX) options.sprite = "proa"
+                break;
         }
         universalDraw_new(entity,options)
 
