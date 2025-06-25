@@ -111,7 +111,9 @@ export function getFirstZFromMap(screen:{x:number,y:number}){
         ){
             let data = {x:possiblesIso[checkLevel].x,y:possiblesIso[checkLevel].y,z:checkLevel+1}
             userSelection.setSelectedTile({
-                x:possiblesIso[checkLevel].x,y:possiblesIso[checkLevel].y,z:checkLevel+1}
+                x:possiblesIso[checkLevel].x+0.5,
+                y:possiblesIso[checkLevel].y+0.5,
+                z:checkLevel+1}
             )
         }
         userSelection.setObject(null)
