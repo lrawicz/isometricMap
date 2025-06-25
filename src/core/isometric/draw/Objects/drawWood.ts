@@ -1,3 +1,4 @@
+import { areaOfObject, getAreaOfObject } from "../../../tools/isometricTools";
 import {  DynamicObject } from "../../interfaces";
 import { universalDraw, universalDrawOptions } from "./universalDraw";
 import { universalDraw_new } from "./universalDraw_new";
@@ -10,10 +11,11 @@ export function drawWood(entity:DynamicObject){
         flip:false,
         reEscale:false
     }
-    let height = entity.size.height||1
-    for (let z = 0; z <height; z++) {
-    for (let y = 0.5 -(entity.size.width/2); y <entity.size.width/2; y++ ){
-    for (let x = 0.5 -(entity.size.length/2); x <entity.size.length/2; x++ ){
+    const entityArea:areaOfObject=getAreaOfObject(entity)
+    
+    for (let z = entityArea.minZ; z <=entityArea.maxZ; z++) {
+    for (let y = entityArea.minY; y <=entityArea.maxY; y++ ){
+    for (let x = entityArea.minX; x <=entityArea.maxX; x++ ){
         options.position = {
             x:entity.position.x +x,
             y:entity.position.y +y,
