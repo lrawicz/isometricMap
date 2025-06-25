@@ -1,4 +1,4 @@
-import { areaOfObject, getAreaOfObject } from "../../../tools/isometricTools";
+import { areaOfObject, getAreaOfObject, getAreaOfObject_inMap } from "../../../tools/isometricTools";
 import { DynamicObject } from "../../interfaces";
 import { ObjAdministrator } from "../../singletons/objectAdministrator";
 import { universalDraw, universalDrawOptions } from "./universalDraw";
@@ -12,42 +12,21 @@ export function drawBarrera(barrera:DynamicObject){
             flip:false,
             reEscale:false
         }
-        barrera.size.width = 1
-        barrera.size.length = 4
         const barreraArea:areaOfObject=getAreaOfObject(barrera)
-        const status:"up"|"down" = Object.values(ObjAdministrator.totalObj)
+        const barreraAreaInMap:areaOfObject=getAreaOfObject_inMap(barrera)
+        const camionesEnBarrera:DynamicObject[] = Object.values(ObjAdministrator.totalObj)
+                //filtrado de tipo
                 .filter((truck:DynamicObject)=>["truck","car"].includes(truck.type))
                 .filter((truck:DynamicObject)=>{
-
-                    const truckArea:areaOfObject=getAreaOfObject(truck)   
-                    return (truck.position.x >= barrera.position.x &&    //TODO
-                    truck.position.x<=barrera.position.x + originalLength )
-                }
-                )
-                .some((truck:DynamicObject)=>{
-                    const truckArea:areaOfObject=getAreaOfObject(truck)   
-                    return (barrera.position.y>=truckArea.minY )
-                    //return (barrera.position.y>=minY && barrera.position.y<=maxY)
-                        
-
-
-
-
-                    if(truck.orientation==="NE"){
-                        if( barrera.position.y <= truck.position.y + truck.size.length-1 
-                             && barrera.position.y+1 >= truck.position.y
-                             )
-                            return true
-                    }
-                    if(truck.orientation==="SW"){
-                        if( truck.position.y+ truck.size.length-1>=barrera.position.y 
-                            && truck.position.y <=barrera.position.y 
-                        )
-                            return true
-                    }
-                    return false
-                })?"up":"down"
-        
+                    const truckAreaInMap:areaOfObject=getAreaOfObject_inMap(truck)
+                    let barreraPosition = barreraAreaInMap.maxY
+                    return (
+                        //filtrado por eje X
+                        (truckAreaInMap.minX >= barreraAreaInMap.minX+1 && truckAreaInMap.minX<=barreraAreaInMap.maxX)
+                        &&
+                        //filtrado por eje Y
+                        (barreraPosition>=truckAreaInMap.minY-1 && barreraPosition<=truckAreaInMap.maxY))
+                })
         const z=0
 
         for (let y = barreraArea.minY; y <=barreraArea.maxY; y++ ){
@@ -62,8 +41,7 @@ export function drawBarrera(barrera:DynamicObject){
                 options.sprite ="base_00"
                 universalDraw(barrera,options)
             }else{
-
-                if(status ==="down"){
+                if(camionesEnBarrera.length===0 ){
                     options.sprite ="barrrera_01"
                     universalDraw(barrera,options)
                 }

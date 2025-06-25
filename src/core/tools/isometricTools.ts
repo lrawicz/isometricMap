@@ -192,6 +192,20 @@ export type areaOfObject={
   minZ:number,
   maxZ:number
 }
+export function getAreaOfObject_inMap(entity:DynamicObject):areaOfObject{
+  let result = getAreaOfObject(entity)
+  return {
+    minX:result.minX +entity.position.x,
+    maxX:result.maxX +entity.position.x,
+    
+    minY:result.minY +entity.position.y,
+    maxY:result.maxY +entity.position.y,
+
+    minZ:result.minZ +entity.position.z,
+    maxZ:result.maxZ +entity.position.z,
+
+  }
+}
 export function getAreaOfObject(entity:DynamicObject):areaOfObject{
   
   const exLength = ["NW","SE"].includes(entity.orientation)?entity.size.width||1:entity.size.length||1
@@ -202,7 +216,7 @@ export function getAreaOfObject(entity:DynamicObject):areaOfObject{
   const maxX= (0.5 +(exWidth/2))-1
   const minZ= 0
   const maxZ= (entity.size.height||1)-1
-  return{
+  return {
     minX,
     maxX,
     minY,
