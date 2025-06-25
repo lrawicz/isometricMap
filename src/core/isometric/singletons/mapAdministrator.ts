@@ -11,7 +11,7 @@ export type map2D = (null | string)[][]
 export type map3D = (null | string)[][][]
 
 class MapAdministrator {
-    initalMap:string = "carbon"
+    initalMap:string = "containers"
     cameraPositionPerMap: Record<string,{position:{x:number,y:number},scale:number}> = {
         casita:{position:{x:-765.8,y:-80.5},scale:0.34},
         boats01:{position:{x:-1317.64,y:-45.20},scale:0.04},
@@ -20,6 +20,7 @@ class MapAdministrator {
         containers:{position:{x:-718.4,y:-32.8},scale:0.22},
         parking:{position:{x:-856,y:-101.7},scale:0.34},
     }
+
     private static _instance: MapAdministrator | null = null;
 
     allMaps: Record<string, map3D> = {}

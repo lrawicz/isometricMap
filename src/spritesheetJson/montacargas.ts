@@ -1,5 +1,4 @@
 import { SpriteJSONData } from "../core/isometric/interfaces";
-
 export const montacargasSpriteSheetJSON:SpriteJSONData = {
     spriteSheetSrc:"./objects/spritesheet/Montacargas.png",
     sprites:{
@@ -10,7 +9,7 @@ export const montacargasSpriteSheetJSON:SpriteJSONData = {
                 width: 512,
                 height: 512,
                 frames:null,
-                anchorOffset: { x: 160,  y: 500 }
+                anchorOffset: { x: 0,  y: 200 }
                 ///anchorOffset:{ x: 200*10.9,  y: 100*17.05 }  -- length 5
             }],
         },
@@ -21,7 +20,7 @@ export const montacargasSpriteSheetJSON:SpriteJSONData = {
                 width: 512,
                 height: 512,
                 frames:null,
-                anchorOffset: { x: 160,  y: 500 }
+                anchorOffset: { x: 0,  y: 200 }
                 ///anchorOffset:{ x: 200*10.9,  y: 100*17.05 }  -- length 5
             }],
         },
@@ -32,7 +31,7 @@ export const montacargasSpriteSheetJSON:SpriteJSONData = {
                 width: 512,
                 height: 512,
                 frames:null,
-                anchorOffset: { x: 272,  y: 240}
+                anchorOffset: { x: 0,  y: 200}
                 //anchorOffset: { x: 240*2.5,  y: 100*4.5 }
                 ///anchorOffset:{ x: 200*10.9,  y: 100*17.05 }  -- length 5
             }],

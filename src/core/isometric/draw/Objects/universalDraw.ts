@@ -98,13 +98,8 @@ export function universalDraw(
     // 1. Calcular el punto de anclaje del objeto en pantalla.
     //    Este punto es la superficie superior de la loseta donde se apoya el coche.
     //    entity.position ya debería tener el Z correcto para la capa de objetos.
-    let [tileTopX, tileTopY] = isometricToScreen(options.position);
-    //drawSquere(tileTopX, tileTopY)
-    // objectAnchorScreenX es la coordenada X en pantalla de la "punta" de la loseta (x,y,z).
-    const objectAnchorScreenX = tileTopX; // La punta X de la loseta
-    // objectAnchorScreenY es la coordenada Y en pantalla de la "punta" superior de la loseta (x,y,z).
-    // Esta es la superficie sobre la cual el coche se apoyará.
-    const objectAnchorScreenY = tileTopY;
+    let [canvasDrawPointXtileTopX, canvasDrawPointXtileTopY] = isometricToScreen(options.position);
+
     // 2. Calcular las dimensiones que el sprite debe ocupar en pantalla (el diamante de la loseta)
     //    Estas son las dimensiones del "rectángulo" en pantalla que el sprite debe cubrir (basado en el tamaño de la loseta).
     const targetSpriteDisplayWidth = 2 * TILE_WIDTH_HALF * scale;
@@ -123,27 +118,26 @@ export function universalDraw(
     
     let dW_sprite = sW_original * actualScaleFactor * Math.sqrt(3);
     let dH_sprite = sH_original * actualScaleFactor * Math.sqrt(3);
-    const escaleMultiplier = Math.max(entity.size.length,entity.size.width)
-    if(options.reEscale){
-         //
-         dW_sprite = dW_sprite *escaleMultiplier
-         dH_sprite = dH_sprite *escaleMultiplier
-    }
+    const escaleMultiplier = options.reEscale ?Math.max(entity.size.length,entity.size.width):1
+    dW_sprite = dW_sprite *escaleMultiplier
+    dH_sprite = dH_sprite *escaleMultiplier
+
     // 4. Calcular el offset del ancla del sprite escalado.
     //    Para centrar el dibujo, el punto de anclaje del sprite debe ser su propio centro.
     //    Ignoramos los anchorOffset del JSON si queremos centrar el dibujo.
-    let scaledSpriteAnchorOffsetX = dW_sprite / 2;
-    let scaledSpriteAnchorOffsetY = dH_sprite /2;
+
+    let scaledSpriteAnchorOffsetX = dW_sprite / 2 + (sourceFrameConfig.anchorOffset?.x || 0)*actualScaleFactor;
+    let scaledSpriteAnchorOffsetY = dH_sprite /2 + (sourceFrameConfig.anchorOffset?.y || 0)*actualScaleFactor;;
 
     if(options.reEscale){
-        scaledSpriteAnchorOffsetX = scaledSpriteAnchorOffsetX * escaleMultiplier;
-        scaledSpriteAnchorOffsetY = scaledSpriteAnchorOffsetY * escaleMultiplier;
+        //scaledSpriteAnchorOffsetX = scaledSpriteAnchorOffsetX * escaleMultiplier;
+        //scaledSpriteAnchorOffsetY = scaledSpriteAnchorOffsetY * escaleMultiplier;
     }
     // 5. Dibujar
     CtxToDraw.save();
     if (needsFlip || optionsToUse.flip) {
         // Mover el origen del canvas al punto de anclaje del objeto
-        CtxToDraw.translate(objectAnchorScreenX, objectAnchorScreenY);
+        CtxToDraw.translate(canvasDrawPointXtileTopX, canvasDrawPointXtileTopY);
         // Escalar para espejar horizontalmente
         CtxToDraw.scale(-1, 1);
         // Dibujar la imagen. La posición de dibujado es relativa al nuevo origen (objectAnchorScreenX, objectAnchorScreenY).
@@ -160,10 +154,8 @@ export function universalDraw(
     } else {
 
         // Calcular la posición de dibujado (esquina superior izquierda del sprite en el canvas)
-        const drawX = objectAnchorScreenX - scaledSpriteAnchorOffsetX;
-        const drawY = objectAnchorScreenY - scaledSpriteAnchorOffsetY;
-        
-
+        const drawX = canvasDrawPointXtileTopX - scaledSpriteAnchorOffsetX;
+        const drawY = canvasDrawPointXtileTopY - scaledSpriteAnchorOffsetY;
         CtxToDraw.drawImage(
             spritesheet,
             sX, sY, 
