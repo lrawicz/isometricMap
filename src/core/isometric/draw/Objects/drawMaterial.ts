@@ -1,3 +1,4 @@
+import { areaOfObject, getAreaOfObject } from "../../../tools/isometricTools";
 import { isoPosition, DynamicObject } from "../../interfaces";
 import { universalDraw_new,universalDrawOptions } from "./universalDraw_new";
 
@@ -13,22 +14,24 @@ export function drawMaterial(entity:DynamicObject){
         universalDraw_new(entity,options)
         return true
     }
-    for (let y = 0.5 -(entity.size.width/2); y <entity.size.width/2; y++ ){
-    for (let x = 0.5 -(entity.size.length/2); x <entity.size.length/2; x++ ){
+    const entityArea:areaOfObject=getAreaOfObject(entity)
+
+    for (let y = entityArea.minY; y <=entityArea.maxY; y++ ){
+    for (let x = entityArea.minX; x <=entityArea.maxX; x++ ){
         options.position.x =entity.position.x +x
         options.position.y =entity.position.y +y
-        if(x+1>=(entity.size.length/2) && y+1>=(entity.size.width/2)){
+        if(x===entityArea.maxX && y===entityArea.maxY){
             options.sprite= "esquina"
             universalDraw_new(entity,options)
             continue
         }
     
-        if(x+1>=(entity.size.length/2)){
+        if(x===entityArea.maxX ){
             options.sprite= "rampa"
             universalDraw_new(entity,{...options})
             continue
         }
-        if(y+1>=(entity.size.width/2)){
+        if(y===entityArea.maxY ){
             options.sprite= "rampa"
             universalDraw_new(entity,{...options,flip:true})
             continue

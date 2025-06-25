@@ -183,3 +183,31 @@ export function getVisibleIsometricRange(casillaDeExceso:number= 0): {
       maxZ: Math.min(maxZLevel,mapAdministrator.getActiveMap().length-1)
   };
 }
+
+export type areaOfObject={
+  minX:number,
+  maxX:number,
+  minY:number,
+  maxY:number,
+  minZ:number,
+  maxZ:number
+}
+export function getAreaOfObject(entity:DynamicObject):areaOfObject{
+  
+  const exLength = ["NW","SE"].includes(entity.orientation)?entity.size.width||1:entity.size.length||1
+  const exWidth = ["NW","SE"].includes(entity.orientation)?entity.size.length||1:entity.size.width||1
+  const minY= (0.5 -(exLength/2))
+  const maxY= (0.5 +(exLength/2))-1
+  const minX= (0.5 -(exWidth/2))
+  const maxX= (0.5 +(exWidth/2))-1
+  const minZ= 0
+  const maxZ= (entity.size.height||1)-1
+  return{
+    minX,
+    maxX,
+    minY,
+    maxY,
+    minZ,
+    maxZ
+  }
+}

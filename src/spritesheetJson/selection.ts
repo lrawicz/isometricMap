@@ -75,7 +75,7 @@ export const selectionSpriteSheetJSON:SpriteJSONData = {
                 anchorOffset: { x: 0, y: 0 }
             }],
         },
-        INDS: {
+        arrow: {
             SE:[{
                 startX: 128 * 0,
                 startY: 128 * 0,
@@ -93,23 +93,5 @@ export const selectionSpriteSheetJSON:SpriteJSONData = {
                 anchorOffset: { x: 0, y: 0 }
             }],
         },
-        INDI: {
-            SE:[{
-                startX: 128 * 0,
-                startY: 128 * 0,
-                width: 128,
-                height: 128,
-                frames: null,
-                anchorOffset: { x: 0, y: 0 }
-            }],
-            NW:[{
-                startX: 128 * 0,
-                startY: 128 * 5,
-                width: 128,
-                height: 128,
-                frames: null,
-                anchorOffset: { x: 0, y: 0 }
-            }],
-        }
     }
 }
