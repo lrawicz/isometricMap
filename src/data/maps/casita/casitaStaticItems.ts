@@ -5,9 +5,9 @@ export const casitaStaticItems:Record<string,DynamicObject>= {
         floorType:"ground",
         id:"casita",
         orientation:"SE",
-        position:{x:3,y:5,z:0},
-        positionFromServer:{x:3,y:5,z:0},
-        size:{length:0,width:0},
+        position:{x:5.5,y:9.5,z:0},
+        positionFromServer:{x:5.5,y:9.5,z:0},
+        size:{length:9,width:10},
         type:"casita",
     },
 }

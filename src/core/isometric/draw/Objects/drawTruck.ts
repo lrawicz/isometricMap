@@ -1,6 +1,5 @@
-import { truckSpriteSheetJSON } from "../../../../spritesheetJson/truck";
 import { areaOfObject, getAreaOfObject } from "../../../tools/isometricTools";
-import { isoPosition, DynamicObject } from "../../interfaces";
+import {  DynamicObject } from "../../interfaces";
 import { universalDraw, universalDrawOptions } from "./universalDraw";
 //import { universalDraw as universalDraw2, universalDrawOptions } from "./universalDraw";
 export function drawTruck(entity: DynamicObject) {
@@ -25,19 +24,28 @@ export function drawTruck(entity: DynamicObject) {
         options.sprite = "bodyEmpty"
         if(entity.hasContainer) options.sprite = "bodyContainer"
         if(entity.hasWood) options.sprite = "bodyWood"
-        
+        const abstractIndexOfX = x-entityArea.minX
+        const abstractIndexOfY = y-entityArea.minY
         switch(entity.orientation){
             case "NW":
-                if(x===entityArea.minX) options.sprite = "head"
+                if(x===entityArea.minX) {options.sprite = "head"}
+                else{
+                }
                 break;
             case "NE":
-                if(y===entityArea.minY) options.sprite = "head"
+                if(y===entityArea.minY) {options.sprite = "head"}
+                else{
+
+                }
                 break;
             case "SW":
-                if(y===entityArea.maxY) options.sprite = "head"
+                if(y===entityArea.maxY) {options.sprite = "head"}
+                else{}
+
                 break;
             case "SE":
-                if(x===entityArea.maxX) options.sprite = "head"
+                if(x===entityArea.maxX) {options.sprite = "head"}
+                else{}
                 break;
         }
         universalDraw(entity,options)

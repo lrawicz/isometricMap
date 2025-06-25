@@ -1,5 +1,5 @@
 import { areaOfObject, getAreaOfObject } from "../../../tools/isometricTools";
-import { isoPosition, DynamicObject } from "../../interfaces";
+import { DynamicObject } from "../../interfaces";
 import { universalDraw,universalDrawOptions } from "./universalDraw";
 
 export function drawMaterial(entity:DynamicObject){

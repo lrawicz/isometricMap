@@ -1,5 +1,5 @@
 import { DynamicObject } from "../../interfaces";
-import { universalDraw_old, universalDrawOptions } from "./universalDraw_old";
+import { universalDraw, universalDrawOptions } from "./universalDraw";
 
 export function drawCasita(entity:DynamicObject){
         let options:universalDrawOptions ={
@@ -8,7 +8,5 @@ export function drawCasita(entity:DynamicObject){
             flip:false,
             reEscale:true
         }
-        entity.size.length = 9
-        universalDraw_old(entity,options)
-        
+        universalDraw(entity,options)
 }

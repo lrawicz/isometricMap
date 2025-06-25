@@ -38,10 +38,10 @@ export function drawObject(entity:DynamicObject){
         case "wood":
             drawWood(entity)
             break;
-        case "montacargas": // TODO
+        case "montacargas":
             drawMontacargars(entity)
             break;
-        case "casita": // TODO
+        case "casita":
             drawCasita(entity)
             break;
         case "grua": // TODO

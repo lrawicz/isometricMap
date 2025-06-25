@@ -11,7 +11,7 @@ export const casitaSpriteSheetJSON:SpriteJSONData = {
                 width: 512,
                 height: 512,
                 frames:null,
-                anchorOffset: { x: 60,   y: 80*44 }
+                anchorOffset: { x: 170,   y: 2000 }
             }]
         },
     }
