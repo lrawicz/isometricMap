@@ -1,5 +1,5 @@
 import { DynamicObject } from "../../interfaces";
-import { universalDraw, universalDrawOptions } from "./universalDraw";
+import { universalDraw_old, universalDrawOptions } from "./universalDraw_old";
 
 export function drawGrua(entity:DynamicObject){
     entity.orientation ="SE"
@@ -10,5 +10,5 @@ export function drawGrua(entity:DynamicObject){
       reEscale:true,
    }
 
-   universalDraw(entity,options)
+   universalDraw_old(entity,options)
 }

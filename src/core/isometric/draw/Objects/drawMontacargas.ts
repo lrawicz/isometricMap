@@ -1,5 +1,5 @@
 import { DynamicObject, isoPosition } from "../../interfaces";
-import { universalDraw, universalDrawOptions } from "./universalDraw";
+import { universalDraw_old, universalDrawOptions } from "./universalDraw_old";
 
 export function drawMontacargars(entity:DynamicObject){
     const sprite:string = entity.position.superZ?
@@ -11,5 +11,5 @@ export function drawMontacargars(entity:DynamicObject){
         reEscale:true
     }
     entity.size = {length:1,width:2,height:1}
-    universalDraw(entity,options)
+    universalDraw_old(entity,options)
 }

@@ -1,6 +1,6 @@
 import { areaOfObject, getAreaOfObject } from "../../../tools/isometricTools";
 import { isoPosition, DynamicObject } from "../../interfaces";
-import { universalDraw_new,universalDrawOptions } from "./universalDraw_new";
+import { universalDraw,universalDrawOptions } from "./universalDraw";
 
 export function drawMaterial(entity:DynamicObject){
     let options:universalDrawOptions ={
@@ -11,7 +11,7 @@ export function drawMaterial(entity:DynamicObject){
     }
     if(entity.size.length === 1 && entity.size.width ===1){
         options.sprite ="cube"
-        universalDraw_new(entity,options)
+        universalDraw(entity,options)
         return true
     }
     const entityArea:areaOfObject=getAreaOfObject(entity)
@@ -22,23 +22,23 @@ export function drawMaterial(entity:DynamicObject){
         options.position.y =entity.position.y +y
         if(x===entityArea.maxX && y===entityArea.maxY){
             options.sprite= "esquina"
-            universalDraw_new(entity,options)
+            universalDraw(entity,options)
             continue
         }
     
         if(x===entityArea.maxX ){
             options.sprite= "rampa"
-            universalDraw_new(entity,{...options})
+            universalDraw(entity,{...options})
             continue
         }
         if(y===entityArea.maxY ){
             options.sprite= "rampa"
-            universalDraw_new(entity,{...options,flip:true})
+            universalDraw(entity,{...options,flip:true})
             continue
         }
         options.sprite= "cube"
 
-        universalDraw_new(entity,options)
+        universalDraw(entity,options)
         continue
     }}
 }

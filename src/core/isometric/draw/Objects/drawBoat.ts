@@ -1,6 +1,6 @@
 import { areaOfObject, getAreaOfObject } from "../../../tools/isometricTools";
 import { DynamicObject } from "../../interfaces";
-import { universalDraw_new, universalDrawOptions } from "./universalDraw_new";
+import { universalDraw, universalDrawOptions } from "./universalDraw";
 
 export function drawBoat(entity: DynamicObject) {
     const options:universalDrawOptions={
@@ -39,7 +39,7 @@ export function drawBoat(entity: DynamicObject) {
                 if(x===entityArea.maxX) options.sprite = "proa"
                 break;
         }
-        universalDraw_new(entity,options)
+        universalDraw(entity,options)
 
     }}}
 }

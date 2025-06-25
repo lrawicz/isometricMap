@@ -1,5 +1,5 @@
 import { DynamicObject } from "../../interfaces";
-import { universalDraw_new, universalDrawOptions } from "./universalDraw_new";
+import { universalDraw, universalDrawOptions } from "./universalDraw";
 
 
 export function drawTile(
@@ -14,5 +14,5 @@ export function drawTile(
   }
   options.position.x+=0.5
   options.position.y+=0.5
-  universalDraw_new(entity,options)
+  universalDraw(entity,options)
 }

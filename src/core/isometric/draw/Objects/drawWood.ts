@@ -1,7 +1,7 @@
 import { areaOfObject, getAreaOfObject } from "../../../tools/isometricTools";
 import {  DynamicObject } from "../../interfaces";
-import { universalDraw, universalDrawOptions } from "./universalDraw";
-import { universalDraw_new } from "./universalDraw_new";
+import { universalDraw_old, universalDrawOptions } from "./universalDraw_old";
+import { universalDraw } from "./universalDraw";
 
 
 export function drawWood(entity:DynamicObject){
@@ -21,7 +21,7 @@ export function drawWood(entity:DynamicObject){
             y:entity.position.y +y,
             z:entity.position.z + z
         }
-        universalDraw_new(entity,options)
+        universalDraw(entity,options)
 
     }}}
     }

@@ -1,10 +1,10 @@
 import { DynamicObject } from "../../interfaces";
-import { universalDraw_new, universalDrawOptions } from "./universalDraw_new";
+import { universalDraw, universalDrawOptions } from "./universalDraw";
 
 export function drawCar(entity: DynamicObject) {
     const options:universalDrawOptions = {
         position: entity.position,
         sprite: entity.spriteSelected||"middle",
     }
-    universalDraw_new(entity,options)
+    universalDraw(entity,options)
 }

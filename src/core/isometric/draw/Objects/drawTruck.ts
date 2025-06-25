@@ -1,7 +1,7 @@
 import { truckSpriteSheetJSON } from "../../../../spritesheetJson/truck";
 import { areaOfObject, getAreaOfObject } from "../../../tools/isometricTools";
 import { isoPosition, DynamicObject } from "../../interfaces";
-import { universalDraw_new, universalDrawOptions } from "./universalDraw_new";
+import { universalDraw, universalDrawOptions } from "./universalDraw";
 //import { universalDraw as universalDraw2, universalDrawOptions } from "./universalDraw";
 export function drawTruck(entity: DynamicObject) {
     const options:universalDrawOptions={
@@ -40,7 +40,7 @@ export function drawTruck(entity: DynamicObject) {
                 if(x===entityArea.maxX) options.sprite = "head"
                 break;
         }
-        universalDraw_new(entity,options)
+        universalDraw(entity,options)
 
     }}}
 

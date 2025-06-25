@@ -1,25 +1,23 @@
-import { isometricCtx } from "../../../canvas";
+import { isometricCtx, mapBufferCtx } from "../../../canvas";
 import { isometricToScreen, TILE_HEIGHT_HALF, TILE_WIDTH_HALF } from "../../../tools/isometricTools"; // Importar constantes de tile
 import { getScaleToFit } from "../../../tools/math";
 import { isoPosition, DynamicObject, Orientation, Frame } from "../../interfaces";
 import { scale } from "../../camera"; // Importar scale de la cámara
 import { ObjAdministrator } from "../../singletons/objectAdministrator";
+import { drawSquere } from "./drawSquere";
 
 export interface universalDrawOptions {
         sprite:string,
         position:isoPosition
         reEscale?:boolean,
-        flip?:boolean
+        flip?:boolean,
+        buffer?:boolean
 }
 export function universalDraw(
     entity:DynamicObject,
-    options:{
-        sprite:string,
-        position:isoPosition
-        reEscale?:boolean,
-        flip?:boolean
-    }
+    options:universalDrawOptions
 ){
+    const CtxToDraw:CanvasRenderingContext2D = options.buffer?mapBufferCtx:isometricCtx
     const defaultOptions:universalDrawOptions = {
         sprite:"base",
         position:{x:0,y:0,z:0},
@@ -36,7 +34,6 @@ export function universalDraw(
         return;
     }
     const spritesheet = spriteSheetJSON.img;
-
     const orientation:Orientation = entity.orientation;
     if (!spriteSheetJSON.sprites[optionsToUse.sprite]) {
         console.warn(`El sprite no existe para el objeto ${entity.type}
@@ -50,7 +47,6 @@ export function universalDraw(
 
     let sourceFrameConfig:Frame | undefined;
     let needsFlip = false;
-    
     switch (orientation) {
         case "NW":
             sourceFrameConfig = spriteSet.NW?.[0];
@@ -67,7 +63,6 @@ export function universalDraw(
             needsFlip = true;
             break;
         }
-
     if (!sourceFrameConfig) {
         console.warn(`No se encontró configuración de frame 
                 entityId:${entity.id}
@@ -76,7 +71,6 @@ export function universalDraw(
                 sprite ${entity.spriteSelected}`);
         return;
     }
-
     const sX = sourceFrameConfig.startX
     const sY = sourceFrameConfig.startY
     const sW_original = sourceFrameConfig.width
@@ -101,7 +95,6 @@ export function universalDraw(
             spriteAnchorOffsetY_original = data.anchorOffset.y
         }
     }
-    
     // 1. Calcular el punto de anclaje del objeto en pantalla.
     //    Este punto es la superficie superior de la loseta donde se apoya el coche.
     //    entity.position ya debería tener el Z correcto para la capa de objetos.
@@ -113,20 +106,21 @@ export function universalDraw(
     // Esta es la superficie sobre la cual el coche se apoyará.
     const objectAnchorScreenY = tileTopY;
     // 2. Calcular las dimensiones que el sprite debe ocupar en pantalla (el diamante de la loseta)
-    //    Estas son las dimensiones del "rectángulo" en pantalla que el sprite debe cubrir.
+    //    Estas son las dimensiones del "rectángulo" en pantalla que el sprite debe cubrir (basado en el tamaño de la loseta).
     const targetSpriteDisplayWidth = 2 * TILE_WIDTH_HALF * scale;
     const targetSpriteDisplayHeight = 2 * TILE_HEIGHT_HALF * scale;
 
     // 3. Calcular el factor de escala para ajustar el sprite original a las dimensiones objetivo
     let actualScaleFactor;
-    if (sW_original === 0 || sH_original === 0) {
+    // Evitar división por cero si el sprite original tiene dimensiones cero
+    if (sW_original <= 0 || sH_original <= 0) {
         actualScaleFactor = 0;
-    } else if (targetSpriteDisplayWidth === 0 || targetSpriteDisplayHeight === 0) {
+    } else if (targetSpriteDisplayWidth <= 0 || targetSpriteDisplayHeight <= 0) {
         actualScaleFactor = 0;
     } else {
         actualScaleFactor = getScaleToFit(sW_original, sH_original, targetSpriteDisplayWidth, targetSpriteDisplayHeight);
     }
-
+    
     let dW_sprite = sW_original * actualScaleFactor * Math.sqrt(3);
     let dH_sprite = sH_original * actualScaleFactor * Math.sqrt(3);
     const escaleMultiplier = Math.max(entity.size.length,entity.size.width)
@@ -134,43 +128,47 @@ export function universalDraw(
          dW_sprite = dW_sprite *escaleMultiplier
          dH_sprite = dH_sprite *escaleMultiplier
     }
-    // 4. Calcular el offset del ancla del sprite escalado
-    let scaledSpriteAnchorOffsetX = spriteAnchorOffsetX_original * actualScaleFactor;
-    let scaledSpriteAnchorOffsetY = spriteAnchorOffsetY_original * actualScaleFactor;
+    // 4. Calcular el offset del ancla del sprite escalado.
+    //    Para centrar el dibujo, el punto de anclaje del sprite debe ser su propio centro.
+    //    Ignoramos los anchorOffset del JSON si queremos centrar el dibujo.
+    let scaledSpriteAnchorOffsetX = 0//dW_sprite / 2;
+    let scaledSpriteAnchorOffsetY = dH_sprite / 4;
+
     if(options.reEscale){
-        scaledSpriteAnchorOffsetX = scaledSpriteAnchorOffsetX *escaleMultiplier
-        scaledSpriteAnchorOffsetX = scaledSpriteAnchorOffsetX *escaleMultiplier
+        scaledSpriteAnchorOffsetX = scaledSpriteAnchorOffsetX * escaleMultiplier;
+        scaledSpriteAnchorOffsetY = scaledSpriteAnchorOffsetY * escaleMultiplier;
     }
     // 5. Dibujar
-    isometricCtx.save();
-
+    CtxToDraw.save();
     if (needsFlip || optionsToUse.flip) {
         // Mover el origen del canvas al punto de anclaje del objeto
-        isometricCtx.translate(objectAnchorScreenX, objectAnchorScreenY);
+        CtxToDraw.translate(objectAnchorScreenX, objectAnchorScreenY);
         // Escalar para espejar horizontalmente
-        isometricCtx.scale(-1, 1);
+        CtxToDraw.scale(-1, 1);
         // Dibujar la imagen. La posición de dibujado es relativa al nuevo origen (objectAnchorScreenX, objectAnchorScreenY).
         // Necesitamos dibujar de forma que el ancla del sprite (escalada y espejada) coincida con este origen.
 
-        isometricCtx.drawImage(
+        CtxToDraw.drawImage(
             spritesheet,
             sX, sY, sW_original, sH_original,
-            -scaledSpriteAnchorOffsetX , // X es negativo porque el ancla está ahora a la "derecha" del origen espejado
-            -scaledSpriteAnchorOffsetY , // Y es negativo porque el ancla está "arriba" del origen
-            -dW_sprite, dH_sprite
+            -scaledSpriteAnchorOffsetX, // X es negativo porque el ancla está ahora a la "derecha" del origen espejado
+            -scaledSpriteAnchorOffsetY, // Y es negativo porque el ancla está "arriba" del origen
+            -dW_sprite, dH_sprite // dW_sprite negativo para el flip
         );
+
     } else {
+
         // Calcular la posición de dibujado (esquina superior izquierda del sprite en el canvas)
         const drawX = objectAnchorScreenX - scaledSpriteAnchorOffsetX;
         const drawY = objectAnchorScreenY - scaledSpriteAnchorOffsetY;
-        isometricCtx.drawImage(
+        CtxToDraw.drawImage(
             spritesheet,
-            sX, sY, sW_original, sH_original,
+            sX, sY, 
+            sW_original, sH_original,
             drawX, drawY,
             dW_sprite,
             dH_sprite,
         );
     }
-
-    isometricCtx.restore();
+    CtxToDraw.restore();
 }
