@@ -125,14 +125,15 @@ export function universalDraw(
     let dH_sprite = sH_original * actualScaleFactor * Math.sqrt(3);
     const escaleMultiplier = Math.max(entity.size.length,entity.size.width)
     if(options.reEscale){
+         //
          dW_sprite = dW_sprite *escaleMultiplier
          dH_sprite = dH_sprite *escaleMultiplier
     }
     // 4. Calcular el offset del ancla del sprite escalado.
     //    Para centrar el dibujo, el punto de anclaje del sprite debe ser su propio centro.
     //    Ignoramos los anchorOffset del JSON si queremos centrar el dibujo.
-    let scaledSpriteAnchorOffsetX = 0//dW_sprite / 2;
-    let scaledSpriteAnchorOffsetY = dH_sprite / 4;
+    let scaledSpriteAnchorOffsetX = dW_sprite / 2;
+    let scaledSpriteAnchorOffsetY = dH_sprite /2;
 
     if(options.reEscale){
         scaledSpriteAnchorOffsetX = scaledSpriteAnchorOffsetX * escaleMultiplier;
@@ -151,7 +152,7 @@ export function universalDraw(
         CtxToDraw.drawImage(
             spritesheet,
             sX, sY, sW_original, sH_original,
-            -scaledSpriteAnchorOffsetX, // X es negativo porque el ancla está ahora a la "derecha" del origen espejado
+            -scaledSpriteAnchorOffsetX+dW_sprite, // X es negativo porque el ancla está ahora a la "derecha" del origen espejado
             -scaledSpriteAnchorOffsetY, // Y es negativo porque el ancla está "arriba" del origen
             -dW_sprite, dH_sprite // dW_sprite negativo para el flip
         );
@@ -161,6 +162,8 @@ export function universalDraw(
         // Calcular la posición de dibujado (esquina superior izquierda del sprite en el canvas)
         const drawX = objectAnchorScreenX - scaledSpriteAnchorOffsetX;
         const drawY = objectAnchorScreenY - scaledSpriteAnchorOffsetY;
+        
+
         CtxToDraw.drawImage(
             spritesheet,
             sX, sY, 
@@ -169,6 +172,7 @@ export function universalDraw(
             dW_sprite,
             dH_sprite,
         );
-    }
+
+        }
     CtxToDraw.restore();
 }

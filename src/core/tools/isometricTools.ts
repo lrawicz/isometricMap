@@ -101,7 +101,7 @@ function screenToIsometricAtZ(screenPos: ScreenPosition, z: number): IsometricPo
     (yForPlaneZ0 / TILE_HEIGHT_HALF - adjustedScreenX / TILE_WIDTH_HALF) / 2;
 
   // Redondear a las coordenadas de la grilla más cercanas
-  const roundedIsoX = Math.round(isoX-1);
+  const roundedIsoX = Math.round(isoX);
   const roundedIsoY = Math.round(isoY);
 
   return{ x: roundedIsoX, y: roundedIsoY, z: z };
