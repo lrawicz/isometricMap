@@ -7,18 +7,28 @@ export function drawBoat(entity: DynamicObject) {
         position:{x:0,y:0,z:entity.position.z},
         sprite:"base",
         flip:false,
-        reEscale:false,
+        reEscale:entity.size.width,
+        testing:true
     }
-
-    const entityArea:areaOfObject=getAreaOfObject(entity)
+    const entityArea:areaOfObject=getAreaOfObject({...entity,
+        size:{ length:Math.floor(entity.size.length/entity.size.width), width:1 }
+    })
 
     for (let z = entityArea.minZ; z <=entityArea.maxZ; z++) {
     for (let y = entityArea.minY; y <=entityArea.maxY; y++ ){
     for (let x = entityArea.minX; x <=entityArea.maxX; x++ ){
-        options.position = {
-            x:entity.position.x +x,
-            y:entity.position.y +y,
-            z:entity.position.z + z
+        if(["SW","NE"].includes(entity.orientation)){
+            options.position = {
+                x:entity.position.x +x,
+                y:entity.position.y +y*(options.reEscale||1),
+                z:entity.position.z + z
+            }
+        }else{
+            options.position = {
+                x:entity.position.x +x*(options.reEscale||1),
+                y:entity.position.y +y,
+                z:entity.position.z + z
+            }
         }
         options.sprite= entity.hasContainer? "body_6":"body_0"
         switch(entity.orientation){
@@ -40,6 +50,5 @@ export function drawBoat(entity: DynamicObject) {
                 break;
         }
         universalDraw(entity,options)
-
     }}}
 }

@@ -10,7 +10,6 @@ export function drawBarrera(barrera:DynamicObject){
             position:{...barrera.position},
             sprite:"base_00",
             flip:false,
-            reEscale:false
         }
         const barreraArea:areaOfObject=getAreaOfObject(barrera)
         const barreraAreaInMap:areaOfObject=getAreaOfObject_inMap(barrera)

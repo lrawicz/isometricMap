@@ -7,7 +7,6 @@ export function drawMaterial(entity:DynamicObject){
         position:{...entity.position},
         sprite:entity.spriteSelected||"non-selected",
         flip:false,
-        reEscale:false
     }
     if(entity.size.length === 1 && entity.size.width ===1){
         options.sprite ="cube"

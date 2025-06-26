@@ -2,7 +2,7 @@ import { maxZLevel } from "../../data/Zlevel";
 import { isometricCanvas } from "../canvas";
 import { camera, scale } from "../isometric/camera";
 import { mapAdministrator } from "../isometric/singletons/mapAdministrator";
-import { isoPosition, DynamicObject } from "../isometric/interfaces";
+import { isoPosition, DynamicObject, Orientation } from "../isometric/interfaces";
 
 
 // Variables globales (ajusta según sea necesario)

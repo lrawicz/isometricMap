@@ -9,7 +9,6 @@ export function drawTile(
         position:{...entity.position},
         sprite:entity.spriteSelected||"none",
         flip:false,
-        reEscale:false,
         buffer:true
   }
   options.position.x+=0.5

@@ -7,7 +7,6 @@ export function drawTruck(entity: DynamicObject) {
         position:{x:0,y:0,z:entity.position.z},
         sprite:"base",
         flip:false,
-        reEscale:false,
     }
 
 

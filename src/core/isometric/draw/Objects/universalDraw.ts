@@ -2,16 +2,17 @@ import { isometricCtx, mapBufferCtx } from "../../../canvas";
 import { isometricToScreen, TILE_HEIGHT_HALF, TILE_WIDTH_HALF } from "../../../tools/isometricTools"; // Importar constantes de tile
 import { getScaleToFit } from "../../../tools/math";
 import { isoPosition, DynamicObject, Orientation, Frame } from "../../interfaces";
-import { scale } from "../../camera"; // Importar scale de la cámara
+import { scale as cameraScale } from "../../camera"; // Importar scale de la cámara
 import { ObjAdministrator } from "../../singletons/objectAdministrator";
 import { drawSquere } from "./drawSquere";
 
 export interface universalDrawOptions {
         sprite:string,
         position:isoPosition
-        reEscale?:boolean,
+        reEscale?:number,
         flip?:boolean,
         buffer?:boolean
+        testing?:boolean
 }
 export function universalDraw(
     entity:DynamicObject,
@@ -21,7 +22,7 @@ export function universalDraw(
     const defaultOptions:universalDrawOptions = {
         sprite:"base",
         position:{x:0,y:0,z:0},
-        reEscale:false,
+        reEscale:1,
         flip:false
     }
     const optionsToUse = {...defaultOptions,...options}
@@ -102,37 +103,32 @@ export function universalDraw(
 
     // 2. Calcular las dimensiones que el sprite debe ocupar en pantalla (el diamante de la loseta)
     //    Estas son las dimensiones del "rectángulo" en pantalla que el sprite debe cubrir (basado en el tamaño de la loseta).
-    const targetSpriteDisplayWidth = 2 * TILE_WIDTH_HALF * scale;
-    const targetSpriteDisplayHeight = 2 * TILE_HEIGHT_HALF * scale;
+    const targetSpriteDisplayWidth = 2 * TILE_WIDTH_HALF * cameraScale;
+    const targetSpriteDisplayHeight = 2 * TILE_HEIGHT_HALF * cameraScale;
 
     // 3. Calcular el factor de escala para ajustar el sprite original a las dimensiones objetivo
-    let actualScaleFactor;
+    let escaleToFitCube;
     // Evitar división por cero si el sprite original tiene dimensiones cero
     if (sW_original <= 0 || sH_original <= 0) {
-        actualScaleFactor = 0;
+        escaleToFitCube = 0;
     } else if (targetSpriteDisplayWidth <= 0 || targetSpriteDisplayHeight <= 0) {
-        actualScaleFactor = 0;
+        escaleToFitCube = 0;
     } else {
-        actualScaleFactor = getScaleToFit(sW_original, sH_original, targetSpriteDisplayWidth, targetSpriteDisplayHeight);
+        escaleToFitCube = getScaleToFit(sW_original, sH_original, targetSpriteDisplayWidth, targetSpriteDisplayHeight);
     }
     
-    let dW_sprite = sW_original * actualScaleFactor * Math.sqrt(3);
-    let dH_sprite = sH_original * actualScaleFactor * Math.sqrt(3);
-    const escaleMultiplier = options.reEscale ?Math.max(entity.size.length,entity.size.width):1
-    dW_sprite = dW_sprite *escaleMultiplier
-    dH_sprite = dH_sprite *escaleMultiplier
+    let dW_sprite = sW_original * escaleToFitCube * Math.sqrt(3);
+    let dH_sprite = sH_original * escaleToFitCube * Math.sqrt(3);
+    dW_sprite = dW_sprite *(options.reEscale||1)
+    dH_sprite = dH_sprite *(options.reEscale||1)
 
     // 4. Calcular el offset del ancla del sprite escalado.
     //    Para centrar el dibujo, el punto de anclaje del sprite debe ser su propio centro.
     //    Ignoramos los anchorOffset del JSON si queremos centrar el dibujo.
 
-    let scaledSpriteAnchorOffsetX = dW_sprite / 2 + (sourceFrameConfig.anchorOffset?.x || 0)*actualScaleFactor;
-    let scaledSpriteAnchorOffsetY = dH_sprite /2 + (sourceFrameConfig.anchorOffset?.y || 0)*actualScaleFactor;;
+    let scaledSpriteAnchorOffsetX = dW_sprite / ((options.reEscale||1)* 2) + (sourceFrameConfig.anchorOffset?.x || 0)*escaleToFitCube;
+    let scaledSpriteAnchorOffsetY = dH_sprite /( 2) + (sourceFrameConfig.anchorOffset?.y || 0)*escaleToFitCube;
 
-    if(options.reEscale){
-        //scaledSpriteAnchorOffsetX = scaledSpriteAnchorOffsetX * escaleMultiplier;
-        //scaledSpriteAnchorOffsetY = scaledSpriteAnchorOffsetY * escaleMultiplier;
-    }
     // 5. Dibujar
     CtxToDraw.save();
     if (needsFlip || optionsToUse.flip) {
@@ -142,15 +138,14 @@ export function universalDraw(
         CtxToDraw.scale(-1, 1);
         // Dibujar la imagen. La posición de dibujado es relativa al nuevo origen (objectAnchorScreenX, objectAnchorScreenY).
         // Necesitamos dibujar de forma que el ancla del sprite (escalada y espejada) coincida con este origen.
-
+        let testing = options.testing?dW_sprite:dW_sprite
         CtxToDraw.drawImage(
             spritesheet,
             sX, sY, sW_original, sH_original,
-            -scaledSpriteAnchorOffsetX+dW_sprite, // X es negativo porque el ancla está ahora a la "derecha" del origen espejado
+            (-scaledSpriteAnchorOffsetX+dW_sprite), // X es negativo porque el ancla está ahora a la "derecha" del origen espejado
             -scaledSpriteAnchorOffsetY, // Y es negativo porque el ancla está "arriba" del origen
             -dW_sprite, dH_sprite // dW_sprite negativo para el flip
         );
-
     } else {
 
         // Calcular la posición de dibujado (esquina superior izquierda del sprite en el canvas)
@@ -165,6 +160,6 @@ export function universalDraw(
             dH_sprite,
         );
 
-        }
+    }
     CtxToDraw.restore();
 }

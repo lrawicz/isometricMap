@@ -6,7 +6,6 @@ export function drawSelection(entity: DynamicObject) {
         position: { x: 0, y: 0, z: entity.position.z},
         sprite: "base",
         flip: false,
-        reEscale: false,
     }
     const entityArea:areaOfObject=getAreaOfObject(entity)
     const z=0

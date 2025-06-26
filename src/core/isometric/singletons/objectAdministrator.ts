@@ -94,7 +94,7 @@ class objectAdministrator{
       }
     async fetch():Promise<null>{
         try{
-            await this.fetchClima()
+            //await this.fetchClima() // REMOVER COMENTARIO
             let result:any =  await axios.get(`${globalConfig.apiUrl}/map/${mapAdministrator.indexMap}`) 
             this.totalObj = Object.values(result.data.dynamicObjects).map((item:any)=>{
                   return {

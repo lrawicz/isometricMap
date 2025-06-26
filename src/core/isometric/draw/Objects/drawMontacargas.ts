@@ -8,7 +8,7 @@ export function drawMontacargars(entity:DynamicObject){
     const options:universalDrawOptions ={
         position:entity.position,
         sprite,
-        reEscale:true
+        reEscale:2
     }
 
     universalDraw(entity,options)

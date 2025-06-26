@@ -8,7 +8,6 @@ export function drawWood(entity:DynamicObject){
         position:{...entity.position},
         sprite:"cube",
         flip:false,
-        reEscale:false
     }
     const entityArea:areaOfObject=getAreaOfObject(entity)
     
