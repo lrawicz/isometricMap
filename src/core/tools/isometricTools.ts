@@ -67,10 +67,6 @@ export function isometricToScreen(isoPos: isoPosition):[number, number] {
 export function screenToIsometric(screenPos: ScreenPosition, maxZ: number): IsometricPosition[] {
   const possiblePositions: IsometricPosition[] = [];
 
-  // Ajustar coordenadas de pantalla por cámara y zoom (operaciones inversas)
-  const adjustedScreenX: number = (screenPos.x + camera.x) / scale;
-  const adjustedScreenY: number = (screenPos.y + camera.y) / scale;
-
   for (let z = 0; z <= maxZ; z++) {
     possiblePositions.push(screenToIsometricAtZ(screenPos, z));
   }

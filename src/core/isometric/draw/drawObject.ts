@@ -10,12 +10,15 @@ import { drawMontacargars } from "./Objects/drawMontacargas";
 import { drawSelection } from "./Objects/drawSelection";
 import { drawTruck } from "./Objects/drawTruck";
 import { drawWood } from "./Objects/drawWood";
+import { globalConfig } from "../../../globalConfig"
+import { drawTileOld } from "./Objects/drawTileOld";
 import { drawTile } from "./Objects/drawTile";
 
 export function drawObject(entity:DynamicObject){
     switch(entity.type){
         case "floor":
             drawTile(entity)
+            //drawTileOld(entity)
             break;
         case "boat":
             drawBoat(entity)
@@ -44,7 +47,7 @@ export function drawObject(entity:DynamicObject){
         case "casita":
             drawCasita(entity)
             break;
-        case "grua": // TODO
+        case "grua":
             drawGrua(entity)
             break;
         case "selection":

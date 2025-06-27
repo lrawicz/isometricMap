@@ -127,8 +127,11 @@ export function universalDraw(
                                         (sourceFrameConfig.anchorOffset?.x || 0)*scale.toFitCube;
     let scaledSpriteAnchorOffsetY = dH_sprite / 2 +
                                         (sourceFrameConfig.anchorOffset?.y || 0)*scale.toFitCube
-                                        +(dH_sprite *(2-Math.sqrt(3)))
-
+    if(scale.object===1){
+        scaledSpriteAnchorOffsetY+=(dH_sprite *0.1) // Esto es un fix para la seleccion de casillas u objetos
+    }else{
+        scaledSpriteAnchorOffsetY +=(dH_sprite *0.15)
+    }
     // 5. Dibujar
     CtxToDraw.save();
     if (needsFlip || optionsToUse.flip) {

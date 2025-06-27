@@ -1,8 +1,7 @@
 import { SpriteJSONData } from "../core/isometric/interfaces";
 
 export const casitaSpriteSheetJSON:SpriteJSONData = {
-    spriteSheetSrc:"./objects/spritesheet/casita_fix.png",
-    //img:undefined, definido a futuro
+    spriteSheetSrc:"./objects/spritesheet/casita_fix2.png",
     sprites:{
         base_00:{
             SE:[{
