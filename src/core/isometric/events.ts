@@ -232,7 +232,6 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
     // --- Eventos de Teclado (sin cambios) ---
     window.addEventListener("keydown", (e) => {
       // change MAP
-      if (e.key === "m" || e.key === "M")  mapAdministrator.changeMap()
 
         if (e.key === "g" || e.key === "G") {
           //rotationState = (rotationState + 1) % 4; // Cicla entre 0-1-2-3

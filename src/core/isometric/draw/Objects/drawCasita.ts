@@ -6,6 +6,7 @@ export function drawCasita(entity:DynamicObject){
             position:entity.position,
             sprite:"base_00",
             flip:false,
+            reEscale:Math.max(entity.size.length,entity.size.width)
         }
         universalDraw(entity,options)
 }

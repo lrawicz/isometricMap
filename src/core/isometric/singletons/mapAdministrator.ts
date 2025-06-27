@@ -11,7 +11,7 @@ export type map2D = (null | string)[][]
 export type map3D = (null | string)[][][]
 
 class MapAdministrator {
-    initalMap:string = "carbon"
+    initalMap:string = "casita"
     cameraPositionPerMap: Record<string,{position:{x:number,y:number},scale:number}> = {
         casita:{position:{x:-765.8,y:-80.5},scale:0.34},
         boats01:{position:{x:-1317.64,y:-45.20},scale:0.04},
@@ -53,20 +53,6 @@ class MapAdministrator {
     getActiveMap_withoutObjects() {
         return JSON.parse(JSON.stringify(this.allMaps[this.indexMap]))
     }
-    changeMap() {
-        const all2DMapsKeys = Object.keys(all2DMaps)
-        for (let index = 0; index < all2DMapsKeys.length; index++) {
-            const element = all2DMapsKeys[index];
-            if (element === this.indexMap) {
-                this.indexMap = all2DMapsKeys[(index + 1) % all2DMapsKeys.length]
-                break;
-            }
-        }
-        this.activeMap = this.allMaps[this.indexMap]
-        setCameraDirty();
-        userSelection.selectionType =null
-        return this.activeMap
-    }
 
     generateMapWithZ(map: map2D): map3D {
         let tmp: map3D = [];
@@ -90,9 +76,6 @@ class MapAdministrator {
             }
         }
         return tmp;
-    }
-    setActiveMap(map: map3D) {
-        this.allMaps[this.indexMap] = JSON.parse(JSON.stringify(map))
     }
 
     public updateWaterLevels(): void {
@@ -144,7 +127,8 @@ class MapAdministrator {
         }}}
     }
     setMap(mapId: string) {
-        userSelection.setObject(null)
+        userSelection.selectionType=null
+
         if (this.allMaps[mapId]) {
             this.indexMap = mapId;
             this.activeMap = this.allMaps[this.indexMap];
