@@ -1,17 +1,7 @@
-import { setupWaterControls } from './waterControl/waterControler';
-import waterControlsHTML from './waterControl/waterControler.html?raw'
-import metaMapaHTML from './metaMapa/metaMapa.html?raw'
+import { WC_loader as waterController_Loader } from './waterControl/waterControler';
+import  { metaMapa_loader } from './metaMapa/metaMapa';
 
 export function setupUI() {
-    const waterControlsContainer = document.getElementById('water-controls-UI');
-    if (waterControlsContainer) {
-        waterControlsContainer.innerHTML = waterControlsHTML;
-        setupWaterControls()
-    }
-
-    // const metaMapaContainer = document.getElementById('metaMapa-UI');
-    // if (metaMapaContainer) {
-    //     metaMapaContainer.innerHTML = metaMapaHTML;
-    //     setupWaterControls()
-    // }
+    waterController_Loader()
+    metaMapa_loader()
 }

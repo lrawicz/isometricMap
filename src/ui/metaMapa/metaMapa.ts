@@ -1,6 +1,6 @@
 import { mapAdministrator } from "../../core/isometric/singletons/mapAdministrator";
 import "./metaMapa.css";
-
+import metaMapaHTML from './metaMapa.html?raw'
 interface MapRegion {
   id: string;
   mapId: string;
@@ -36,19 +36,13 @@ class metaMapa {
     {
       id: 'region-boats01',
       mapId: 'boats01',
-      points: `${625},${470} 
-                ${935},${625}
+      points: `${625+400},${470-210} 
+                ${935+400},${640-210}
                 ${690},${770} 
                 ${400},${610} 
                `,
       title: 'Botes 1'
     },
-    // {
-    //   id: 'region-boats02',
-    //   mapId: 'boats02',
-    //   points: '785,550 545,680 690,760 920,623',
-    //   title: 'Botes 2'
-    // },
     {
       id: 'region-wood',
       mapId: 'wood',
@@ -81,11 +75,11 @@ class metaMapa {
 
   constructor() {
     this.verifyOrCreateElements(); // No entiendo la necesidad de esta funcion
-    this.mapContainer = document.getElementById('metaMapa-container');
-    this.mapWrapper = document.getElementById('metaMapa-wrapper');
-    this.mapImage = document.getElementById('metaMapa-image') as HTMLImageElement;
-    this.svgOverlay = document.getElementById('metaMapa-svg') as unknown as SVGSVGElement;
-    this.mapOver = document.getElementById('metaMapa-over');
+    this.mapContainer = document.getElementById('metaMapa-map-container');
+    this.mapWrapper = document.getElementById('metaMapa-map-wrapper');
+    this.mapImage = document.getElementById('metaMapa-map-image') as HTMLImageElement;
+    this.svgOverlay = document.getElementById('metaMapa-map-svg') as unknown as SVGSVGElement;
+    this.mapOver = document.getElementById('metaMapa-map-over');
 
     this.mapOverlay = document.createElement('div');
     this.mapOverlay.className = 'map-overlay';
@@ -99,18 +93,17 @@ class metaMapa {
     this.initRegions();
     this.setupEventListeners();
     this.addStyles();
-
   }
 
   private verifyOrCreateElements(): void {
-    if (!document.getElementById('metaMapa-container')) {
+    if (!document.getElementById('metaMapa-map-container')) {
       const mapContainer = document.createElement('div');
-      mapContainer.id = 'metaMapa-container';
-      mapContainer.className = 'metaMapa-container';
+      mapContainer.id = 'metaMapa-map-container';
+      mapContainer.className = 'metaMapa-map-container';
 
       const mapWrapper = document.createElement('div');
-      mapWrapper.id = 'metaMapa-wrapper';
-      mapWrapper.className = 'metaMapa-wrapper';
+      mapWrapper.id = 'metaMapa-map-wrapper';
+      mapWrapper.className = 'metaMapa-map-wrapper';
       mapWrapper.style.position = 'relative';
       // Usa aspect-ratio para mantener proporción en base las dimensiones de la imagen
       mapWrapper.style.aspectRatio = '1366/768';
@@ -118,7 +111,7 @@ class metaMapa {
       mapWrapper.style.maxWidth = '100vw';
 
       const mapImage = document.createElement('img');
-      mapImage.id = 'metaMapa-image';
+      mapImage.id = 'metaMapa-map-image';
       mapImage.src = 'puerto.jpg';
       mapImage.alt = 'Mapa del Puerto';
       mapImage.style.width = '100%';
@@ -129,7 +122,7 @@ class metaMapa {
       mapImage.style.left = '0';
 
       const svgOverlay = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      svgOverlay.setAttribute('id', 'metaMapa-svg');
+      svgOverlay.setAttribute('id', 'metaMapa-map-svg');
       svgOverlay.setAttribute('viewBox', '0 0 1366 768'); // Ajustar al tamaño real de tu imagen
       svgOverlay.setAttribute('style', 'width:100%;height:100%;position:absolute;top:0;left:0;pointer-events:none;z-index:2;');
 
@@ -141,7 +134,7 @@ class metaMapa {
   }
 
   private initRegions(): void {
-    const svg = document.getElementById('metaMapa-svg') as unknown as SVGSVGElement;
+    const svg = document.getElementById('metaMapa-map-svg') as unknown as SVGSVGElement;
     if (!svg) return;
     svg.innerHTML = "";
 
@@ -211,17 +204,18 @@ class metaMapa {
     }
     this.collapseMap();
   }
+
   private addStyles(): void {
-    if (document.getElementById('metaMapa-svg-styles')) return;
+    if (document.getElementById('portmap-svg-styles')) return;
     const style = document.createElement('style');
-    style.id = 'metaMapa-svg-styles';
+    style.id = 'portmap-svg-styles';
     style.innerHTML = `
-      .metaMapa-container {
+      .metaMapa-map-container {
         position: absolute;
         top: 20px; right: 20px; z-index: 1001;
         width: 22vw; max-width: 400px; min-width: 180px;
       }
-      .metaMapa-wrapper {
+      .metaMapa-map-wrapper {
         aspect-ratio: 1366/768;
         width: 200px;
         max-width: 100vw;
@@ -234,7 +228,7 @@ class metaMapa {
         background: #fff;
         box-shadow: 0 4px 8px rgba(0,0,0,0.3);
       }
-      .metaMapa-wrapper.expanded {
+      .metaMapa-map-wrapper.expanded {
         width: 80vw; max-width: 1200px;
         position: fixed; top: 50%; left: 50%;
         transform: translate(-50%, -50%) scale(1);
@@ -242,12 +236,12 @@ class metaMapa {
         background-color: rgba(255,255,255,0.95);
         box-shadow: 0 10px 25px rgba(0,0,0,0.5);
       }
-      #metaMapa-image, #metaMapa-svg {
+      #metaMapa-map-image, #port-map-svg {
         width: 100%; height: 100%; position: absolute; top: 0; left: 0;
         display: block;
       }
-      #metaMapa-svg { pointer-events: none; }
-      .metaMapa-wrapper.expanded #metaMapa-svg { pointer-events: auto; }
+      #port-map-svg { pointer-events: none; }
+      .port-map-wrapper.expanded #port-map-svg { pointer-events: auto; }
       .map-overlay {
         position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
         background: rgba(0,0,0,0.5); z-index: 1000;
@@ -261,11 +255,16 @@ class metaMapa {
         cursor: pointer; font-weight: bold; z-index: 1003; text-align: center; line-height: 30px;
         pointer-events: auto; opacity: 0; transform: scale(0.5); transition:transform 0.3s,opacity 0.3s;
       }
-      .metaMapa-wrapper.expanded .close-button { display: flex; opacity: 1; transform: scale(1);}
+      .port-map-wrapper.expanded .close-button { display: flex; opacity: 1; transform: scale(1);}
     `;
     document.head.appendChild(style);
   }
-
 }
 
-export default metaMapa;
+export function metaMapa_loader(){
+  const metaMapaControlsContainer = document.getElementById('metaMapa-controls-UI');
+  if (metaMapaControlsContainer) {
+    metaMapaControlsContainer.innerHTML = metaMapaHTML;
+    const portMap = new metaMapa();
+  }
+}

@@ -6,6 +6,7 @@ import { DynamicObject } from "../interfaces"
 import { userSelection } from "./UserSelection"
 import { getVisibleIsometricRange } from "../../tools/isometricTools"
 import { camera, setCameraDirty, setScale } from "../camera"
+import { drawInfo } from "../../menu/menu"
 
 export type map2D = (null | string)[][]
 export type map3D = (null | string)[][][]
@@ -141,6 +142,7 @@ class MapAdministrator {
         setScale(this.cameraPositionPerMap[mapId].scale)
         setCameraDirty();
         ObjAdministrator.fetch()
+        drawInfo()
 
     }
 }

@@ -1,6 +1,12 @@
-export class ObjectVisualizer {
+import "./style/JSONVisualizer.css";
+import "./style/objectInfo.css";
+import "./style/wartherInfo.css";
+import "./style/cameraInfo.css";
+
+export class JSONVisualizer {
   private container: HTMLElement;
-  
+  public objectLastValue:any = {}
+
   /**
    * Constructor del visualizador de objetos
    * @param containerId - ID del elemento HTML donde se visualizará el objeto
@@ -19,6 +25,8 @@ export class ObjectVisualizer {
    * @param title - Título opcional para la visualización
    */
   public visualize(obj: any, title?: string): void {
+    if(JSON.stringify(this.objectLastValue) === JSON.stringify(obj))  return 
+    this.objectLastValue = JSON.parse(JSON.stringify(obj))
     this.container.innerHTML = '';
     
     if (title) {
@@ -137,7 +145,7 @@ export class ObjectVisualizer {
     valueEl.className = `object-visualizer-value object-visualizer-${type}`;
     
     if (type === 'string') {
-      valueEl.textContent = `"${value}"`;
+      valueEl.textContent = `${value}`;
     } else if (type === 'null') {
       valueEl.textContent = 'null';
     } else if (type === 'undefined') {
@@ -161,5 +169,6 @@ export class ObjectVisualizer {
     return typeof value;
   }
 }
-export const visualizerObjectInfo = new ObjectVisualizer('objectInfo');
-export const visualizerWeatherInfo = new ObjectVisualizer('weatherInfo');
+export const JSONVisualizer_SelectedInfo = new JSONVisualizer('objectInfo');
+export const JSONVisualizer_WeatherInfo = new JSONVisualizer('weatherInfo');
+export const JSONVisualizer_CameraInfo = new JSONVisualizer('cameraInfo');

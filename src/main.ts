@@ -1,16 +1,14 @@
-import { isometricCanvas, isometricCtx, menuCanvas, menuCtx, resizeAllCanvas, mapBufferCanvas, mapBufferCtx } from "./core/canvas";
-import { crearVisualizacionJSON, drawInfo } from "./core/menu/menu";
+import { isometricCanvas, isometricCtx, resizeAllCanvas, mapBufferCanvas, mapBufferCtx } from "./core/canvas";
+import { drawInfo } from "./core/menu/menu";
 import { getIsCameraDirty, clearCameraDirty } from "./core/isometric/camera";
 import { setupCameraControls } from "./core/isometric/events";
 import { mapAdministrator } from "./core/isometric/singletons/mapAdministrator";
 import { ObjAdministrator } from "./core/isometric/singletons/objectAdministrator";
 import { userSelection } from "./core/isometric/singletons/UserSelection";
 import { LoaderSystem } from "./core/loader";
-import { setupWaterControls } from "./ui/waterControl/waterControler";
-import PortMap from "./core/isometric/portMap";
 import { globalConfig } from "./globalConfig";
 
-import { visualizerObjectInfo, visualizerWeatherInfo } from "./core/tools/ojectVisualizer";
+import {  JSONVisualizer_CameraInfo, JSONVisualizer_WeatherInfo } from "./ui/JSONVisualizer/JSONVisualizer";
 import { setupUI } from "./ui/uiSetup";
 
 /**
@@ -57,15 +55,14 @@ async function start() {
     setTimeout(() => {
       LoaderSystem.hide();
       document.getElementById('content')!.style.display = 'block';
-      document.getElementById('menuCanvas')!.style.display = 'block';
-      // document.getElementById('water-controls')!.style.display = 'block'; remove waterDisplay
       document.getElementById('weatherInfo')!.style.display = 'block';
       document.getElementById('objectInfo')!.style.display = 'block';
-
-      visualizerWeatherInfo.visualize({}, "Información del Clima");
+      document.getElementById('cameraInfo')!.style.display = 'block';
+      JSONVisualizer_CameraInfo.visualize({},"camera Data")
+      JSONVisualizer_WeatherInfo.visualize({}, "Información del Clima");
     }, 800);
+    drawInfo()
 
-    const portMap = new PortMap();
   } catch (error) {
     console.error("Error de inicialización:", error);
     LoaderSystem.update(
@@ -83,8 +80,7 @@ function sleep(time: number) {
 async function loop() {
   const dpr = window.devicePixelRatio || 1;
   // Limpiar canvas de menú
-  menuCtx.clearRect(0, 0, menuCanvas.width / dpr, menuCanvas.height / dpr);
-  drawInfo();
+  //drawInfo();
 
   // 1. Si la cámara ha cambiado, redibujar el mapa de tiles en el buffer
   if (getIsCameraDirty()) {
@@ -94,6 +90,7 @@ async function loop() {
     mapBufferCtx.fillStyle = "#555555"; // Fondo
     mapBufferCtx.fillRect(0, 0, bufferLogicalWidth, bufferLogicalHeight);
     mapAdministrator.drawActiveMap();
+    drawInfo()
     clearCameraDirty(); // Marcar como "limpio"
   }
 

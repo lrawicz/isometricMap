@@ -1,7 +1,11 @@
 import "./waterControler.css";
+import waterControlsHTML from './waterControler.html?raw'
+
 import { getWaterLevel, setWaterLevel, minWaterLevel, maxWaterLevel } from "../../data/Zlevel";
 
-export function setupWaterControls() {
+function setupWaterControls() {
+    const showControls = false;
+
     const raiseButton = document.getElementById('raise-water') as HTMLButtonElement;
     const lowerButton = document.getElementById('lower-water') as HTMLButtonElement;
     const levelDisplay = document.getElementById('water-level-display');
@@ -27,4 +31,14 @@ export function setupWaterControls() {
     });
 
     updateControls();
+
+    if(showControls) document.getElementById('water-controls')!.style.display = 'block'; 
+}
+
+export function WC_loader(){
+    const waterControlsContainer = document.getElementById('water-controls-UI');
+    if (waterControlsContainer) {
+        waterControlsContainer.innerHTML = waterControlsHTML;
+        setupWaterControls()
+    }
 }

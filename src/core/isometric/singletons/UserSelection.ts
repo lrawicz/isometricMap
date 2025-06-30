@@ -1,5 +1,5 @@
 import { groundLevel, getWaterLevel } from "../../../data/Zlevel"
-import { visualizerObjectInfo } from "../../tools/ojectVisualizer"
+import { JSONVisualizer_SelectedInfo } from "../../../ui/JSONVisualizer/JSONVisualizer"
 import { DynamicObject, isoPosition } from "../interfaces"
 import { mapAdministrator } from "./mapAdministrator"
 import { ObjAdministrator } from "./objectAdministrator"
@@ -44,7 +44,7 @@ class UserSelection {
         if (this.selectionType === null){
             delete ObjAdministrator.totalObj['selection']
             this.selection = null
-            visualizerObjectInfo.visualize({},"Seleccione un objeto")
+            JSONVisualizer_SelectedInfo.visualize({},"Seleccione un objeto")
             return null
         }
         if(this.selectionType === "tile" && this.tile){
@@ -52,7 +52,7 @@ class UserSelection {
             this.selection.position = {...this.tile}
             ObjAdministrator.totalObj[this.selection.id] = this.selection
 
-            visualizerObjectInfo.visualize({
+            JSONVisualizer_SelectedInfo.visualize({
                 ...this.tile,
                 cubo:mapAdministrator.getActiveMap()[this.tile.z-1][this.tile.y-0.5][this.tile?.x-0.5]
             },
@@ -76,7 +76,7 @@ class UserSelection {
             this.selection.positionFromServer = movObj.positionFromServer
             this.selection.size = movObj.size
             // requiero acceder a totalObj para que se actualice la informacion. Si voy directo con movObject solo tengo info "vieja"
-            visualizerObjectInfo.visualize({...ObjAdministrator.totalObj[this.movObject.id].info},"Objeto seleccionado")
+            JSONVisualizer_SelectedInfo.visualize({...ObjAdministrator.totalObj[this.movObject.id].info},"Objeto seleccionado")
         }
         
         

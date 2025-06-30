@@ -3,9 +3,6 @@ import { setCameraDirty } from "./isometric/camera";
 export const isometricCanvas = document.getElementById("portCanvas") as HTMLCanvasElement;
 export const isometricCtx = isometricCanvas.getContext("2d")!;
 
-export const menuCanvas = document.getElementById("menuCanvas") as HTMLCanvasElement;
-export const menuCtx = menuCanvas.getContext("2d")!;
-
 // Canvas de buffer para el mapa de tiles estático
 export const mapBufferCanvas = document.createElement('canvas');
 export const mapBufferCtx = mapBufferCanvas.getContext('2d')!;
@@ -37,7 +34,6 @@ export function resizeAllCanvas(){
     resizeIsometricCanvas(isometricCanvas)
     // El buffer debe tener el mismo tamaño lógico que el canvas principal
     _configureCanvas(mapBufferCanvas, mapBufferCtx, window.innerWidth, window.innerHeight);
-    resizeIsometricCanvas(menuCanvas,0.1,0.1)
 
     // Forzar un redibujado del mapa la próxima vez que se renderice
     // (Importaremos setCameraDirty en el siguiente paso)

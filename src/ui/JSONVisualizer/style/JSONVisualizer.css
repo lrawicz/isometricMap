@@ -84,19 +84,3 @@
 .object-visualizer::-webkit-scrollbar-thumb:hover {
   background: #555;
 }
-
-#objectInfo{
-  display: none; 
-  bottom: 1vw; 
-  right: 0.5vw; 
-  width: 20vw; 
-  height: 8vw;
-}
-
-#weatherInfo{
-  display: none; 
-  bottom: 1vw; 
-  right: 22vw; 
-  width: 13vw; 
-  height: 8vw;
-}

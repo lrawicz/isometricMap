@@ -1,4 +1,3 @@
-@import url('./src/styles/objectVisualizer.css');
 @import url('./src/styles/logos.css');
 
 html,
@@ -9,12 +8,6 @@ body {
   overflow: hidden;
 }
 
-#portCanvas {
-  background-color: #aee;
-  image-rendering: pixelated;
-  top: 0;
-  left: 0;
-}
 
 #menuCanvas {
   position: absolute;
@@ -135,79 +128,7 @@ body {
 
 
 
-.port-map-container {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  z-index: 1001;
-  width: 22vw;
-  max-width: 400px;
-  min-width: 180px;
-}
 
-.port-map-wrapper {
-  aspect-ratio: 1366 / 768;
-  width: 200px;
-  max-width: 100vw;
-  position: relative;
-  border: 2px solid #334455;
-  border-radius: 6px;
-  overflow: hidden;
-  transition: width 0.5s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.5s;
-  cursor: pointer;
-  background: #fff;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-}
-
-.port-map-over {
-  aspect-ratio: 1366 / 768;
-  width: 200px;
-  max-width: 100vw;
-  position: absolute;
-  border: 2px solid #334455;
-  border-radius: 6px;
-  overflow: hidden;
-  transition: width 0.5s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.5s;
-  cursor: pointer;
-  background: rgba(0, 0, 0, 0);
-  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-  z-index: 1;
-}
-
-.port-map-wrapper.expanded {
-  width: 80vw;
-  max-width: 1200px;
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) scale(1);
-  z-index: 1001;
-  background-color: rgba(255,255,255,0.95);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-}
-
-.port-map-image,
-.port-map-svg {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0; left: 0;
-  display: block;
-  object-fit: cover;
-  pointer-events: none;
-}
-.port-map-wrapper.expanded .port-map-svg {
-  pointer-events: auto;
-}
-
-.port-map-svg polygon {
-  pointer-events: auto;
-  cursor: pointer;
-  transition: fill 0.3s;
-}
-.port-map-svg polygon:hover {
-  fill: rgba(255,165,0,0.5);
-}
 
 .close-button {
   position: absolute;
@@ -231,7 +152,7 @@ body {
   transform: scale(0.5);
   transition: transform 0.3s, opacity 0.3s;
 }
-.port-map-wrapper.expanded .close-button {
+.metaMapa-map-wrapper.expanded .close-button {
   display: flex;
   opacity: 1;
   transform: scale(1);

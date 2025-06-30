@@ -1,6 +1,7 @@
 import { camera, maxZoom, minZoom, scale, setScale, zoomSpeed, setCameraDirty } from "./camera";
 import { mapAdministrator } from "./singletons/mapAdministrator";
 import { getFirstZFromMap } from "../tools/firstZ";
+import { drawInfo } from "../menu/menu";
 
 // --- Estado para interacciones (mouse y táctil) ---
 let isPointerDown = false; // Verdadero si el mouse está presionado o hay un toque activo
@@ -56,6 +57,7 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
             const mouseX = e.clientX - rect.left;
             const mouseY = e.clientY - rect.top;
             getFirstZFromMap({ x: mouseX, y: mouseY });
+            
         }
         isPointerDown = false;
         activePointerType = null;
@@ -120,6 +122,7 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
             // 5. Actualizar scale
             setScale(newGlobalScale);
             setCameraDirty();
+            drawInfo()
         }
     },{ passive: false }); // passive: false es necesario para preventDefault
 
