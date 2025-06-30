@@ -24,14 +24,14 @@ export function drawTruck(entity: DynamicObject) {
         switch(entity.orientation){
             case "NW":
                 options.sprite =(x===entityArea.minX)?"head":
-                                (x-entityArea.minX>=(entity.hasContainer||0))?"bodyContainer":
-                                (x-entityArea.minX>=(entity.hasWood||0))? "bodyWood":
+                                (x-entityArea.minX<=(entity.hasContainer||0))?"bodyContainer":
+                                (x-entityArea.minX<=(entity.hasWood||0))? "bodyWood":
                                 "bodyEmpty"
                 break;
             case "NE":
                 options.sprite =(y===entityArea.minY)?"head":
-                                (y-entityArea.minY>=(entity.hasContainer||0))?"bodyContainer":
-                                (y-entityArea.minY>=(entity.hasWood||0))? "bodyWood":
+                                (y-entityArea.minY<=(entity.hasContainer||0))?"bodyContainer":
+                                (y-entityArea.minY<=(entity.hasWood||0))? "bodyWood":
                                 "bodyEmpty"
                 break;
             case "SW":
