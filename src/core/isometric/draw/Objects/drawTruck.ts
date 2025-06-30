@@ -9,9 +9,10 @@ export function drawTruck(entity: DynamicObject) {
         flip:false,
     }
 
-
-
     const entityArea:areaOfObject=getAreaOfObject(entity)
+    if(entity.id==="truck_01"){
+        console.log(entityArea)
+    }
     for (let z = entityArea.minZ; z <=entityArea.maxZ; z++) {
     for (let y = entityArea.minY; y <=entityArea.maxY; y++ ){
     for (let x = entityArea.minX; x <=entityArea.maxX; x++ ){
@@ -20,31 +21,31 @@ export function drawTruck(entity: DynamicObject) {
             y:entity.position.y +y,
             z:entity.position.z + z
         }
-        options.sprite = "bodyEmpty"
-        if(entity.hasContainer) options.sprite = "bodyContainer"
-        if(entity.hasWood) options.sprite = "bodyWood"
-        const abstractIndexOfX = x-entityArea.minX
-        const abstractIndexOfY = y-entityArea.minY
         switch(entity.orientation){
             case "NW":
-                if(x===entityArea.minX) {options.sprite = "head"}
-                else{
-                }
+                options.sprite =(x===entityArea.minX)?"head":
+                                (x-entityArea.minX>=(entity.hasContainer||0))?"bodyContainer":
+                                (x-entityArea.minX>=(entity.hasWood||0))? "bodyWood":
+                                "bodyEmpty"
                 break;
             case "NE":
-                if(y===entityArea.minY) {options.sprite = "head"}
-                else{
-
-                }
+                options.sprite =(y===entityArea.minY)?"head":
+                                (y-entityArea.minY>=(entity.hasContainer||0))?"bodyContainer":
+                                (y-entityArea.minY>=(entity.hasWood||0))? "bodyWood":
+                                "bodyEmpty"
                 break;
             case "SW":
-                if(y===entityArea.maxY) {options.sprite = "head"}
-                else{}
+                options.sprite =(y===entityArea.maxY)?"head":
+                                (y-entityArea.minY+1>=entity.size.length -(entity.hasContainer||0))?"bodyContainer":
+                                (y-entityArea.minY+1>=entity.size.length -(entity.hasWood||0))? "bodyWood":
+                                "bodyEmpty"
 
                 break;
             case "SE":
-                if(x===entityArea.maxX) {options.sprite = "head"}
-                else{}
+                options.sprite =(x===entityArea.maxX)?"head":
+                                (x-entityArea.minX+1>=entity.size.length -(entity.hasContainer||0))?"bodyContainer":
+                                (x-entityArea.minX+1>=entity.size.length -(entity.hasWood||0))? "bodyWood":
+                                "bodyEmpty"
                 break;
         }
         universalDraw(entity,options)
