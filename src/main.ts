@@ -1,4 +1,9 @@
 import { isometricCanvas, isometricCtx, resizeAllCanvas, mapBufferCanvas, mapBufferCtx } from "./core/canvas";
+// Shoelace
+import '@shoelace-style/shoelace/dist/themes/light.css';
+import '@shoelace-style/shoelace/dist/themes/dark.css';
+import { setBasePath } from '@shoelace-style/shoelace/dist/utilities/base-path.js';
+
 import { drawInfo } from "./core/menu/menu";
 import { getIsCameraDirty, clearCameraDirty } from "./core/isometric/camera";
 import { setupCameraControls } from "./core/isometric/events";
@@ -29,6 +34,13 @@ async function lockOrientation() {
 
 async function start() {
   try {
+    // Detecta la preferencia de tema del sistema operativo y aplica el tema de Shoelace.
+    document.documentElement.classList.add('sl-theme-dark');
+    // Nota: No es necesario añadir 'sl-theme-light' porque es el tema por defecto.
+
+    // Apunta a la carpeta de assets de Shoelace en node_modules
+    setBasePath('/node_modules/@shoelace-style/shoelace/dist/');
+
     LoaderSystem.show('Iniciando Puerto Isométrico...');
     // Intentar bloquear la orientación a horizontal
     await lockOrientation();
@@ -114,6 +126,7 @@ async function loop() {
 async function fetchAndLoadObjects() {
   try {
     await ObjAdministrator.fetch();
+    await ObjAdministrator.fetchClima()
     //console.log("Objetos cargados/actualizados.");
   } catch (error) {
     console.error("Error al obtener o cargar objetos:", error);
