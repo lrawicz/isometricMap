@@ -119,8 +119,8 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
             
             // 5. Actualizar scale
             setScale(newGlobalScale);
+            setCameraDirty();
         }
-        setCameraDirty();
     },{ passive: false }); // passive: false es necesario para preventDefault
 
     // --- Eventos Táctiles ---
