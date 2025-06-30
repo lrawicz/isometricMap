@@ -19,6 +19,7 @@ class MapAdministrator {
         carbon:{position:{x:-782.16,y:-199.6},scale:0.22},
         containers:{position:{x:-718.4,y:-32.8},scale:0.22},
         parking:{position:{x:-856,y:-101.7},scale:0.34},
+        general:{position:{x:-856,y:-101.7},scale:0.34},
     }
 
     private static _instance: MapAdministrator | null = null;
