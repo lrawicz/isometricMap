@@ -9,9 +9,9 @@ export function drawTile(
         position:{...entity.position},
         sprite:entity.spriteSelected||"none",
         flip:false,
-        buffer:true
+        drawAtCtxBuffer:true
   }
   options.position.x+=0.5
   options.position.y+=0.5
   universalDraw(entity,options)
-}
+} 

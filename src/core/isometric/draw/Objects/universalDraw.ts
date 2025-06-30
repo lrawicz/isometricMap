@@ -11,7 +11,7 @@ export interface universalDrawOptions {
         position:isoPosition
         reEscale?:number,
         flip?:boolean,
-        buffer?:boolean
+        drawAtCtxBuffer?:boolean
         testing?:boolean
 }
 export function universalDraw(
@@ -19,7 +19,7 @@ export function universalDraw(
     options:universalDrawOptions
 ){
 
-    const CtxToDraw:CanvasRenderingContext2D = options.buffer?mapBufferCtx:isometricCtx
+    const CtxToDraw:CanvasRenderingContext2D = options.drawAtCtxBuffer?mapBufferCtx:isometricCtx
     const defaultOptions:universalDrawOptions = {
         sprite:"base",
         position:{x:0,y:0,z:0},
