@@ -1,5 +1,6 @@
 import { groundLevel, getWaterLevel } from "../../../data/Zlevel"
-import { JSONVisualizer_SelectedInfo } from "../../../ui/JSONVisualizer/JSONVisualizer"
+import { objectInfo_visualizer } from "../../../ui/JSONVisualizer2/JSONVisualizer2"
+
 import { DynamicObject, isoPosition } from "../interfaces"
 import { mapAdministrator } from "./mapAdministrator"
 import { ObjAdministrator } from "./objectAdministrator"
@@ -44,19 +45,17 @@ class UserSelection {
         if (this.selectionType === null){
             delete ObjAdministrator.totalObj['selection']
             this.selection = null
-            JSONVisualizer_SelectedInfo.visualize({},"Seleccione un objeto")
             return null
         }
         if(this.selectionType === "tile" && this.tile){
             if(!this.selection) return null
             this.selection.position = {...this.tile}
             ObjAdministrator.totalObj[this.selection.id] = this.selection
-
-            JSONVisualizer_SelectedInfo.visualize({
-                ...this.tile,
-                cubo:mapAdministrator.getActiveMap()[this.tile.z-1][this.tile.y-0.5][this.tile?.x-0.5]
-            },
-            "Tile seleccionada")
+            
+            objectInfo_visualizer.visualize({
+                posicion:this.tile,
+                sprite:mapAdministrator.getActiveMap()[this.tile.z-1][this.tile.y-0.5][this.tile?.x-0.5]
+            })
             if(!this.selection) return null
 
         }
@@ -76,7 +75,7 @@ class UserSelection {
             this.selection.positionFromServer = movObj.positionFromServer
             this.selection.size = movObj.size
             // requiero acceder a totalObj para que se actualice la informacion. Si voy directo con movObject solo tengo info "vieja"
-            JSONVisualizer_SelectedInfo.visualize({...ObjAdministrator.totalObj[this.movObject.id].info},"Objeto seleccionado")
+            objectInfo_visualizer.visualize({...ObjAdministrator.totalObj[this.movObject.id].info})
         }
         
         

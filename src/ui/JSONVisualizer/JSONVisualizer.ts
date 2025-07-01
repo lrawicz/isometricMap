@@ -169,6 +169,4 @@ export class JSONVisualizer {
     return typeof value;
   }
 }
-export const JSONVisualizer_SelectedInfo = new JSONVisualizer('objectInfo');
-export const JSONVisualizer_WeatherInfo = new JSONVisualizer('weatherInfo');
 export const JSONVisualizer_CameraInfo = new JSONVisualizer('cameraInfo');
