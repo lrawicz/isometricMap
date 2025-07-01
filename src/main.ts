@@ -13,7 +13,6 @@ import { userSelection } from "./core/isometric/singletons/UserSelection";
 import { LoaderSystem } from "./core/loader";
 import { globalConfig } from "./globalConfig";
 
-import {  JSONVisualizer_CameraInfo } from "./ui/JSONVisualizer/JSONVisualizer";
 import { setupUI } from "./ui/uiSetup";
 
 /**
@@ -67,9 +66,7 @@ async function start() {
     setTimeout(() => {
       LoaderSystem.hide();
       document.getElementById('content')!.style.display = 'block';
-      document.getElementById('objectInfo')!.style.display = 'block';
-      document.getElementById('cameraInfo')!.style.display = 'block';
-      JSONVisualizer_CameraInfo.visualize({},"camera Data")
+      
     }, 800);
     drawInfo()
 
