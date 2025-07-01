@@ -1,12 +1,23 @@
 import { map2D } from "../../../core/isometric/singletons/mapAdministrator";
 import { subMapContainers } from "./subMaps/subMapaContainers";
-import { subMapPort } from "./subMaps/submapWater";
+import { subMapPostaMediana } from "./subMaps/port/submapPostaMediana";
+import { subMapMainColumn } from "./subMaps/port/submapMainColumn";
+import { submapPortFinal } from "./subMaps/port/submapPortFinal";
+import { subMapGrass } from "./subMaps/submapGrass";
+import { subMapParking } from "./subMaps/subParking";
 
 const maxX:number = 127
-const maxY:number = 110+4
+const maxY:number = 150
 export function getGeneralMap():map2D{
   let result:map2D = []
-  let allSubMaps = [subMapPort,subMapContainers]
+  let allSubMaps = [
+    subMapGrass,
+    subMapMainColumn,
+    subMapPostaMediana,
+    submapPortFinal,
+    subMapContainers,
+    subMapParking
+  ]
   for (let y = 0; y <  maxY; y++) {
     result.push([])
   for (let x = 0; x < maxX; x++) {

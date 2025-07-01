@@ -102,6 +102,7 @@ export function getFirstZFromMap(screen:{x:number,y:number}){
                 x:possiblesIso[checkLevel].x+0.5,
                 y:possiblesIso[checkLevel].y+0.5,
                 z:checkLevel+1})
+                return checkLevel+1
         }
         checkLevel = getWaterLevel()
         if(
@@ -114,7 +115,9 @@ export function getFirstZFromMap(screen:{x:number,y:number}){
                 x:possiblesIso[checkLevel].x+0.5,
                 y:possiblesIso[checkLevel].y+0.5,
                 z:checkLevel+1}
+                
             )
+            return checkLevel+1
         }
         userSelection.setObject(null)
         

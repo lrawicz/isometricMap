@@ -113,6 +113,16 @@ export const floorSpriteSheetJSON:SpriteJSONData = {
                 anchorOffset: { x: 0,  y: 0 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
             }],
         },
+        parkingNE:{
+            SE:[{
+                startX:0,
+                startY:128*13,
+                width: 128,
+                height: 128,
+                frames:null,
+                anchorOffset: { x: 0,  y: 0 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
+            }],
+        },
         parkingSW:{
             SE:[{
                 startX:0,
@@ -123,10 +133,20 @@ export const floorSpriteSheetJSON:SpriteJSONData = {
                 anchorOffset: { x: 0,  y: 0 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
             }],
         },
-        parkingNE:{
+        parkingNW:{
             SE:[{
                 startX:0,
-                startY:128*13,
+                startY:128*15,
+                width: 128,
+                height: 128,
+                frames:null,
+                anchorOffset: { x: 0,  y: 0 }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
+            }],
+        },
+        parkingSE:{
+            SE:[{
+                startX:0,
+                startY:128*16,
                 width: 128,
                 height: 128,
                 frames:null,

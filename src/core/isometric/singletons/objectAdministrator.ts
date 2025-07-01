@@ -27,6 +27,7 @@ import { gruaSpriteSheetJSON } from "../../../spritesheetJson/grua";
 import { barreraSpriteSheetJSON } from "../../../spritesheetJson/barrera";
 import { casitaSpriteSheetJSON } from "../../../spritesheetJson/casita";
 import { weatherInfo_visualizer } from "../../../ui/JSONVisualizer2/JSONVisualizer2";
+import { generalStaticItems } from "../../../data/maps/general/generalStaticItems";
 
 class objectAdministrator{
   private static _instance: objectAdministrator | null = null;
@@ -48,6 +49,7 @@ class objectAdministrator{
         containers:containersStaticItems,
         parking:parkingStaticItems,
         wood:woodStaticItems,
+        general:generalStaticItems
       }
     }
     async loadSpriteSheets(): Promise<boolean> {
