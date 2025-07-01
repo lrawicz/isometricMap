@@ -56,20 +56,29 @@ function createDOMFromObject(data: any): HTMLElement {
     return valueSpan;
 }
 export class JSONVisalizer2{
-    private static _instance: JSONVisalizer2 | null = null;
     private lastValue:Record<string,any> = {}
-    public static getInstance(): JSONVisalizer2 {
-        if (this._instance === null) {
-            this._instance = new JSONVisalizer2();
-        }
-        return this._instance;
+    private _divID:string
+    constructor(divID:string,placement:string="top"){
+        /*
+        <divDOM class= "JSONVisualizer2">
+            <slTab>
+            </slTab>
+        </>
+        */
+       this._divID = divID;
+        const divDOM:HTMLElement|null = document.getElementById(this._divID);
+        if(!divDOM) return ;
+        const slTab = document.createElement('sl-tab-group');
+        slTab.setAttribute("placement",placement)
+        slTab.id = `${this._divID}-tab-group`
+        divDOM.appendChild(slTab);
+//
     }
-
     visualize(data:Record<string,any>){
         if(JSON.stringify(data) === JSON.stringify(this.lastValue)) return ;
         this.lastValue = data;
 
-        const tabGroup:HTMLElement|null = document.getElementById('testing-tab-group');
+        const tabGroup:HTMLElement|null = document.getElementById(`${this._divID}-tab-group`);
         if(!tabGroup) return ;
         tabGroup.innerHTML = ""
         Object.entries(data).forEach(([key,value], index)=>{
@@ -100,4 +109,6 @@ export function JSONVisualizer2_loader(){
         waterControlsContainer.innerHTML = waterControlsHTML;
     }
 }
-export const jsonVisalizer2:JSONVisalizer2 = JSONVisalizer2.getInstance();
+export const objectInfo_visualizer:JSONVisalizer2 = new JSONVisalizer2("objectInfo-UI")
+export const weatherInfo_visualizer:JSONVisalizer2 = new JSONVisalizer2("weatherInfo-UI")
+export const cameraInfo_visualizer:JSONVisalizer2 = new JSONVisalizer2("cameraInfo-UI")

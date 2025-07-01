@@ -26,7 +26,7 @@ import { getVisibleIsometricRange, isoQuickSort } from "../../tools/isometricToo
 import { gruaSpriteSheetJSON } from "../../../spritesheetJson/grua";
 import { barreraSpriteSheetJSON } from "../../../spritesheetJson/barrera";
 import { casitaSpriteSheetJSON } from "../../../spritesheetJson/casita";
-import { JSONVisualizer_WeatherInfo } from "../../../ui/JSONVisualizer/JSONVisualizer";
+import { weatherInfo_visualizer } from "../../../ui/JSONVisualizer2/JSONVisualizer2";
 
 class objectAdministrator{
   private static _instance: objectAdministrator | null = null;
@@ -124,7 +124,7 @@ class objectAdministrator{
     async fetchClima():Promise<null>{
       try{
         const result:any =  await axios.get(`${globalConfig.apiUrl}/clima`) 
-        JSONVisualizer_WeatherInfo.visualize(result.data,"Información del Clima");  
+        weatherInfo_visualizer.visualize(result.data)
       }catch(e){
         console.log(e)
       }

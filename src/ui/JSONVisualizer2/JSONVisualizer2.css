@@ -1,11 +1,27 @@
-#testing {
-  /* display: none;  */
-  display: block; 
-  position: absolute;
+#cameraInfo-UI{
+  bottom: 2vw;
+  left: 1vw;
+  width: 10vw;
+  height: 11vw;
+}
+#objectInfo-UI{
   bottom: 2vw;
   right: 2vw;
   width: 15vw;
   height: 15vw;
+}
+
+#weatherInfo-UI{
+  bottom: 2vw;
+  right: 20vw;
+  width: 15vw;
+  height: 10vw;
+}
+
+.JSONVisualizer2 {
+  /* display: none;  */
+  display: block; 
+  position: absolute;
   background: #444;
   border: 1px solid #ccc;
   border-radius: 8px;
@@ -15,6 +31,7 @@
   overflow: auto;
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
+
 .json-array, .json-object {
   list-style-type: none;
   padding-left: 20px;
