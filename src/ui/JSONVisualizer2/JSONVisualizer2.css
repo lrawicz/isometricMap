@@ -1,0 +1,50 @@
+#testing {
+  /* display: none;  */
+  display: block; 
+  position: absolute;
+  bottom: 2vw;
+  right: 2vw;
+  width: 15vw;
+  height: 15vw;
+  background: #444;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  opacity: 1;
+  padding: 1rem;
+  z-index: 10050;
+  overflow: auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.json-array, .json-object {
+  list-style-type: none;
+  padding-left: 20px;
+  margin: 0;
+  border-left: 1px solid #555;
+  font-family: monospace;
+}
+
+.json-object li, .json-array li {
+  margin: 2px 0;
+}
+
+.json-key {
+  color: #9cdcfe; /* Azul claro para claves */
+  font-weight: bold;
+}
+
+.json-value.json-string {
+  color: #ce9178; /* Naranja/marrón para strings */
+}
+
+.json-value.json-number {
+  color: #b5cea8; /* Verde claro para números */
+}
+
+.json-value.json-boolean {
+  color: #569cd6; /* Azul diferente para booleanos */
+}
+
+.json-value.json-null {
+  color: #c586c0; /* Púrpura para null/undefined */
+}
+

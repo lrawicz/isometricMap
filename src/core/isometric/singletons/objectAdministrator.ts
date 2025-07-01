@@ -26,7 +26,7 @@ import { getVisibleIsometricRange, isoQuickSort } from "../../tools/isometricToo
 import { gruaSpriteSheetJSON } from "../../../spritesheetJson/grua";
 import { barreraSpriteSheetJSON } from "../../../spritesheetJson/barrera";
 import { casitaSpriteSheetJSON } from "../../../spritesheetJson/casita";
-import { JSONVisualizer_SelectedInfo, JSONVisualizer_WeatherInfo } from "../../../ui/JSONVisualizer/JSONVisualizer";
+import { JSONVisualizer_WeatherInfo } from "../../../ui/JSONVisualizer/JSONVisualizer";
 
 class objectAdministrator{
   private static _instance: objectAdministrator | null = null;
