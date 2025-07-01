@@ -1,4 +1,5 @@
 @import url('./src/styles/logos.css');
+@import url('./src/styles/canvas.css');
 
 html,
 body {
@@ -9,18 +10,6 @@ body {
 }
 
 
-#menuCanvas {
-  position: absolute;
-  image-rendering: pixelated;
-  bottom: 0;
-  left: 1rem;
-  /* pointer-events: none; */
-  /* opcional: deja pasar clics al fondo */
-  background-color: rgba(51, 51, 51, 0.8);
-  padding: 10px 20px;
-  border-radius: 20px;
-  bottom: 20px;
-}
 
 #logCanvas {
   position: absolute;
