@@ -33,6 +33,7 @@ export interface DynamicObject{
     spriteSelected?:string,
     sorting?:number,
     nonInteractive?:boolean,
+    color?:string
 }
 export interface staticObject{
   position:isoPosition

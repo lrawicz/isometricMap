@@ -13,6 +13,7 @@ import { drawWood } from "./Objects/drawWood";
 import { globalConfig } from "../../../globalConfig"
 import { drawTileOld } from "./Objects/drawTileOld";
 import { drawTile } from "./Objects/drawTile";
+import { drawContainer2 } from "./Objects/drawContainers2";
 
 export function drawObject(entity:DynamicObject){
     switch(entity.type){
@@ -27,7 +28,11 @@ export function drawObject(entity:DynamicObject){
             drawCar(entity)
             break;
         case "container":
-            drawContainer(entity)
+            if (entity.color) {
+                drawContainer2(entity)
+            }else{
+                drawContainer(entity)
+            }
             break;
         case "truck":
             drawTruck(entity)

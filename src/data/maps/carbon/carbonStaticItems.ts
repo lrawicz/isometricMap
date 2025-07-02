@@ -1,4 +1,6 @@
 import { DynamicObject } from "../../../core/isometric/interfaces"
+import { groundLevel } from "../../Zlevel"
+let n = 1
 export const carbonStaticItems:Record<string,DynamicObject>= 
     {
         
@@ -44,5 +46,61 @@ export const carbonStaticItems:Record<string,DynamicObject>=
         //     info:{},
         //     spriteSelected:"cube"
         // }
-
+        "container01":{
+            floorType:"ground",
+            type:"container",
+            size:{width:1/3,length:1},
+            id:"container01",
+            position:{
+                x:0.5,
+                y:0+(n-1)/3+1/(3*2),
+                z:groundLevel},
+            positionFromServer:{
+                x:0.5,
+                y:0+(n-1)/3+1/(3*2),
+                z:groundLevel
+            },
+            orientation:"SE",
+            color:`#e40e07`,
+            info:{x:15,y:10,z:0},
+    
+        },
+        "container02":{
+            floorType:"ground",
+            type:"container",
+            size:{width:1/3,length:1},
+            id:"container02",
+            position:{
+                x:0.5,
+                y:1+(n+1-1)/3+1/(3*2),
+                z:groundLevel},
+            positionFromServer:{
+                x:0.5,
+                y:1+(n+1-1)/3+1/(3*2),
+                z:groundLevel
+            },
+            orientation:"SE",
+            color:`#1313d5`,
+            info:{x:15,y:10,z:0},
+        },
+        "container03":{
+            floorType:"ground",
+            type:"container",
+            size:{width:1/3,length:1},
+            id:"container03",
+            position:{
+                x:0.5,
+                y:2+(n+2-1)/3+1/(3*2),
+                z:groundLevel},
+            positionFromServer:{
+                x:0.5,
+                y:2+(n+2-1)/3+1/(3*2),
+                z:groundLevel
+            },
+            orientation:"SE",
+            color:`#e40793`,
+            info:{x:15,y:10,z:0},
+        }
+    
+    
     }
