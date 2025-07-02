@@ -56,7 +56,7 @@ export function drawContainer2(entity: DynamicObject) {
 
 
 
-    ctx.lineWidth = 1; // Grosor de la línea para los bordes
+    ctx.lineWidth = 1*scale; // Grosor de la línea para los bordes
     ctx.strokeStyle = "black";
 
     // 4. Dibujar las caras visibles.
