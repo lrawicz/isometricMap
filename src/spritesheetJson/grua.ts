@@ -17,9 +17,9 @@ export const gruaSpriteSheetJSON:SpriteJSONData = {
                 height: 512,
                 frames:null,
                 anchorOffset: { 
-                    x: 40+20,
-                    y: 100*50
-                }  // Ejemplo: Popa en la parte sup-izq del sprite (si SE es vista opuesta)
+                    x: 0,
+                    y: 0
+                }
             }],
         }
 }
