@@ -1,6 +1,9 @@
 import { groundLevel, getWaterLevel } from "../../../data/Zlevel"
 import { objectInfo_visualizer } from "../../../ui/JSONVisualizer2/JSONVisualizer2"
-
+import { isometricCtx } from "../../canvas"
+import { getAreaOfObject_inScreen, TILE_DEPTH_HEIGHT } from "../../tools/isometricTools"
+import { scale } from "../camera"
+import { universalDraw,universalDrawOptions } from "../draw/Objects/universalDraw"
 import { DynamicObject, isoPosition } from "../interfaces"
 import { mapAdministrator } from "./mapAdministrator"
 import { ObjAdministrator } from "./objectAdministrator"
@@ -50,7 +53,6 @@ class UserSelection {
         if(this.selectionType === "tile" && this.tile){
             if(!this.selection) return null
             this.selection.position = {...this.tile}
-            ObjAdministrator.totalObj[this.selection.id] = this.selection
             
             objectInfo_visualizer.visualize({
                 posicion:this.tile,
@@ -79,7 +81,6 @@ class UserSelection {
         }
         
         
-        ObjAdministrator.totalObj[this.selection!.id] = this.selection!
     }
 
     setSelectedTile(newData: isoPosition | null,floorType:"ground"|"water"="ground") {
@@ -100,6 +101,40 @@ class UserSelection {
             nonInteractive:true,
         }
 
+    }
+
+    drawSquere(){
+        if(!this.selection) return null
+        let area:[number, number][] = 
+            getAreaOfObject_inScreen(this.selection)
+            .map((item)=>([item[0] ,item[1] +TILE_DEPTH_HEIGHT/4 * scale]))
+        
+        
+        isometricCtx.beginPath();
+        isometricCtx.fillStyle = 'hsla(64, 75.50%, 46.50%, 0.51)'; // or 'transparent'
+        isometricCtx.moveTo(area[0][0], area[0][1]); 
+        
+        for (let index = 1; index < area.length; index++) {
+            const [x,y] = area[index];
+            isometricCtx.lineTo(x, y); 
+        }
+        isometricCtx.closePath();
+        isometricCtx.fill();
+        isometricCtx.stroke();
+    }
+    
+    drawArrow(){
+        if(!this.selection) return null
+        const options: universalDrawOptions = {
+                position: { x: 0, y: 0, z: this.selection.position.z},
+                sprite: "base",
+                flip: false,
+            }
+        options.sprite = "arrow"
+        options.position.y = this.selection.position.y//+(entityArea.minY+entityArea.maxY)/2
+        options.position.x = this.selection.position.x //+(entityArea.minX+entityArea.maxX)/2
+        options.position.superZ = 1
+        universalDraw(this.selection, options)
     }
 }
 export const userSelection = UserSelection.instance

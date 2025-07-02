@@ -5,6 +5,7 @@ import { ObjAdministrator } from "../isometric/singletons/objectAdministrator";
 import { userSelection } from "../isometric/singletons/UserSelection";
 import { isoPosition, DynamicObject } from "../isometric/interfaces";
 import { isoQuickSort, screenToIsometric } from "./isometricTools";
+import { objectInfo_visualizer } from "../../ui/JSONVisualizer2/JSONVisualizer2";
 
 
 function checkSelectionForObjects(screen:{x:number,y:number}){
@@ -120,6 +121,8 @@ export function getFirstZFromMap(screen:{x:number,y:number}){
             return checkLevel+1
         }
         userSelection.setObject(null)
+        userSelection.selection = null
+        objectInfo_visualizer.visualize({})
         
         
     }

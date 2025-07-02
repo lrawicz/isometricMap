@@ -12,7 +12,7 @@ import { isoPosition, DynamicObject, Orientation } from "../isometric/interfaces
 // Por ejemplo, si una unidad de tu mundo isométrico debe medir 64px en la dirección Z en pantalla (sin zoom):
 
 const unidad_base = 128
-export const TILE_DEPTH_HEIGHT: number = 92; // Altura en pantalla por unidad de Z ( L )
+export const TILE_DEPTH_HEIGHT: number = 91; // Altura en pantalla por unidad de Z ( L )
 export const TILE_HEIGHT_HALF: number = unidad_base * Math.sin(Math.PI / 6); // L * sin(30°) = L * 0.5
 export const TILE_WIDTH_HALF: number = unidad_base * Math.cos(Math.PI / 6); // L * cos(30°) ≈ L * 0.866
 
@@ -187,6 +187,39 @@ export type areaOfObject={
   maxY:number,
   minZ:number,
   maxZ:number
+}
+export function getAreaOfObject_inScreen(entity:DynamicObject):[number, number][]{
+  const exLength = ["NW","SE"].includes(entity.orientation)?entity.size.width||1:entity.size.length||1
+  const exWidth = ["NW","SE"].includes(entity.orientation)?entity.size.length||1:entity.size.width||1
+
+  
+  let points:isoPosition[] =[]
+  //Norte
+  points.push({
+      x:entity.position.x-exWidth/2,
+      y:entity.position.y -exLength/2,
+      z:entity.position.z
+    })
+  //Este
+  points.push({
+      x:entity.position.x +exWidth/2,
+      y:entity.position.y -exLength/2,
+      z:entity.position.z
+    })
+  //Sur
+  points.push({
+    x:entity.position.x +exWidth/2,
+    y:entity.position.y +exLength/2,
+    z:entity.position.z
+  })
+  //Oeste
+  points.push({
+    x:entity.position.x -exWidth/2,
+    y:entity.position.y +exLength/2,
+    z:entity.position.z
+  })
+
+  return points.map(point=>isometricToScreen(point))
 }
 export function getAreaOfObject_inMap(entity:DynamicObject):areaOfObject{
   let result = getAreaOfObject(entity)

@@ -50,9 +50,6 @@ export function drawObject(entity:DynamicObject){
         case "grua":
             drawGrua(entity)
             break;
-        case "selection":
-            drawSelection(entity)
-            break;
         case "barrera":
             drawBarrera(entity)
             break;

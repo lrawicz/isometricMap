@@ -109,8 +109,9 @@ async function loop() {
 
   // 3. Dibujar todos los objetos dinámicos encima
   userSelection.follow()
+  userSelection.drawSquere()
   ObjAdministrator.drawObjects();
-
+  userSelection.drawArrow()
   //menu
   setTimeout(() => {
     requestAnimationFrame(loop);
