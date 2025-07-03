@@ -106,9 +106,9 @@ class MapAdministrator {
         for (let z = visibleRange.minZ; z <= visibleRange.maxZ; z++) {
         for (let y = visibleRange.minY; y <= visibleRange.maxY; y++) {
         for (let x = visibleRange.minX; x <= visibleRange.maxX; x++) {
-            if(this.indexMap ==="boats01"){
-                console.log(this.getActiveMap()[z][y])
-            }
+            // if(this.indexMap ==="boats01"){
+            //     console.log(this.getActiveMap()[z][y])
+            // }
             
             const objectId:string|null = this.getActiveMap()[z][y][x]
             if(!objectId)continue
