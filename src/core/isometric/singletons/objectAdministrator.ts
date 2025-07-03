@@ -135,10 +135,10 @@ class objectAdministrator{
     addZLevelToObjects(){
         Object.entries(this.totalObj).map((value:[string,DynamicObject],index:number)=>{
             const movObj:DynamicObject = value[1]
-            let z = movObj.floorType==="ground"?groundLevel:
-                    movObj.floorType==="water"?getWaterLevel():
+            let z = movObj.floorType==="ground"?(movObj.positionFromServer.z||0)+groundLevel:
+                    movObj.floorType==="water"?(movObj.positionFromServer.z||0)+getWaterLevel():
                     0
-            z++; // Visual layer is one above the ground/water level
+                    z++; // Visual layer is one above the ground/water level
             movObj.position.z = z; // Store the calculated Z in the object's position
         })
     }
