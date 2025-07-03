@@ -76,7 +76,7 @@ export function screenToIsometric(
   }
   return possiblePositions
 }
-export function screenToIsometricAtZ(screenPos: ScreenPosition, z: number): IsometricPosition {
+export function screenToIsometricAtZ(screenPos: ScreenPosition, z: number,floor:boolean= false): IsometricPosition {
   const adjustedScreenX: number = (screenPos.x + camera.x) / scale;
   const adjustedScreenY: number = (screenPos.y + camera.y) / scale;
 
@@ -103,8 +103,11 @@ export function screenToIsometricAtZ(screenPos: ScreenPosition, z: number): Isom
   // Redondear a las coordenadas de la grilla más cercanas
   const roundedIsoX = isoX+0.5;
   const roundedIsoY = isoY+0.5;
-
-  return{ x: roundedIsoX, y: roundedIsoY, z: z };
+  if (floor){
+    return{ x: Math.round(roundedIsoX), y: Math.round(roundedIsoY), z: z };
+  }else{
+    return{ x: roundedIsoX, y: roundedIsoY, z: z };
+  }
 }
 
 export function isoQuickSort(entities:DynamicObject[]):DynamicObject[] {
@@ -157,7 +160,7 @@ export function getVisibleIsometricRange(casillaDeExceso:number= 0): {
   for (let z = 0; z <= maxZLevel; z++) {
       // For each Z level, convert the screen corners to isometric coordinates
       screenCorners.forEach(corner => {
-          const isoPos = screenToIsometricAtZ(corner, z);
+          const isoPos:IsometricPosition = screenToIsometricAtZ(corner, z,true);
 
           // Update min/max X and Y
           if (!isNaN(isoPos.x)) { // Check for valid conversion
