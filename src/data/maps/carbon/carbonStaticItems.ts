@@ -52,12 +52,12 @@ export const carbonStaticItems:Record<string,DynamicObject>=
             size:{width:1/3,length:1,height:0.5},
             id:"container01",
             position:{
-                x:0.5,
+                x:1.5,
                 y:0+(n-1)/3+1/(3*2),
                 z:groundLevel+1
             },
             positionFromServer:{
-                x:0.5,
+                x:1.5,
                 y:0+(n-1)/3+1/(3*2),
                 z:groundLevel+1
             },
@@ -72,11 +72,11 @@ export const carbonStaticItems:Record<string,DynamicObject>=
             size:{width:1/3,length:1,height:0.5},
             id:"container02",
             position:{
-                x:0.5,
+                x:1.5,
                 y:1+(n+1-1)/3+1/(3*2),
                 z:groundLevel+1},
             positionFromServer:{
-                x:0.5,
+                x:1.5,
                 y:1+(n+1-1)/3+1/(3*2),
                 z:groundLevel+1
             },
@@ -92,11 +92,11 @@ export const carbonStaticItems:Record<string,DynamicObject>=
             size:{width:1/3,length:1,height:0.5},
             id:"container03",
             position:{
-                x:0.5,
+                x:1.5,
                 y:2+(n+2-1)/3+1/(3*2),
                 z:groundLevel+1},
             positionFromServer:{
-                x:0.5,
+                x:1.5,
                 y:2+(n+2-1)/3+1/(3*2),
                 z:groundLevel+1
             },

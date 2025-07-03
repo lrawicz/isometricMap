@@ -4,12 +4,12 @@ import { ObjAdministrator } from "../isometric/singletons/objectAdministrator";
 
 import { userSelection } from "../isometric/singletons/UserSelection";
 import { isoPosition, DynamicObject } from "../isometric/interfaces";
-import { isoQuickSort, screenToIsometric, screenToIsometricAtZ } from "./isometricTools";
+import { isoQuickSort, screenToIsometric} from "./isometricTools";
 import { objectInfo_visualizer } from "../../ui/JSONVisualizer2/JSONVisualizer2";
 
 
 function checkSelectionForObjects(screen:{x:number,y:number}){
-    const zSteps = 1 //valor entre 0.00001 y 1 (basicamente %)
+    const zSteps = 0.1 //valor entre 0.00001 y 1 (basicamente %)
     
     
     const possiblesIso:isoPosition[] = screenToIsometric(screen,maxZLevel,zSteps)
@@ -17,11 +17,9 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
     const allInteractiveObjects_array  = Object.values(ObjAdministrator.totalObj).filter((item:DynamicObject)=>(!item.nonInteractive))
 
     for (const entity of allInteractiveObjects_array) {
-        const obj_height = 2||entity.size.height || 1;
+        const obj_height = entity.size.height || 1;
         const obj_base_z = entity.position.z-1
-        const obj_top_z = obj_base_z + (obj_height /zSteps);
-        const piso:isoPosition = screenToIsometricAtZ(screen,obj_base_z)
-        const techo:isoPosition = screenToIsometricAtZ(screen,obj_top_z)
+        const obj_top_z = obj_base_z + obj_height;
         let min_iso_x: number, max_iso_x: number, min_iso_y: number, max_iso_y: number;
         switch (entity.orientation) {
             case "NW": 
@@ -52,97 +50,16 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
                 console.warn(`Unknown orientation: ${entity.orientation} for entity ${entity.id}`);
                 continue; // Skip this entity
         }
+        const sub_possibleIso = possiblesIso
+                                .filter((item:isoPosition)=>item.z>=obj_base_z && item.z<=obj_top_z)
 
-        if(piso.x>=min_iso_x && piso.x<=max_iso_x && piso.y>=min_iso_y && piso.y<=max_iso_y){
-            foundObjects.push(entity);
-            continue;
-        }
-        
-        if(techo.x>=min_iso_x && techo.x<=max_iso_x && techo.y>=min_iso_y && techo.y<=max_iso_y){
-            foundObjects.push(entity);
-            continue;
-        }
-
-
-
-
-
-
-
-
-
-
-
-
-
-        // for (let checkLevel = obj_base_z; checkLevel <= obj_top_z; checkLevel++) {
-        //     const clicked_tile_at_checkLevel = possiblesIso[checkLevel];
-        //     if (!clicked_tile_at_checkLevel) continue;
-        //     const click_x = clicked_tile_at_checkLevel.x;
-        //     const click_y = clicked_tile_at_checkLevel.y;
-        //     if(entity.type==="container" && entity.id ==="container02" 
-        //         ){
-        //         console.log("--------")
-        //         console.log(`x: ${min_iso_x} ${Math.floor(click_x*100)/100} ${max_iso_x}`)
-        //         console.log(` y:${min_iso_y} ${Math.floor(click_y*100)/100} ${max_iso_y}`)
-        //         console.log(`checklevel:${checkLevel} ,${obj_base_z}, ${obj_top_z}`)
-        //         console.log(`click`,click_x, click_y)
-        //     }
-        //     if (
-        //         min_iso_x <= click_x  && click_x < max_iso_x &&
-        //         min_iso_y <= click_y&& click_y < max_iso_y
-        //     ) {
-        //         console.log("found entitity!!!")
-        //         foundObjects.push(entity);
-        //         // Una vez que encontramos este objeto, no necesitamos seguir revisando más niveles Z para él.
-        //         // Pasamos al siguiente objeto.
-        //         break;
-        //     }
-
-        // }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        /*
-        // Iterar a través de los niveles Z relevantes para el clic en pantalla
-        for (let checkLevel = 0; checkLevel <= maxZLevel; checkLevel++) {
-            // ¿Está el objeto presente en este checkLevel?
-            if (checkLevel >= obj_base_z && checkLevel <= obj_top_z) {
-                const clicked_tile_at_checkLevel = possiblesIso[checkLevel];
-                if (!clicked_tile_at_checkLevel) continue;
-                const click_x = clicked_tile_at_checkLevel.x;
-                const click_y = clicked_tile_at_checkLevel.y;
-                if(entity.type==="container" && entity.id ==="container02" 
-                    ){
-                    console.log(`x: ${min_iso_x}, ${max_iso_x}, y:${min_iso_y}, ${max_iso_y}`)
-                    console.log(`checklevel:${checkLevel}`,click_x, click_y)
-                }
-                if (
-                    min_iso_x <= click_x  && click_x < max_iso_x &&
-                    min_iso_y <= click_y&& click_y < max_iso_y
-                ) {
-                    console.log("found entitity!!!")
-                    foundObjects.push(entity);
-                    // Una vez que encontramos este objeto, no necesitamos seguir revisando más niveles Z para él.
-                    // Pasamos al siguiente objeto.
-                    break;
-                }
+        for (let index = 0; index < sub_possibleIso.length; index++) {
+            const actualIso = sub_possibleIso[index];
+            if(actualIso.x>=min_iso_x && actualIso.x<=max_iso_x && actualIso.y>=min_iso_y && actualIso.y<=max_iso_y){
+                foundObjects.push(entity);
+                continue;
             }
-        }*/
+        }
     }
 
     if (foundObjects.length > 0) {
