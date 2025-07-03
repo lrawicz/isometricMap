@@ -81,8 +81,8 @@ export function getFirstZFromMap(screen:{x:number,y:number}){
 
         let checkLevel:number = 0
         checkLevel = groundLevel
-        const y = Math.floor(possiblesIso[checkLevel].y)
-        const x = Math.floor(possiblesIso[checkLevel].x)
+        let y = Math.floor(possiblesIso[checkLevel].y)
+        let x = Math.floor(possiblesIso[checkLevel].x)
         if(        
             mapAdministrator.getActiveMap()[checkLevel+1]?.length>=y &&
             mapAdministrator.getActiveMap()[checkLevel+1][y]?.length>=x   &&
@@ -96,13 +96,17 @@ export function getFirstZFromMap(screen:{x:number,y:number}){
                 z:checkLevel+1})
                 return checkLevel+1
         }
+
+
+
         checkLevel = getWaterLevel()
+        y = Math.floor(possiblesIso[checkLevel].y)
+        x = Math.floor(possiblesIso[checkLevel].x)
         if(
             mapAdministrator.getActiveMap()[checkLevel+1]?.length>=y &&
             mapAdministrator.getActiveMap()[checkLevel+1][y]?.length>=x  &&
             mapAdministrator.getActiveMap()[checkLevel][y][x] === "floor-water"
         ){
-            let data = {x:x,y:y,z:checkLevel+1}
             userSelection.setSelectedTile({
                 x:x+0.5,
                 y:y+0.5,
