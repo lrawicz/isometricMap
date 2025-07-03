@@ -9,7 +9,7 @@ export const montacargasSpriteSheetJSON:SpriteJSONData = {
                 width: 512,
                 height: 512,
                 frames:null,
-                anchorOffset: { x: 0,  y: -60 }
+                anchorOffset: { x: 0,  y: 0 }
                 ///anchorOffset:{ x: 200*10.9,  y: 100*17.05 }  -- length 5
             }],
         },
@@ -20,7 +20,7 @@ export const montacargasSpriteSheetJSON:SpriteJSONData = {
                 width: 512,
                 height: 512,
                 frames:null,
-                anchorOffset: { x: 0,  y: -60 }
+                anchorOffset: { x: 0,  y: 0 }
                 ///anchorOffset:{ x: 200*10.9,  y: 100*17.05 }  -- length 5
             }],
         },
@@ -31,7 +31,7 @@ export const montacargasSpriteSheetJSON:SpriteJSONData = {
                 width: 512,
                 height: 512,
                 frames:null,
-                anchorOffset: { x: 0,  y: -60}
+                anchorOffset: { x: 0,  y: 0}
                 //anchorOffset: { x: 240*2.5,  y: 100*4.5 }
                 ///anchorOffset:{ x: 200*10.9,  y: 100*17.05 }  -- length 5
             }],
