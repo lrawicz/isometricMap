@@ -110,10 +110,11 @@ class UserSelection {
             .map((item)=>([item[0] ,item[1] +TILE_DEPTH_HEIGHT/4 * scale]))
         
         
-        isometricCtx.beginPath();
-        isometricCtx.fillStyle = 'hsla(64, 75.50%, 46.50%, 0.51)'; // or 'transparent'
-        isometricCtx.moveTo(area[0][0], area[0][1]); 
-        
+            isometricCtx.beginPath();
+            isometricCtx.lineWidth = 15 * scale;
+            isometricCtx.strokeStyle = 'hsla(2, 94.00%, 46.10%, 0.51)';
+            isometricCtx.fillStyle = 'hsla(64, 75.50%, 46.50%, 0.5)'; 
+            isometricCtx.moveTo(area[0][0], area[0][1]); 
         for (let index = 1; index < area.length; index++) {
             const [x,y] = area[index];
             isometricCtx.lineTo(x, y); 
@@ -122,7 +123,7 @@ class UserSelection {
         isometricCtx.fill();
         isometricCtx.stroke();
     }
-    
+
     drawArrow(){
         if(!this.selection) return null
         const options: universalDrawOptions = {

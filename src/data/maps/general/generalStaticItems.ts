@@ -1,4 +1,5 @@
 import { DynamicObject } from "../../../core/isometric/interfaces"
+import { groundLevel } from "../../Zlevel"
 
 export const generalStaticItems:Record<string,DynamicObject>= {
     "grua01":{
@@ -40,6 +41,6 @@ export const generalStaticItems:Record<string,DynamicObject>= {
         positionFromServer:{x:73.5,y:125.5,z:0},
         orientation:"SE",
         info:null,
-    }
+    },
 
 }

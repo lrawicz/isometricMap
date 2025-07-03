@@ -6,7 +6,7 @@ export function drawContainer(entity:DynamicObject){
       position:{...entity.position},
       sprite:entity.spriteSelected||"non-selected",
       flip:false,
-      reEscale:false,
+      reEscale:1,
    }
    universalDraw(entity,options)
 }

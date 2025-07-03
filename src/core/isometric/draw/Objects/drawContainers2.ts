@@ -14,10 +14,10 @@ export function drawContainer2(entity: DynamicObject) {
     // Dimensiones del contenedor en el mundo isométrico.
     // La base es siempre 1x1 loseta.
 
-    const length =entity.size.length;
-    const width = entity.size.width;
+    const length =["SE","NW"].includes(entity.orientation)?entity.size.length:entity.size.width;
+    const width =["SE","NW"].includes(entity.orientation)?entity.size.width:entity.size.length;
     // La altura se toma del objeto, con un valor por defecto de 1.
-    const height = 1/2;
+    const height = entity.size.height||0.5;
 
     // Posición base del contenedor (esquina frontal inferior).
     const basePos: isoPosition = {...entity.position,z:entity.position.z};
@@ -29,11 +29,10 @@ export function drawContainer2(entity: DynamicObject) {
         { x: basePos.x + length/2, y: basePos.y + width/2 , z: basePos.z },// Sur
         { x: basePos.x-length/2,         y: basePos.y + width/2 , z: basePos.z },  //Oeste
         // techo
-
-        { x: basePos.x-length/2,         y: basePos.y-width/2 ,          z: basePos.z+0.5 },//Norte
-        { x: basePos.x + length/2, y: basePos.y-width/2 ,          z: basePos.z+0.5 }, //Este
-        { x: basePos.x + length/2, y: basePos.y + width/2 , z: basePos.z+0.5 },// Sur
-        { x: basePos.x-length/2,         y: basePos.y + width/2 , z: basePos.z+0.5 },  //Oeste
+        { x: basePos.x-length/2,         y: basePos.y-width/2 ,          z: basePos.z+height },//Norte
+        { x: basePos.x + length/2, y: basePos.y-width/2 ,          z: basePos.z+height }, //Este
+        { x: basePos.x + length/2, y: basePos.y + width/2 , z: basePos.z+height },// Sur
+        { x: basePos.x-length/2,         y: basePos.y + width/2 , z: basePos.z+height },  //Oeste
         
     ];
 
@@ -43,8 +42,7 @@ export function drawContainer2(entity: DynamicObject) {
                             .map(p => [p[0], p[1]+TILE_DEPTH_HEIGHT/4 * scale]);
                             
     // 3. Definir colores basados en el color de la entidad para dar un efecto 3D.
-    //entity.color = `hsla(2, 94.00%, 46.10%,1)`
-    const baseColor = entity.color||`hsl(0, 4.00%, 4.90%)`// Usar el color de la entidad o un azul por defecto.
+    const baseColor = entity.color||`#181fdd`// Usar el color de la entidad o un azul por defecto.
 
     const colors = {
         techo: baseColor,
@@ -78,33 +76,33 @@ export function drawContainer2(entity: DynamicObject) {
     //Techo
     ctx.beginPath();
         ctx.fillStyle = colors.techo //`hsla(${2}, ${94.00}%, ${46.10}%,1)`;
-        ctx.moveTo(screenPoints[4+0][0], screenPoints[4+0][1]); // v0
-        ctx.lineTo(screenPoints[4+1][0], screenPoints[4+1][1]); // v1
-        ctx.lineTo(screenPoints[4+2][0], screenPoints[4+2][1]); // v2
-        ctx.lineTo(screenPoints[4+3][0], screenPoints[4+3][1]); // v3
+        ctx.moveTo(screenPoints[4+0][0], screenPoints[4+0][1]); // p4
+        ctx.lineTo(screenPoints[4+1][0], screenPoints[4+1][1]); // p5
+        ctx.lineTo(screenPoints[4+2][0], screenPoints[4+2][1]); // p6
+        ctx.lineTo(screenPoints[4+3][0], screenPoints[4+3][1]); // p7
         ctx.closePath();
         ctx.fill();
     ctx.stroke();
 
 
-    // pared grande
+    // pared SW
     ctx.beginPath();
     ctx.fillStyle = colors.paredSW//`hsla(${2*0.80}, ${94.00*0.80}%, ${46.10*0.80}%,1)`;
-        ctx.moveTo(screenPoints[4+3][0], screenPoints[4+3][1]); // v0
-        ctx.lineTo(screenPoints[4+2][0], screenPoints[4+2][1]); // v1
-        ctx.lineTo(screenPoints[0+2][0], screenPoints[0+2][1]); // v2
-        ctx.lineTo(screenPoints[0+3][0], screenPoints[0+3][1]); // v3
+        ctx.moveTo(screenPoints[4+3][0], screenPoints[4+3][1]); // p7
+        ctx.lineTo(screenPoints[4+2][0], screenPoints[4+2][1]); // p6
+        ctx.lineTo(screenPoints[0+2][0], screenPoints[0+2][1]); // p2
+        ctx.lineTo(screenPoints[0+3][0], screenPoints[0+3][1]); // p3
         ctx.closePath();
         ctx.fill();
     ctx.stroke();
 
-    // pared pequeña
+    // pared SE
     ctx.beginPath();
         ctx.fillStyle = colors.paredSE//`hsla(${2*0.90}, ${94.00*0.90}%, ${46.10*0.90}%,1)`;
-        ctx.moveTo(screenPoints[4+1][0], screenPoints[4+1][1]); // v0
-        ctx.lineTo(screenPoints[0+1][0], screenPoints[0+1][1]); // v0
-        ctx.lineTo(screenPoints[0+2][0], screenPoints[0+2][1]); // v0
-        ctx.lineTo(screenPoints[4+2][0], screenPoints[4+2][1]); // v0
+        ctx.moveTo(screenPoints[4+1][0], screenPoints[4+1][1]); // p5
+        ctx.lineTo(screenPoints[0+1][0], screenPoints[0+1][1]); // p1
+        ctx.lineTo(screenPoints[0+2][0], screenPoints[0+2][1]); // p2
+        ctx.lineTo(screenPoints[4+2][0], screenPoints[4+2][1]); // p6
         ctx.closePath();
         ctx.fill();
     ctx.stroke();

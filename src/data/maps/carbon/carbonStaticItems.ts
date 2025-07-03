@@ -49,16 +49,17 @@ export const carbonStaticItems:Record<string,DynamicObject>=
         "container01":{
             floorType:"ground",
             type:"container",
-            size:{width:1/3,length:1},
+            size:{width:1/3,length:1,height:0.5},
             id:"container01",
             position:{
                 x:0.5,
                 y:0+(n-1)/3+1/(3*2),
-                z:groundLevel},
+                z:groundLevel+1
+            },
             positionFromServer:{
                 x:0.5,
                 y:0+(n-1)/3+1/(3*2),
-                z:groundLevel
+                z:groundLevel+1
             },
             orientation:"SE",
             color:`#e40e07`,
@@ -68,34 +69,36 @@ export const carbonStaticItems:Record<string,DynamicObject>=
         "container02":{
             floorType:"ground",
             type:"container",
-            size:{width:1/3,length:1},
+            size:{width:1/3,length:1,height:0.5},
             id:"container02",
             position:{
                 x:0.5,
                 y:1+(n+1-1)/3+1/(3*2),
-                z:groundLevel},
+                z:groundLevel+1},
             positionFromServer:{
                 x:0.5,
                 y:1+(n+1-1)/3+1/(3*2),
-                z:groundLevel
+                z:groundLevel+1
             },
             orientation:"SE",
             color:`#1313d5`,
-            info:{x:15,y:10,z:0},
+            info:{x:0.5,
+                y:1+(n+1-1)/3+1/(3*2),
+                z:groundLevel+1},
         },
         "container03":{
             floorType:"ground",
             type:"container",
-            size:{width:1/3,length:1},
+            size:{width:1/3,length:1,height:0.5},
             id:"container03",
             position:{
                 x:0.5,
                 y:2+(n+2-1)/3+1/(3*2),
-                z:groundLevel},
+                z:groundLevel+1},
             positionFromServer:{
                 x:0.5,
                 y:2+(n+2-1)/3+1/(3*2),
-                z:groundLevel
+                z:groundLevel+1
             },
             orientation:"SE",
             color:`#e40793`,

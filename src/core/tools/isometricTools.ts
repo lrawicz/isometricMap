@@ -64,15 +64,19 @@ export function isometricToScreen(isoPos: isoPosition):[number, number] {
  * @param maxZ La profundidad máxima a considerar.
  * @returns Un array de posibles posiciones isométricas (x, y, z).
  */
-export function screenToIsometric(screenPos: ScreenPosition, maxZ: number): IsometricPosition[] {
+export function screenToIsometric(
+  screenPos: ScreenPosition, 
+  maxZ: number,
+  steps:number=1
+): IsometricPosition[] {
   const possiblePositions: IsometricPosition[] = [];
 
-  for (let z = 0; z <= maxZ; z++) {
+  for (let z = 0; z <= maxZ; z=z+steps) {
     possiblePositions.push(screenToIsometricAtZ(screenPos, z));
   }
   return possiblePositions
 }
-function screenToIsometricAtZ(screenPos: ScreenPosition, z: number): IsometricPosition {
+export function screenToIsometricAtZ(screenPos: ScreenPosition, z: number): IsometricPosition {
   const adjustedScreenX: number = (screenPos.x + camera.x) / scale;
   const adjustedScreenY: number = (screenPos.y + camera.y) / scale;
 
@@ -97,8 +101,8 @@ function screenToIsometricAtZ(screenPos: ScreenPosition, z: number): IsometricPo
     (yForPlaneZ0 / TILE_HEIGHT_HALF - adjustedScreenX / TILE_WIDTH_HALF) / 2;
 
   // Redondear a las coordenadas de la grilla más cercanas
-  const roundedIsoX = Math.round(isoX);
-  const roundedIsoY = Math.round(isoY);
+  const roundedIsoX = isoX+0.5;
+  const roundedIsoY = isoY+0.5;
 
   return{ x: roundedIsoX, y: roundedIsoY, z: z };
 }
