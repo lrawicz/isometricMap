@@ -105,4 +105,5 @@ La función `universalDraw` en `core/isometric/draw/Objects/universalDraw.ts` es
 -   **Vite:** Como herramienta de construcción y servidor de desarrollo.
 -   **HTML5 Canvas:** Para el renderizado 2D.
 -   **Shoelace:** Biblioteca de componentes web para la interfaz de usuario.
+-   **Feature: Tablas** usar https://gridjs.io/
 -   **Axios:** Para realizar peticiones HTTP al backend.
