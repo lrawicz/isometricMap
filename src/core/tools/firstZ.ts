@@ -65,8 +65,8 @@ function checkSelectionForObjects(screen:{x:number,y:number}){
     if (foundObjects.length > 0) {
         // Ordenar los objetos encontrados para seleccionar el que está visualmente "más arriba" o "más cerca".
         const sortedFoundObjects = isoQuickSort(foundObjects)
-        console.log(`Object selected: ${sortedFoundObjects[0].id}`, sortedFoundObjects[0]);
-        userSelection.setObject(sortedFoundObjects[0]);
+        console.log(`Object selected: ${sortedFoundObjects[sortedFoundObjects.length-1].id}`, sortedFoundObjects[sortedFoundObjects.length-1]);
+        userSelection.setObject(sortedFoundObjects[sortedFoundObjects.length-1]);
         return true
     }else{
         console.log("No object selected");
