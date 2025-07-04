@@ -1,6 +1,5 @@
 import { camera, maxZoom, minZoom, scale } from "../isometric/camera";
 import { mapAdministrator } from "../isometric/singletons/mapAdministrator";
-import { JSONVisualizer_CameraInfo } from "../../ui/JSONVisualizer/JSONVisualizer";
 import { cameraInfo_visualizer } from "../../ui/JSONVisualizer2/JSONVisualizer2";
 
 export let logData: any = {}

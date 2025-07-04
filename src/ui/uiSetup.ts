@@ -5,5 +5,4 @@ import { JSONVisualizer2_loader } from './JSONVisualizer2/JSONVisualizer2';
 export function setupUI() {
     waterController_Loader()
     metaMapa_loader()
-    JSONVisualizer2_loader()
 }

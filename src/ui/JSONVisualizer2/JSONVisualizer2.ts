@@ -3,8 +3,6 @@ import '@shoelace-style/shoelace/dist/components/tab-group/tab-group.js'
 import '@shoelace-style/shoelace/dist/components/tab/tab.js'
 import '@shoelace-style/shoelace/dist/components/tab-panel/tab-panel.js'
 
-import waterControlsHTML from './JSONVisualizer2.html?raw'
-
 /**
  * Crea de forma recursiva una estructura DOM para visualizar un objeto, array o valor primitivo.
  * @param data El dato a visualizar.
@@ -72,7 +70,6 @@ export class JSONVisalizer2{
         slTab.setAttribute("placement",placement)
         slTab.id = `${this._divID}-tab-group`
         divDOM.appendChild(slTab);
-//
     }
     visualize(data:Record<string,any>){
         if(JSON.stringify(data) === JSON.stringify(this.lastValue)) return ;
@@ -102,12 +99,6 @@ export class JSONVisalizer2{
         })
     }
 
-}
-export function JSONVisualizer2_loader(){
-    const waterControlsContainer = document.getElementById('testing-controls-UI');
-    if (waterControlsContainer) {
-        waterControlsContainer.innerHTML = waterControlsHTML;
-    }
 }
 export const objectInfo_visualizer:JSONVisalizer2 = new JSONVisalizer2("objectInfo-UI")
 export const weatherInfo_visualizer:JSONVisalizer2 = new JSONVisalizer2("weatherInfo-UI")
