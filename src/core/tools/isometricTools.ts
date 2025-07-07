@@ -1,8 +1,8 @@
 import { maxZLevel } from "../../data/Zlevel";
 import { isometricCanvas } from "../canvas";
-import { camera, scale } from "../isometric/camera";
+import { camera } from "../isometric/singletons/camera";
 import { mapAdministrator } from "../isometric/singletons/mapAdministrator";
-import { isoPosition, DynamicObject, Orientation } from "../isometric/interfaces";
+import { isoPosition, DynamicObject } from "../isometric/interfaces";
 
 
 // Variables globales (ajusta según sea necesario)
@@ -50,8 +50,8 @@ export function isometricToScreen(isoPos: isoPosition):[number, number] {
   const screenY_with_Z: number = screenY_base - isoPos.z * TILE_DEPTH_HEIGHT;
 
   // Aplicar zoom y cámara
-  const finalScreenX: number = screenX_base * scale - camera.x;
-  const finalScreenY: number = screenY_with_Z * scale - camera.y;
+  const finalScreenX: number = screenX_base * camera.getActualValue().scale - camera.getActualValue().x;
+  const finalScreenY: number = screenY_with_Z * camera.getActualValue().scale - camera.getActualValue().y;
   return [finalScreenX,finalScreenY]
 }
 
@@ -77,8 +77,8 @@ export function screenToIsometric(
   return possiblePositions
 }
 export function screenToIsometricAtZ(screenPos: ScreenPosition, z: number,floor:boolean= false): IsometricPosition {
-  const adjustedScreenX: number = (screenPos.x + camera.x) / scale;
-  const adjustedScreenY: number = (screenPos.y + camera.y) / scale;
+  const adjustedScreenX: number = (screenPos.x + camera.getActualValue().x) / camera.getActualValue().scale;
+  const adjustedScreenY: number = (screenPos.y + camera.getActualValue().y) / camera.getActualValue().scale;
 
   // Considerar el desplazamiento Z para la Y de pantalla actual
   // screenY_with_Z = (isoX + isoY) * TILE_HEIGHT_HALF - z * TILE_DEPTH_HEIGHT  (original)
@@ -261,3 +261,13 @@ export function getAreaOfObject(entity:DynamicObject):areaOfObject{
     maxZ
   }
 }
+export function getScaleToFit(
+  imgW: number,
+  imgH: number,
+  targetW: number,
+  targetH: number
+) {
+  // Elegimos el factor más pequeño para no salirnos del rectángulo
+  return Math.min(targetW / imgW, targetH / imgH);
+}
+

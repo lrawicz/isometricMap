@@ -7,10 +7,8 @@ import { drawContainer } from "./Objects/drawContainer";
 import { drawGrua } from "./Objects/drawGrua";
 import { drawMaterial } from "./Objects/drawMaterial";
 import { drawMontacargars } from "./Objects/drawMontacargas";
-import { drawSelection } from "./Objects/drawSelection";
 import { drawTruck } from "./Objects/drawTruck";
 import { drawWood } from "./Objects/drawWood";
-import { globalConfig } from "../../../globalConfig"
 import { drawTileOld } from "./Objects/drawTileOld";
 import { drawTile } from "./Objects/drawTile";
 import { drawContainer2 } from "./Objects/drawContainers2";

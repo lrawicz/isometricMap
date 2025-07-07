@@ -1,10 +1,10 @@
 import { mapBufferCtx } from "../../../canvas"; // Cambiado a mapBufferCtx
 import { isometricToScreen } from "../../../tools/isometricTools";
-import { getScaleToFit } from "../../../tools/math";
+import { getScaleToFit } from "../../../tools/isometricTools";
 import { ObjAdministrator } from "../../singletons/objectAdministrator";
-import { tileRealSize } from "../../tileSize";
 import { DynamicObject } from "../../interfaces";
-
+import { camera } from "../../singletons/camera";
+const tileRealSize=():number=>{return 128 * camera.getActualValue().scale}
 
 export function drawTileOld(
   entity:DynamicObject,

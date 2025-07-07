@@ -5,7 +5,7 @@ import { ObjAdministrator } from "./objectAdministrator"
 import { DynamicObject } from "../interfaces"
 import { userSelection } from "./UserSelection"
 import { getVisibleIsometricRange } from "../../tools/isometricTools"
-import { camera, setCameraDirty, setScale } from "../camera"
+import { camera } from "./camera"
 import { drawInfo } from "../../menu/menu"
 
 export type map2D = (null | string)[][]
@@ -97,7 +97,7 @@ class MapAdministrator {
 
         this.activeMap = this.allMaps[this.indexMap];
         ObjAdministrator.addZLevelToObjects()
-        setCameraDirty();
+        camera.isCameraDirty = true;
 
     }
     drawActiveMap(){
@@ -141,10 +141,12 @@ class MapAdministrator {
         } else {
             console.error(`Mapa no encontrado: ${mapId}`);
         }
-        camera.x = this.cameraPositionPerMap[mapId].position.x
-        camera.y = this.cameraPositionPerMap[mapId].position.y
-        setScale(this.cameraPositionPerMap[mapId].scale)
-        setCameraDirty();
+        camera.MoveCameraDirectly({
+            x:this.cameraPositionPerMap[mapId].position.x,
+            y:this.cameraPositionPerMap[mapId].position.y
+        })
+        camera.MoveCameraDirectly({scale:this.cameraPositionPerMap[mapId].scale})
+        camera.isCameraDirty= true
         ObjAdministrator.fetch()
         drawInfo()
     }

@@ -1,5 +1,11 @@
 export type Orientation = "NW" | "NE" | "SE" | "SW";
 
+export interface cameraProps{
+  x:number,
+  y:number,
+  scale:number
+}
+
 export interface isoPosition{
   x:number,
   y:number,

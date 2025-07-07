@@ -1,4 +1,4 @@
-import { setCameraDirty } from "./isometric/camera";
+import { camera } from "./isometric/singletons/camera";
 
 export const isometricCanvas = document.getElementById("portCanvas") as HTMLCanvasElement;
 export const isometricCtx = isometricCanvas.getContext("2d")!;
@@ -38,5 +38,5 @@ export function resizeAllCanvas(){
     _configureCanvas(mapBufferCanvas, mapBufferCtx, window.innerWidth, window.innerHeight * divisionPantalla);
 
     // Forzar un redibujado del mapa la próxima vez que se renderice
-    setCameraDirty();
+    camera.isCameraDirty = true;
   }

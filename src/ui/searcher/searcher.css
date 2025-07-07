@@ -1,0 +1,31 @@
+#searcher-controls-UI{
+  display: block; 
+  position: absolute;
+  top:1vw;
+  height: 2vw;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1rem;
+  opacity: 0.8;
+}
+#search-result-item{
+  background: black;
+}
+
+.search-results-container {
+    /* Estilos para que se vea como un menú desplegable */
+    display: none;
+    position: absolute;
+    width: 80%;
+    background-color: var(--sl-color-neutral-0);
+    border: 1px solid var(--sl-color-neutral-300);
+    border-top: none;
+    box-shadow: var(--sl-shadow-large);
+
+    left: 50%;
+    transform: translateX(-50%);
+
+    /* --- Control de Scroll --- */
+    max-height: 40vh; /* Altura máxima antes de mostrar el scroll. ¡Puedes ajustar este valor! */
+    overflow-y: auto;  /* Muestra el scroll vertical solo cuando el contenido excede max-height */
+}

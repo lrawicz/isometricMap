@@ -1,4 +1,4 @@
-import { camera, maxZoom, minZoom, scale, setScale, zoomSpeed, setCameraDirty } from "./camera";
+import { camera } from "./singletons/camera";
 import { mapAdministrator } from "./singletons/mapAdministrator";
 import { getFirstZFromMap } from "../tools/firstZ";
 import { drawInfo } from "../menu/menu";
@@ -66,11 +66,9 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
 
     canvas.addEventListener("mousemove", (e) => {
         if (!isPointerDown || activePointerType !== 'mouse' || !isPanning) return;
-
         const currentMousePosition = { x: e.clientX, y: e.clientY };
         const deltaX = currentMousePosition.x - lastPanPosition.x;
         const deltaY = currentMousePosition.y - lastPanPosition.y;
-
         if (!pointerMovedSignificantly) {
             const dx = Math.abs(currentMousePosition.x - pointerDragStart.x);
             const dy = Math.abs(currentMousePosition.y - pointerDragStart.y);
@@ -78,17 +76,15 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
                 pointerMovedSignificantly = true;
             }
         }
-
-        camera.x -= deltaX;
-        camera.y -= deltaY;
-        setCameraDirty();
+        camera.MoveCameraDirectly({x:camera.getActualValue().x-deltaX,y:camera.getActualValue().y-deltaY})
+        camera.isCameraDirty = true
 
         lastPanPosition = currentMousePosition;
     });
 
     canvas.addEventListener("mouseleave", (e) => {
         if (activePointerType === 'mouse') {
-            isPointerDown = false;
+            //isPointerDown = false;
             isPanning = false;
             activePointerType = null;
         }
@@ -104,24 +100,25 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
         // 2. Calcular coordenadas del "mundo proyectado no escalado" bajo el cursor ANTES del zoom
         // screen_coord = world_proj_coord * current_scale - camera_coord
         // world_proj_coord = (screen_coord + camera_coord) / current_scale
-        const worldProjX_at_mouse_before_zoom = (mouseX + camera.x) / scale;
-        const worldProjY_at_mouse_before_zoom = (mouseY + camera.y) / scale;
+        const worldProjX_at_mouse_before_zoom = (mouseX + camera.getActualValue().x) / camera.getActualValue().scale;
+        const worldProjY_at_mouse_before_zoom = (mouseY + camera.getActualValue().y) / camera.getActualValue().scale;
         
         // 3. Cambiar scale
-        const delta = zoomSpeed * e.deltaY;
-        const oldScale = scale;
-        const newGlobalScale = Math.min(Math.max(oldScale - delta, minZoom), maxZoom);
+        const delta = camera.zoomSpeed * e.deltaY;
+        const oldScale = camera.getActualValue().scale;
+        const newGlobalScale = Math.min(Math.max(oldScale - delta, camera.minZoom), camera.maxZoom);
 
         if (newGlobalScale !== oldScale) {
             // 4. Ajustar la cámara para que el punto del mundo bajo el mouse permanezca bajo el mouse
             // mouseX = worldProjX_at_mouse_before_zoom * newGlobalScale - new_camera.x
             // new_camera.x = worldProjX_at_mouse_before_zoom * newGlobalScale - mouseX
-            camera.x = worldProjX_at_mouse_before_zoom * newGlobalScale - mouseX;
-            camera.y = worldProjY_at_mouse_before_zoom * newGlobalScale - mouseY;
-            
+            camera.MoveCameraDirectly({
+                    x:worldProjX_at_mouse_before_zoom * newGlobalScale - mouseX,
+                    y:worldProjY_at_mouse_before_zoom * newGlobalScale - mouseY
+                })
             // 5. Actualizar scale
-            setScale(newGlobalScale);
-            setCameraDirty();
+            camera.MoveCameraDirectly({scale:newGlobalScale})
+            camera.isCameraDirty = true
             drawInfo()
         }
     },{ passive: false }); // passive: false es necesario para preventDefault
@@ -145,7 +142,7 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
             pointerMovedSignificantly = true; // Pinching siempre es un movimiento significativo
 
             initialPinchDistance = calculateDistance(e.touches[0], e.touches[1]);
-            baseScaleAtPinchStart = scale;
+            baseScaleAtPinchStart = camera.getActualValue().scale;
 
             const rect = canvas.getBoundingClientRect();
             const t0Screen = { x: e.touches[0].clientX - rect.left, y: e.touches[0].clientY - rect.top };
@@ -153,8 +150,8 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
             const midScreen = calculateMidpoint(t0Screen, t1Screen);
 
             pinchStartFocusWorld = {
-                x: (midScreen.x + camera.x) / scale,
-                y: (midScreen.y + camera.y) / scale,
+                x: (midScreen.x + camera.getActualValue().x) / camera.getActualValue().scale,
+                y: (midScreen.y + camera.getActualValue().y) / camera.getActualValue().scale,
             };
         }
     }, { passive: false });
@@ -176,9 +173,8 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
                     pointerMovedSignificantly = true;
                 }
             }
-            camera.x -= deltaX;
-            camera.y -= deltaY;
-            setCameraDirty();
+            camera.MoveCameraDirectly({x:camera.getActualValue().x - deltaX,y:camera.getActualValue().y - deltaY})
+            camera.isCameraDirty = true;
             lastPanPosition = currentTouchPosition;
 
         } else if (isPinching && e.touches.length >= 2) {
@@ -186,18 +182,20 @@ export function setupCameraControls(canvas: HTMLCanvasElement) {
             if (initialPinchDistance > 0) {
                 const scaleMultiplier = currentPinchDist / initialPinchDistance;
                 let newGlobalScale = baseScaleAtPinchStart * scaleMultiplier;
-                newGlobalScale = Math.min(Math.max(newGlobalScale, minZoom), maxZoom);
+                newGlobalScale = Math.min(Math.max(newGlobalScale, camera.minZoom), camera.maxZoom);
 
-                if (newGlobalScale !== scale) {
+                if (newGlobalScale !== camera.getActualValue().scale) {
                     const rect = canvas.getBoundingClientRect();
                     const t0Screen = { x: e.touches[0].clientX - rect.left, y: e.touches[0].clientY - rect.top };
                     const t1Screen = { x: e.touches[1].clientX - rect.left, y: e.touches[1].clientY - rect.top };
                     const currentMidScreen = calculateMidpoint(t0Screen, t1Screen);
 
-                    camera.x = pinchStartFocusWorld.x * newGlobalScale - currentMidScreen.x;
-                    camera.y = pinchStartFocusWorld.y * newGlobalScale - currentMidScreen.y;
-                    setScale(newGlobalScale);
-                    setCameraDirty();
+                    camera.MoveCameraDirectly({
+                        x:pinchStartFocusWorld.x * newGlobalScale - currentMidScreen.x,
+                        y: pinchStartFocusWorld.y * newGlobalScale - currentMidScreen.y
+                    })
+                    camera.MoveCameraDirectly({scale:newGlobalScale})
+                    camera.isCameraDirty = true
                 }
             }
         }

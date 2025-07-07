@@ -1,11 +1,7 @@
 import { isometricCanvas, isometricCtx, resizeAllCanvas, mapBufferCanvas, mapBufferCtx } from "./core/canvas";
-// Shoelace
-import '@shoelace-style/shoelace/dist/themes/light.css';
-import '@shoelace-style/shoelace/dist/themes/dark.css';
-import { setBasePath } from '@shoelace-style/shoelace/dist/utilities/base-path.js';
 
 import { drawInfo } from "./core/menu/menu";
-import { getIsCameraDirty, clearCameraDirty } from "./core/isometric/camera";
+import {  camera } from "./core/isometric/singletons/camera";
 import { setupCameraControls } from "./core/isometric/events";
 import { mapAdministrator } from "./core/isometric/singletons/mapAdministrator";
 import { ObjAdministrator } from "./core/isometric/singletons/objectAdministrator";
@@ -36,9 +32,6 @@ async function start() {
     // Detecta la preferencia de tema del sistema operativo y aplica el tema de Shoelace.
     document.documentElement.classList.add('sl-theme-dark');
     // Nota: No es necesario añadir 'sl-theme-light' porque es el tema por defecto.
-
-    // Apunta a la carpeta de assets de Shoelace en node_modules
-    setBasePath('/node_modules/@shoelace-style/shoelace/dist/');
 
     LoaderSystem.show('Iniciando Puerto Isométrico...');
     // Intentar bloquear la orientación a horizontal
@@ -90,7 +83,7 @@ async function loop() {
   //drawInfo();
 
   // 1. Si la cámara ha cambiado, redibujar el mapa de tiles en el buffer
-  if (getIsCameraDirty()) {
+  if (camera.isCameraDirty) {
     const bufferLogicalWidth = mapBufferCanvas.width / dpr;
     const bufferLogicalHeight = mapBufferCanvas.height / dpr;
     mapBufferCtx.clearRect(0, 0, bufferLogicalWidth, bufferLogicalHeight);
@@ -98,7 +91,7 @@ async function loop() {
     mapBufferCtx.fillRect(0, 0, bufferLogicalWidth, bufferLogicalHeight);
     mapAdministrator.drawActiveMap();
     drawInfo()
-    clearCameraDirty(); // Marcar como "limpio"
+    camera.isCameraDirty = false;
   }
 
   // 2. Limpiar el canvas principal y dibujar el buffer en él
@@ -112,6 +105,7 @@ async function loop() {
   userSelection.drawSquere()
   ObjAdministrator.drawObjects();
   userSelection.drawArrow()
+  camera.updateActualValue()
   //menu
   setTimeout(() => {
     requestAnimationFrame(loop);

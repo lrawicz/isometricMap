@@ -1,7 +1,7 @@
 import { isometricCtx } from "../../../canvas";
 import { shadeColor } from "../../../tools/color";
 import { isometricToScreen, TILE_DEPTH_HEIGHT } from "../../../tools/isometricTools";
-import { scale } from "../../camera";
+import { camera } from "../../singletons/camera";
 import { DynamicObject, isoPosition } from "../../interfaces";
 
 /**
@@ -39,7 +39,7 @@ export function drawContainer2(entity: DynamicObject) {
     // 2. Proyectar los 8 vértices a coordenadas de pantalla 2D.
     const screenPoints = vertices
                             .map(v => isometricToScreen(v))
-                            .map(p => [p[0], p[1]+TILE_DEPTH_HEIGHT/4 * scale]);
+                            .map(p => [p[0], p[1]+TILE_DEPTH_HEIGHT/4 * camera.getActualValue().scale]);
                             
     // 3. Definir colores basados en el color de la entidad para dar un efecto 3D.
     const baseColor = entity.color||`#181fdd`// Usar el color de la entidad o un azul por defecto.
@@ -53,8 +53,8 @@ export function drawContainer2(entity: DynamicObject) {
     ctx.save();
 
 
-
-    ctx.lineWidth = 1*scale; // Grosor de la línea para los bordes
+    
+    ctx.lineWidth = 1*camera.getActualValue().scale; // Grosor de la línea para los bordes
     ctx.strokeStyle = "black";
 
     // 4. Dibujar las caras visibles.

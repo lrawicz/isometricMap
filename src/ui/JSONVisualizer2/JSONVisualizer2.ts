@@ -1,7 +1,4 @@
 import "./JSONVisualizer2.css";
-import '@shoelace-style/shoelace/dist/components/tab-group/tab-group.js'
-import '@shoelace-style/shoelace/dist/components/tab/tab.js'
-import '@shoelace-style/shoelace/dist/components/tab-panel/tab-panel.js'
 
 /**
  * Crea de forma recursiva una estructura DOM para visualizar un objeto, array o valor primitivo.

@@ -1,10 +1,9 @@
 import { isometricCtx, mapBufferCtx } from "../../../canvas";
 import { isometricToScreen, TILE_HEIGHT_HALF, TILE_WIDTH_HALF } from "../../../tools/isometricTools"; // Importar constantes de tile
-import { getScaleToFit } from "../../../tools/math";
+import { getScaleToFit } from "../../../tools/isometricTools";
+import { camera } from "../../singletons/camera";
 import { isoPosition, DynamicObject, Orientation, Frame } from "../../interfaces";
-import { scale as cameraScale } from "../../camera"; // Importar scale de la cámara
 import { ObjAdministrator } from "../../singletons/objectAdministrator";
-import { drawSquere } from "./drawSquere";
 
 export interface universalDrawOptions {
         sprite:string,
@@ -31,7 +30,7 @@ export function universalDraw(
     const scale ={
         toFitCube: 0,
         object: optionsToUse.reEscale||1,
-        camera: cameraScale    
+        camera: camera.getActualValue().scale
     }    
     // Eliminar hardcoding para pruebas
     const spriteSheetJSON = ObjAdministrator.spriteSheetJSON[entity.type]

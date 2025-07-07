@@ -2,7 +2,7 @@ import { groundLevel, getWaterLevel } from "../../../data/Zlevel"
 import { objectInfo_visualizer } from "../../../ui/JSONVisualizer2/JSONVisualizer2"
 import { isometricCtx } from "../../canvas"
 import { getAreaOfObject_inScreen, TILE_DEPTH_HEIGHT } from "../../tools/isometricTools"
-import { scale } from "../camera"
+import { camera } from "./camera"
 import { universalDraw,universalDrawOptions } from "../draw/Objects/universalDraw"
 import { DynamicObject, isoPosition } from "../interfaces"
 import { mapAdministrator } from "./mapAdministrator"
@@ -107,11 +107,10 @@ class UserSelection {
         if(!this.selection) return null
         let area:[number, number][] = 
             getAreaOfObject_inScreen(this.selection)
-            .map((item)=>([item[0] ,item[1] +TILE_DEPTH_HEIGHT/4 * scale]))
-        
+            .map((item)=>([item[0] ,item[1] +TILE_DEPTH_HEIGHT/4 * camera.getActualValue().scale]))
         
             isometricCtx.beginPath();
-            isometricCtx.lineWidth = 15 * scale;
+            isometricCtx.lineWidth = 15 * camera.getActualValue().scale;
             isometricCtx.strokeStyle = 'hsla(2, 94.00%, 46.10%, 0.51)';
             isometricCtx.fillStyle = 'hsla(64, 75.50%, 46.50%, 0.5)'; 
             isometricCtx.moveTo(area[0][0], area[0][1]); 

@@ -1,8 +1,9 @@
 import { WC_loader as waterController_Loader } from './waterControl/waterControler';
 import  { metaMapa_loader } from './metaMapa/metaMapa';
-import { JSONVisualizer2_loader } from './JSONVisualizer2/JSONVisualizer2';
+import { searcher_loader } from './searcher/searcher';
 
 export function setupUI() {
-    waterController_Loader()
+    // waterController_Loader()
+    searcher_loader()
     metaMapa_loader()
 }
