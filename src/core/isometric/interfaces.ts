@@ -25,7 +25,7 @@ export interface DynamicObject{
     position:isoPosition
     positionFromServer:isoPosition
     id:string,
-    hasContainer?:number,
+    containers?:Omit<DynamicObject, "orientation"|"position" | "positionFromServer">[];
     hasWood?:number
     size:isoSize,
     type:"sand"|"floor"|"boat"

@@ -1,5 +1,4 @@
 import { DynamicObject } from "../../../core/isometric/interfaces"
-import { groundLevel } from "../../Zlevel"
 
 export const generalStaticItems:Record<string,DynamicObject>= {
     "grua01":{
@@ -41,6 +40,36 @@ export const generalStaticItems:Record<string,DynamicObject>= {
         positionFromServer:{x:73.5,y:125.5,z:0},
         orientation:"SE",
         info:null,
+    },
+    "truckTest":{
+        floorType:"ground",
+        type:"truck",
+        size:{width:1,length:4,height:1},
+        id:"truckTest",
+        position:{x:73.5,y:40.5,z:0},
+        positionFromServer:{x:73.5,y:40.5,z:0},
+        info:{
+            containers:["container01","container02"]
+        },
+        orientation:"SE",
+        containers:[
+            {
+                floorType:"ground",
+                type:"container",
+                size:{width:1/3,length:1,height:1/2},
+                id:"container01",
+                color:"#FF0000",
+                info:null,
+            },
+            {
+                floorType:"ground",
+                type:"container",
+                size:{width:1/3,length:1,height:1/2},
+                id:"container02",
+                color:"#0000FF",
+                info:null,
+            }
+        ],
     },
 
 }

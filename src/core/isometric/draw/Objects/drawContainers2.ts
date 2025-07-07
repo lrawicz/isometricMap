@@ -10,7 +10,6 @@ import { DynamicObject, isoPosition } from "../../interfaces";
  * @param entity El objeto dinámico a dibujar, que contiene la posición y el tamaño.
  */
 export function drawContainer2(entity: DynamicObject) {
-
     // Dimensiones del contenedor en el mundo isométrico.
     // La base es siempre 1x1 loseta.
 
