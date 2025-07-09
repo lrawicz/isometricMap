@@ -1,8 +1,8 @@
 //min 0 max N
 
 // export const waterLevel:number = 2
-export const groundLevel: number = 4 //start at 0
-export const maxZLevel: number = Math.max(5,groundLevel+4) //start at 0
+export let groundLevel: number = 4 //start at 0
+export let maxZLevel: number = Math.max(5,groundLevel+4) //start at 0
 
 let _waterLevel: number = 3;
 const callbacks: (() => void)[] = [];

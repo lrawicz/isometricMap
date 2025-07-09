@@ -135,11 +135,7 @@ class objectAdministrator{
     addZLevelToObjects(){
         Object.entries(this.totalObj).map((value:[string,DynamicObject],index:number)=>{
             const movObj:DynamicObject = value[1]
-            let z = movObj.floorType==="ground"?(movObj.positionFromServer.z||0)+groundLevel:
-                    movObj.floorType==="water"?(movObj.positionFromServer.z||0)+getWaterLevel():
-                    0
-                    z++; // Visual layer is one above the ground/water level
-            movObj.position.z = z; // Store the calculated Z in the object's position
+            let z = movObj.positionFromServer.z
         })
     }
     getAllMovingObjects(){
@@ -150,8 +146,10 @@ class objectAdministrator{
         //re set position for flow movement
         const diffX = Math.abs(entity.position.x-entity.positionFromServer.x)/ (globalConfig.FPS*1/2)
         const diffY = Math.abs(entity.position.y-entity.positionFromServer.y)/ (globalConfig.FPS*1/2)
+        const diffZ = Math.abs(entity.position.z-entity.positionFromServer.z)/ (globalConfig.FPS*1/2)
         entity.position.x += entity.position.x>= entity.positionFromServer.x?-diffX :diffX 
         entity.position.y += (entity.position.y>= entity.positionFromServer.y)?-diffY :diffY
+        entity.position.z += (entity.position.z>= entity.positionFromServer.z)?-diffZ :diffZ
         entity.sorting =           entity.position.z *1000 
                         + (entity.position.superZ??0) *100
                         + (entity.position.x)         * 10
