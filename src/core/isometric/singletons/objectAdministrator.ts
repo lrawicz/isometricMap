@@ -1,5 +1,4 @@
 import axios from "../../../../node_modules/axios/index";
-import { groundLevel, getWaterLevel } from "../../../data/Zlevel";
 import { mapAdministrator } from "./mapAdministrator";
 import {DynamicObject, SpriteJSONData} from "../interfaces"
 import { carSpriteSheetJSON } from "../../../spritesheetJson/car";
@@ -141,19 +140,24 @@ class objectAdministrator{
     getAllMovingObjects(){
         return this.totalObj
     }
+    calculateFlowPosition(entity:DynamicObject){
+      //re set position for flow movement
+      const diffX = Math.abs(entity.position.x-entity.positionFromServer.x)/ (globalConfig.FPS*1/2)
+      const diffY = Math.abs(entity.position.y-entity.positionFromServer.y)/ (globalConfig.FPS*1/2)
+      const diffZ = Math.abs(entity.position.z-entity.positionFromServer.z)/ (globalConfig.FPS*1/2)
+      entity.position.x += entity.position.x>= entity.positionFromServer.x?-diffX :diffX 
+      entity.position.y += (entity.position.y>= entity.positionFromServer.y)?-diffY :diffY
+      entity.position.z += (entity.position.z>= entity.positionFromServer.z)?-diffZ :diffZ
+    }
     drawObjects(){
       Object.values(this.totalObj).map((entity:DynamicObject)=>{
-        //re set position for flow movement
-        const diffX = Math.abs(entity.position.x-entity.positionFromServer.x)/ (globalConfig.FPS*1/2)
-        const diffY = Math.abs(entity.position.y-entity.positionFromServer.y)/ (globalConfig.FPS*1/2)
-        const diffZ = Math.abs(entity.position.z-entity.positionFromServer.z)/ (globalConfig.FPS*1/2)
-        entity.position.x += entity.position.x>= entity.positionFromServer.x?-diffX :diffX 
-        entity.position.y += (entity.position.y>= entity.positionFromServer.y)?-diffY :diffY
-        entity.position.z += (entity.position.z>= entity.positionFromServer.z)?-diffZ :diffZ
-        entity.sorting =           entity.position.z *1000 
-                        + (entity.position.superZ??0) *100
-                        + (entity.position.x)         * 10
-                        + (entity.position.y)         *  1
+        this.calculateFlowPosition(entity)
+        entity.sorting =
+                        + (entity.position.superZ||0) *10000
+                        + entity.position.z            *1000 
+                        + (entity.position.subZ||0)     *100
+                        + (entity.position.x)           * 10
+                        + (entity.position.y)           *  1
       })
       const sorted = isoQuickSort(Object.values(this.totalObj))
       const visibleRange = getVisibleIsometricRange(8)

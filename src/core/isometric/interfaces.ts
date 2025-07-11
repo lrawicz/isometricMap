@@ -7,10 +7,11 @@ export interface cameraProps{
 }
 
 export interface isoPosition{
-  x:number,
-  y:number,
-  z:number,
   superZ?:number
+  z:number,
+  subZ?:number
+  y:number,
+  x:number,
 }
 export interface isoSize {
   /** Nº de losetas desde la popa hasta la proa [LARGO]                       */
@@ -24,8 +25,9 @@ export interface isoSize {
 export interface DynamicObject{
     position:isoPosition
     positionFromServer:isoPosition
+    originalPositionFromServer?:isoPosition
     id:string,
-    containers?:Omit<DynamicObject, "orientation"|"position" | "positionFromServer">[];
+    childs?:Omit<DynamicObject, "orientation"|"position" | "positionFromServer">[];
     hasWood?:number
     size:isoSize,
     type:"sand"|"floor"|"boat"
@@ -39,7 +41,9 @@ export interface DynamicObject{
     spriteSelected?:string,
     sorting?:number,
     nonInteractive?:boolean,
-    color?:string
+    color?:string,
+    childList?:string[],
+    hasParent?:boolean,
 }
 export interface staticObject{
   position:isoPosition
