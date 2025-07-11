@@ -23,28 +23,40 @@ export interface isoSize {
 }
 
 export interface DynamicObject{
-    position:isoPosition
-    positionFromServer:isoPosition
-    originalPositionFromServer?:isoPosition
     id:string,
-    childs?:Omit<DynamicObject, "orientation"|"position" | "positionFromServer">[];
-    hasWood?:number
-    size:isoSize,
     type:"sand"|"floor"|"boat"
         |"car"|"montacargas"|"grua"
         |"carbon"|"container"|"truck"
         |"wood"|"barrera"|"casita"|"selection"
         |"barrera"|"casita"
-    floorType:"ground"|"water"|null
-    orientation:Orientation
+    spriteSelected?:string, //will be removed
+
+    
+    //postion & size
+    originalPositionFromServer?:isoPosition //TODO
+    positionFromServer:isoPosition
+    position:isoPosition
+    size:isoSize,
+
+    //rotation & orientation
+    rotation?:number,
+    rotationFromServer?:number
+    orientation:Orientation //will be removed
+
+    //childs
+    hasParent?:boolean,
+    childList?:string[],
+    childs?:Omit<DynamicObject, "orientation"|"position" | "positionFromServer">[]; //will be removed
+    hasWood?:number
+
+    
     info?:Record<string,any>|null
-    spriteSelected?:string,
     sorting?:number,
     nonInteractive?:boolean,
     color?:string,
-    childList?:string[],
-    hasParent?:boolean,
-}
+
+    floorType:"ground"|"water"|null //will be removed
+  }
 export interface staticObject{
   position:isoPosition
   spriteJSON:SpriteJSONData

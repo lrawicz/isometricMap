@@ -1,7 +1,7 @@
 import { DynamicObject } from "../../interfaces";
 import { universalDraw, universalDrawOptions } from "./universalDraw";
 
-export function drawContainer(entity:DynamicObject){
+export function drawContainer_old(entity:DynamicObject){
    let options:universalDrawOptions={
       position:{...entity.position},
       sprite:entity.spriteSelected||"non-selected",

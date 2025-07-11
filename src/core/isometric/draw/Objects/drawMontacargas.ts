@@ -1,6 +1,6 @@
 import { DynamicObject } from "../../interfaces";
 import { ObjAdministrator } from "../../singletons/objectAdministrator";
-import { drawContainer2 } from "./drawContainers2";
+import { drawContainer } from "./drawContainers";
 import { universalDraw, universalDrawOptions } from "./universalDraw";
 
 export function drawMontacargars(entity:DynamicObject){
@@ -12,7 +12,7 @@ export function drawMontacargars(entity:DynamicObject){
     }
     if(entity.childList!==undefined){
         entity.childList.map((childId:string)=>{
-            drawContainer2(ObjAdministrator.getAllMovingObjects()[childId])
+            drawContainer(ObjAdministrator.getAllMovingObjects()[childId])
         })
     }
     universalDraw(entity,options)

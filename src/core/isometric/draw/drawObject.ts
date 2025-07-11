@@ -3,7 +3,7 @@ import { drawBarrera } from "./Objects/drawBarrera";
 import { drawBoat } from "./Objects/drawBoat";
 import { drawCar } from "./Objects/drawCar";
 import { drawCasita } from "./Objects/drawCasita";
-import { drawContainer } from "./Objects/drawContainer";
+import { drawContainer_old } from "./Objects/drawContainer_old";
 import { drawGrua } from "./Objects/drawGrua";
 import { drawMaterial } from "./Objects/drawMaterial";
 import { drawMontacargars } from "./Objects/drawMontacargas";
@@ -11,7 +11,7 @@ import { drawTruck } from "./Objects/drawTruck";
 import { drawWood } from "./Objects/drawWood";
 import { drawTileOld } from "./Objects/drawTileOld";
 import { drawTile } from "./Objects/drawTile";
-import { drawContainer2 } from "./Objects/drawContainers2";
+import { drawContainer } from "./Objects/drawContainers";
 
 export function drawObject(entity:DynamicObject){
     if(entity.hasParent) return null;
@@ -28,9 +28,9 @@ export function drawObject(entity:DynamicObject){
             break;
         case "container":
             if (entity.color) {
-                drawContainer2(entity)
-            }else{
                 drawContainer(entity)
+            }else{
+                drawContainer_old(entity)
             }
             break;
         case "truck":
