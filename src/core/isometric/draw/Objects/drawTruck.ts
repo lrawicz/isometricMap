@@ -1,7 +1,7 @@
 import { areaOfObject, getAreaOfObject } from "../../../tools/isometricTools";
 import {  DynamicObject } from "../../interfaces";
 import { ObjAdministrator } from "../../singletons/objectAdministrator";
-import { drawContainer2 } from "./drawContainers2";
+import { drawContainer } from "./drawContainers";
 import { universalDraw, universalDrawOptions } from "./universalDraw";
 export function drawTruck(entity: DynamicObject) {
     let drawContainerID:string|null = null
@@ -73,11 +73,11 @@ export function drawTruck(entity: DynamicObject) {
                 break;
         }
         universalDraw(entity,options);
-        
+
         //draw containers
         entity.childList?.map((childID:string)=>{
             if(ObjAdministrator.getAllMovingObjects()[childID].type ==="container")
-                drawContainer2(ObjAdministrator.getAllMovingObjects()[childID])
+                drawContainer(ObjAdministrator.getAllMovingObjects()[childID])
         })
     }}} 
 
