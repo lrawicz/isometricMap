@@ -14,6 +14,7 @@ import { drawTile } from "./Objects/drawTile";
 import { drawContainer2 } from "./Objects/drawContainers2";
 
 export function drawObject(entity:DynamicObject){
+    if(entity.hasParent) return null;
     switch(entity.type){
         case "floor":
             drawTile(entity)
