@@ -1,4 +1,6 @@
 import { DynamicObject } from "../../interfaces";
+import { ObjAdministrator } from "../../singletons/objectAdministrator";
+import { drawContainer2 } from "./drawContainers2";
 import { universalDraw, universalDrawOptions } from "./universalDraw";
 
 export function drawMontacargars(entity:DynamicObject){
