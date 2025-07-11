@@ -45,7 +45,7 @@ export function drawSelection(entity: DynamicObject) {
     options.sprite = "arrow"
     options.position.y = entity.position.y+(entityArea.minY+entityArea.maxY)/2
     options.position.x = entity.position.x +(entityArea.minX+entityArea.maxX)/2
-    options.position.superZ = 1
+    options.position.subZ = 1
     universalDraw(entity, options)
 
 }

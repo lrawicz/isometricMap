@@ -133,7 +133,7 @@ class UserSelection {
         options.sprite = "arrow"
         options.position.y = this.selection.position.y//+(entityArea.minY+entityArea.maxY)/2
         options.position.x = this.selection.position.x //+(entityArea.minX+entityArea.maxX)/2
-        options.position.superZ = 1
+        options.position.subZ = 1
         universalDraw(this.selection, options)
     }
 }
