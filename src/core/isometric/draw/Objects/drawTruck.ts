@@ -1,9 +1,10 @@
 import { areaOfObject, getAreaOfObject } from "../../../tools/isometricTools";
 import {  DynamicObject } from "../../interfaces";
+import { ObjAdministrator } from "../../singletons/objectAdministrator";
 import { drawContainer2 } from "./drawContainers2";
 import { universalDraw, universalDrawOptions } from "./universalDraw";
 export function drawTruck(entity: DynamicObject) {
-    let drawContainer:Omit<DynamicObject, "orientation"|"position" | "positionFromServer">|null = null
+    let drawContainerID:string|null = null
     const options:universalDrawOptions={
         position:{x:0,y:0,z:entity.position.z},
         sprite:"base",
@@ -20,7 +21,7 @@ export function drawTruck(entity: DynamicObject) {
             z:entity.position.z + z
         }
         options.sprite = "bodyEmpty"
-        drawContainer = null
+        drawContainerID = null
         switch(entity.orientation){
             case "NW":
                 if(x===entityArea.minX){
@@ -32,13 +33,6 @@ export function drawTruck(entity: DynamicObject) {
                     options.sprite ="bodyWood"
                     universalDraw(entity,options);
                     continue
-                }
-
-                if((!!entity.containers && 
-                    (x-entityArea.minX<=(entity.containers.length)))){
-                    const ContainerIndex = (Math.abs(x-entityArea.minX-1))
-                    console.log(ContainerIndex)
-                    drawContainer = entity.containers[ContainerIndex]
                 }
                 break;
             case "NE":
@@ -52,12 +46,6 @@ export function drawTruck(entity: DynamicObject) {
                     universalDraw(entity,options);
                     continue
                 }
-
-                if(!!entity.containers && (y-entityArea.minY<=(entity.containers.length))){
-                    const ContainerIndex = (Math.abs(y-entityArea.minY-1))
-                    console.log(ContainerIndex)
-                    drawContainer = entity.containers[ContainerIndex]
-                }
                 break;
             case "SW":
                 if(y===entityArea.maxY){
@@ -69,12 +57,6 @@ export function drawTruck(entity: DynamicObject) {
                     options.sprite ="bodyWood"
                     universalDraw(entity,options);
                     continue
-                }
-                if(!!entity.containers && 
-                    (y-entityArea.minY>=entity.size.length -(entity.containers.length)-1))
-                    {
-                    const ContainerIndex = (Math.abs(y-entityArea.minY-entity.size.length+entity.containers.length))
-                    drawContainer = entity.containers[ContainerIndex]
                 }
                 break;
             case "SE":
@@ -88,24 +70,15 @@ export function drawTruck(entity: DynamicObject) {
                     universalDraw(entity,options);
                     continue
                 }
-                if(!!entity.containers && (x-entityArea.minX>=entity.size.length -(entity.containers.length)-1)){
-                    const ContainerIndex = (Math.abs(x-entityArea.minX-entity.size.length+entity.containers.length))
-                    drawContainer = entity.containers[ContainerIndex]
-                }
                 break;
         }
         universalDraw(entity,options);
-        if(drawContainer){
-            const position = {x:entity.position.x +x,y:entity.position.y +y,z:entity.position.z + z+0.3}
-            
-            drawContainer2({
-                ...drawContainer,
-                orientation:entity.orientation,
-                position,
-                positionFromServer:position,
-            })
-
-        }
-    }}} // for z,y,x
+        
+        //draw containers
+        entity.childList?.map((childID:string)=>{
+            if(ObjAdministrator.getAllMovingObjects()[childID].type ==="container")
+                drawContainer2(ObjAdministrator.getAllMovingObjects()[childID])
+        })
+    }}} 
 
 }
