@@ -3,7 +3,6 @@ import { groundLevel } from "../../Zlevel"
 
 export const casitaStaticItems:Record<string,DynamicObject>= {
     "casita":{
-        floorType:"ground",
         id:"casita",
         orientation:"SE",
         position:{x:6.5,y:10,z:groundLevel+1},

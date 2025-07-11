@@ -54,8 +54,6 @@ export interface DynamicObject{
     sorting?:number,
     nonInteractive?:boolean,
     color?:string,
-
-    floorType:"ground"|"water"|null //will be removed
   }
 export interface staticObject{
   position:isoPosition

@@ -5,7 +5,6 @@ export const carbonStaticItems:Record<string,DynamicObject>=
     {
         
         "static-carbon-11":{
-            floorType:"ground",
             id:"static-carbon-11",
             orientation:"SE",
             size:{length:19,width:9,height:1},
@@ -16,7 +15,6 @@ export const carbonStaticItems:Record<string,DynamicObject>=
             spriteSelected:"cube"
         },
         "static-carbon-22":{
-            floorType:"ground",
             id:"static-carbon-22",
             orientation:"SE",
             size:{length:19,width:9,height:1},

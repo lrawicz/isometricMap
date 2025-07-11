@@ -3,7 +3,6 @@ import { groundLevel } from "../../Zlevel"
 
 export const generalStaticItems:Record<string,DynamicObject>= {
     "grua01":{
-        floorType:"ground",
         type:"grua",
         size:{width:4,length:8,height:8},
         id:"grua01",
@@ -13,7 +12,6 @@ export const generalStaticItems:Record<string,DynamicObject>= {
         info:null,
     },
     "grua02":{
-        floorType:"ground",
         type:"grua",
         size:{width:4,length:8,height:8},
         id:"grua02",
@@ -23,7 +21,6 @@ export const generalStaticItems:Record<string,DynamicObject>= {
         info:null,
     },
     "grua03":{
-        floorType:"ground",
         type:"grua",
         size:{width:4,length:8,height:8},
         id:"grua03",
@@ -33,7 +30,6 @@ export const generalStaticItems:Record<string,DynamicObject>= {
         info:null,
     },
     "grua04":{
-        floorType:"ground",
         type:"grua",
         size:{width:4,length:8,height:8},
         id:"grua04",

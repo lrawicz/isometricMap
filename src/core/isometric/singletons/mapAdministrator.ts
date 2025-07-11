@@ -117,7 +117,6 @@ class MapAdministrator {
             if(type==="floor"){
             //WATER OR GROUND
                 const entity:DynamicObject ={
-                floorType:null,
                 type:"floor",
                 size:{width:1,length:1},
                 id:JSON.stringify({type:"floor",x,y,z}),
