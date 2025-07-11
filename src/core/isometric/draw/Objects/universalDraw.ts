@@ -27,12 +27,12 @@ export function universalDraw(
     }
 
     const optionsToUse = {...defaultOptions,...options}
+
+    // el sprite se va a redimensionar por 2 motivos diferentes
     const scale ={
-        toFitCube: 0,
-        object: optionsToUse.reEscale||1,
-        camera: camera.getActualValue().scale
+        toFitCube: 0, // por el tamaño de la loseta * camara.scale
+        object: optionsToUse.reEscale||1, // la escala del objeto en si mismo
     }    
-    // Eliminar hardcoding para pruebas
     const spriteSheetJSON = ObjAdministrator.spriteSheetJSON[entity.type]
     
     if (!spriteSheetJSON?.img) {
@@ -81,44 +81,37 @@ export function universalDraw(
     const sY = sourceFrameConfig.startY
     const sW_original = sourceFrameConfig.width
     const sH_original = sourceFrameConfig.height
-    // Usar el centro del sprite si no hay anchorOffset, o el anchorOffset proporcionado
-    // NOTA IMPORTANTE PARA EL JSON (ej. car.json):
-    // - `anchorOffset.x`: Debería ser la coordenada X (desde el borde izquierdo del frame del sprite)
-    //   que corresponde al CENTRO HORIZONTAL del coche. Si el coche está centrado en el frame,
-    //   sería `sW_original / 2`. Un valor incorrecto aquí puede hacer que el coche parezca descentrado
-    //   y ocupe más espacio del esperado hacia un lado.
-    // - `anchorOffset.y`: Debería ser la coordenada Y (desde el borde superior del frame del sprite)
-    //   que corresponde a la BASE del coche (donde las ruedas tocan el suelo).
-    //   Si el coche ocupa toda la altura del frame y su base está en el borde inferior, sería `sH_original`.
-
 
     // 1. Calcular el punto de anclaje del objeto en pantalla.
-    //    Este punto es la superficie superior de la loseta donde se apoya el coche.
+    //    EL punto va a ser el centro de donde se va a dibujar el png (centro tanto horizontal como vertical)
     //    entity.position ya debería tener el Z correcto para la capa de objetos.
     let [canvasDrawPointXtileTopX, canvasDrawPointXtileTopY] = isometricToScreen(options.position);
 
-    // 2. Calcular las dimensiones que el sprite debe ocupar en pantalla (el diamante de la loseta)
-    //    Estas son las dimensiones del "rectángulo" en pantalla que el sprite debe cubrir (basado en el tamaño de la loseta).
-    const targetSpriteDisplayWidth = 2 * TILE_WIDTH_HALF * scale.camera;
-    const targetSpriteDisplayHeight = 2 * TILE_HEIGHT_HALF * scale.camera;
+    // 2. Calcular el tamaño del sprite final
 
-    // 3. Calcular el factor de escala para ajustar el sprite original a las dimensiones objetivo
-    // Evitar división por cero si el sprite original tiene dimensiones cero
-    if (sW_original <= 0 || sH_original <= 0) {
+    // 2.a) Primero se calcula el tamaño de una unidad de loseta en escala de la camara
+    const losetaEscalada:{width:number,height:number}={
+        width: TILE_WIDTH_HALF *2 * camera.getActualValue().scale,
+        height: TILE_HEIGHT_HALF*2 * camera.getActualValue().scale
+    }
+
+    // 2.b) Calcular el tamaño del sprite final
+    // Si la dimension es menor a 0, lo consideramos un error y lo resolvemos luego (*)
+    if (sW_original <= 0 || sH_original <= 0 || losetaEscalada.width <= 0 || losetaEscalada.height <= 0) {
         scale.toFitCube = 0
-        scale.toFitCube = 0;
-    } else if (targetSpriteDisplayWidth <= 0 || targetSpriteDisplayHeight <= 0) {
-        scale.toFitCube = 0;
-    } else {
-        scale.toFitCube = getScaleToFit(sW_original, sH_original, targetSpriteDisplayWidth, targetSpriteDisplayHeight);
+    }else{
+        // Calculamos  el factor de escala para ajustar el sprite original a las dimensiones objetivo
+        scale.toFitCube = getScaleToFit(sW_original, sH_original, losetaEscalada.width, losetaEscalada.height);
     }
     
-    let dW_sprite = sW_original * scale.toFitCube * Math.sqrt(3);
+    // se multiplica por la raiz de 3 debido a la relacion entre los lados de una loseta y su hipotenusa
+    // recordar que la hipotenusa de la loseta es el width o height de cualquier png dibujado
+    let dW_sprite = sW_original * scale.toFitCube * Math.sqrt(3); 
     let dH_sprite = sH_original * scale.toFitCube * Math.sqrt(3);
-    dW_sprite = dW_sprite *(scale.object||1)
-    dH_sprite = dH_sprite *(scale.object||1)
+    dW_sprite = dW_sprite *(scale.object||1) //(*) si el valor es 0, que el valor sea 1
+    dH_sprite = dH_sprite *(scale.object||1) //(*) si el valor es 0, que el valor sea 1
 
-    // 4. Calcular el offset del ancla del sprite escalado.
+    // 3. Calcular el offset del ancla del sprite escalado.
     //    Para centrar el dibujo, el punto de anclaje del sprite debe ser su propio centro.
     //    Ignoramos los anchorOffset del JSON si queremos centrar el dibujo.
 
@@ -131,6 +124,16 @@ export function universalDraw(
     }else{
         scaledSpriteAnchorOffsetY +=(dH_sprite *0.15)
     }
+
+
+    // 4. Aplicar rotación (WIP)
+    if(entity.type==="boat" && false){
+        const [rotationCenterX, rotationCenterY] = isometricToScreen(entity.position);
+        CtxToDraw.translate(rotationCenterX, rotationCenterY);
+        CtxToDraw.rotate((((30*1)/2) * Math.PI) / 180);
+        CtxToDraw.translate(-rotationCenterX, -rotationCenterY);
+    }
+    
     // 5. Dibujar
     CtxToDraw.save();
     if (needsFlip || optionsToUse.flip) {
@@ -140,7 +143,6 @@ export function universalDraw(
         CtxToDraw.scale(-1, 1);
         // Dibujar la imagen. La posición de dibujado es relativa al nuevo origen (objectAnchorScreenX, objectAnchorScreenY).
         // Necesitamos dibujar de forma que el ancla del sprite (escalada y espejada) coincida con este origen.
-        let testing = options.testing?dW_sprite:dW_sprite
         CtxToDraw.drawImage(
             spritesheet,
             sX, sY, sW_original, sH_original,
