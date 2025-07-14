@@ -18,7 +18,9 @@ import { setupUI } from "./ui/uiSetup";
  */
 async function lockOrientation() {
   try {
-    if (screen.orientation && typeof screen.orientation.lock === 'function') {
+    if (screen.orientation && 
+      ("lock" in screen.orientation && typeof screen.orientation.lock === 'function')
+    ) {
       await screen.orientation.lock('landscape');
       console.log('Orientación bloqueada a horizontal.');
     }
