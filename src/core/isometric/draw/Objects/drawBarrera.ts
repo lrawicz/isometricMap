@@ -26,7 +26,6 @@ export function drawBarrera(barrera:DynamicObject){
                         //filtrado por eje Y
                         (barreraPosition>=truckAreaInMap.minY-1 && barreraPosition<=truckAreaInMap.maxY))
                 })
-        const z=0
 
         for (let y = barreraArea.minY; y <=barreraArea.maxY; y++ ){
         for (let x = barreraArea.minX; x <=barreraArea.maxX; x++ ){
@@ -34,7 +33,7 @@ export function drawBarrera(barrera:DynamicObject){
             options.position = {
                 x:barrera.position.x +x,
                 y:barrera.position.y +y,
-                z:barrera.position.z + z
+                z:barrera.position.z
             }
             if(x===barreraArea.minX){
                 options.sprite ="base_00"
