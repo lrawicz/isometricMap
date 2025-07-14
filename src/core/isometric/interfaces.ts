@@ -39,8 +39,14 @@ export interface DynamicObject{
     size:isoSize,
 
     //rotation & orientation
-    rotation?:number,
-    rotationFromServer?:number
+    rotationFromServer?:{
+      value:number,
+      anclePoint:isoPosition|"self"
+    }
+    rotation?:{
+      value:number,
+      anclePoint:isoPosition|"self"
+    }
     orientation:Orientation //will be removed
 
     //childs

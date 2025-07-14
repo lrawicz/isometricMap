@@ -104,6 +104,10 @@ class objectAdministrator{
                       ...item.positionFromServer, // carga primero la posicion del server
                       ...this.totalObj[item.id]?.position??null  // si ya tiene una posicion en el front la sobreescribe
                     },
+                    rotation:{
+                      ...item.rotationFromServer, // carga primero la posicion del server
+                      ...this.totalObj[item.id]?.rotation??null  // si ya tiene una posicion en el front la sobreescribe
+                    },
                   }
                   
             }).reduce((prev:Record<string,DynamicObject>,current:DynamicObject)=>{
@@ -140,14 +144,36 @@ class objectAdministrator{
     getAllMovingObjects(){
         return this.totalObj
     }
+    calculateRotation(entity:DynamicObject){
+      if(!entity.rotationFromServer) return;
+      if(!entity.rotation){
+        console.log("hola")
+        entity.rotation = {...entity.rotationFromServer}
+        return;
+      }
+      const sentidoHorario =  (360+entity.rotationFromServer.value - entity.rotation.value ) % 360
+      const sentidoAntihorario =  (360+entity.rotation.value - entity.rotationFromServer.value ) % 360
+      if(entity.rotationFromServer.value !== 135){
+
+        // console.log("sentidoHorario,sentidoAntihorario")
+        // console.log(entity.rotation.value,entity.rotationFromServer.value)
+        // console.log(sentidoHorario,sentidoAntihorario)
+      }
+            entity.rotation.value +=(sentidoHorario<sentidoAntihorario)?
+                                    sentidoHorario/ (globalConfig.FPS*1/2):
+                                    -sentidoAntihorario/ (globalConfig.FPS*1/2)    
+    }
+    calculatePosition(entity:DynamicObject){
+      const vectors:("x"|"y"|"z")[] = ["x","y","z"]
+        vectors.map(vector=>{
+          const diff = Math.abs(entity.position[vector]-entity.positionFromServer[vector])/ (globalConfig.FPS*1/2)
+          entity.position[vector] += entity.position[vector]>= entity.positionFromServer[vector]?-diff :diff
+        })
+    }
     calculateFlowPosition(entity:DynamicObject){
       //re set position for flow movement
-      const diffX = Math.abs(entity.position.x-entity.positionFromServer.x)/ (globalConfig.FPS*1/2)
-      const diffY = Math.abs(entity.position.y-entity.positionFromServer.y)/ (globalConfig.FPS*1/2)
-      const diffZ = Math.abs(entity.position.z-entity.positionFromServer.z)/ (globalConfig.FPS*1/2)
-      entity.position.x += entity.position.x>= entity.positionFromServer.x?-diffX :diffX 
-      entity.position.y += (entity.position.y>= entity.positionFromServer.y)?-diffY :diffY
-      entity.position.z += (entity.position.z>= entity.positionFromServer.z)?-diffZ :diffZ
+      this.calculatePosition(entity)
+      this.calculateRotation(entity)
     }
     drawObjects(){
       Object.values(this.totalObj).map((entity:DynamicObject)=>{
