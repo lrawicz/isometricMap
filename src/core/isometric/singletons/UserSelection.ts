@@ -70,9 +70,7 @@ class UserSelection {
                 return null
             }
             if (!movObj) return null // Evita que la app se caiga cuando el objeto que está siguiendo desaparece (undefined)
-            let z = movObj.floorType !== "water" ? groundLevel : getWaterLevel()
-            z++
-            this.selection.position = {...movObj.position,z:z}
+            this.selection.position = {...movObj.position}
             this.selection.orientation = movObj.orientation
             this.selection.positionFromServer = movObj.positionFromServer
             this.selection.size = movObj.size
