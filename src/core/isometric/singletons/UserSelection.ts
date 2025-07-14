@@ -24,7 +24,6 @@ class UserSelection {
             this.selectionType = "object"
             this.movObject = MovingObject
             this.selection = {
-                floorType: this.movObject.floorType,
                 id: 'selection',
                 orientation: this.movObject.orientation,
                 position: this.movObject.position,
@@ -89,7 +88,6 @@ class UserSelection {
         this.tile = newData
         const position = {x:this.tile.x,y:this.tile.y,z:this.tile.z}
         this.selection = {
-            floorType,
             id: 'selection',
             orientation: "SE",
             position: position,
