@@ -110,10 +110,19 @@ export function universalDraw(
     let dH_sprite = sH_original * scale.toFitCube * Math.sqrt(3);
     dW_sprite = dW_sprite *(scale.object||1) //(*) si el valor es 0, que el valor sea 1
     dH_sprite = dH_sprite *(scale.object||1) //(*) si el valor es 0, que el valor sea 1
-
+    
+    
     // 3. Calcular el offset del ancla del sprite escalado.
     //    Para centrar el dibujo, el punto de anclaje del sprite debe ser su propio centro.
     //    Ignoramos los anchorOffset del JSON si queremos centrar el dibujo.
+
+    /*  
+    const totalScaleFactorY = dH_sprite / sH_original;
+    const totalScaleFactorX = dW_sprite / sW_original;
+
+    const scaledSpriteAnchorOffsetX = (sourceFrameConfig.anchorOffset?.x ?? sW_original / 2) * totalScaleFactorX;
+    const scaledSpriteAnchorOffsetY = (sourceFrameConfig.anchorOffset?.y ?? sH_original) * totalScaleFactorY;
+    */
 
     let scaledSpriteAnchorOffsetX = dW_sprite / 2 + 
                                         (sourceFrameConfig.anchorOffset?.x || 0)*scale.toFitCube;

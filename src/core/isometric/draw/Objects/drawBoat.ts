@@ -30,7 +30,7 @@ export function drawBoat(entity: DynamicObject) {
                 z:entity.position.z + z
             }
         }
-        options.sprite= entity.containers? "body_6":"body_0"
+        options.sprite= entity.childs? "body_6":"body_0"
         switch(entity.orientation){
             case "NW":
                 if(x===entityArea.minX) options.sprite = "proa"

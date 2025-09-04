@@ -13,7 +13,6 @@ function _configureCanvas(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext
     canvas.height = Math.round(h * dpr);
     ctx.scale(dpr, dpr);
 }
-
 /** Ajusta resolución interna y tamaño visual */
 function resizeIsometricCanvas(canvas:HTMLCanvasElement, multW:number= 1,multH:number=1) {
     // 1. Calcula el tamaño deseado (ej. pantalla completa)

@@ -4,7 +4,6 @@ import { ObjAdministrator } from '../../core/isometric/singletons/objectAdminist
 import { DynamicObject } from '../../core/isometric/interfaces';
 import { userSelection } from '../../core/isometric/singletons/UserSelection';
 import { camera } from '../../core/isometric/singletons/camera';
-import { isometricToScreen } from '../../core/tools/isometricTools';
 
 export function searcher_loader(){
     const objSearcherContainer = document.getElementById('searcher-controls-UI');

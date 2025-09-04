@@ -35,7 +35,7 @@ class metaMapa {
     },
     {
       id: 'region-boats01',
-      mapId: 'boats01',
+      mapId: 'general',
       points: `${625+400},${470-210} 
                 ${935+400},${640-210}
                 ${690},${770} 

@@ -7,6 +7,8 @@ import { cameraProps, DynamicObject } from "../interfaces";
 
 
 class Camera{
+  public  rotationState:0|90|180|270 = 0;
+
   private static _instance: Camera | null = null
   public isCameraDirty = true;
   
@@ -23,7 +25,9 @@ class Camera{
     }
     return this._instance;
   }
-  
+  rotateCamera(number:90|180|270){
+    
+  }
   MoveCameraDirectly(value:Partial<cameraProps>){
     this._actual = {...this._actual,...value}
     this._future = {...this._actual}

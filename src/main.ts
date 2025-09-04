@@ -1,7 +1,7 @@
 import { isometricCanvas, isometricCtx, resizeAllCanvas, mapBufferCanvas, mapBufferCtx } from "./core/canvas";
 
 import { drawInfo } from "./core/menu/menu";
-import {  camera } from "./core/isometric/singletons/camera";
+import { camera } from "./core/isometric/singletons/camera";
 import { setupCameraControls } from "./core/isometric/events";
 import { mapAdministrator } from "./core/isometric/singletons/mapAdministrator";
 import { ObjAdministrator } from "./core/isometric/singletons/objectAdministrator";
